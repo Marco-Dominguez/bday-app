@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { DiscoveryProvider } from './context/DiscoveryContext'
 import GiftBoxIntro from './components/GiftBoxIntro'
 import HomePage from './pages/HomePage'
 import PortfolioPage from './pages/PortfolioPage'
@@ -13,17 +14,19 @@ export default function App() {
   const [unwrapped, setUnwrapped] = useState(false)
 
   return (
-    <BrowserRouter>
-      {!unwrapped && <GiftBoxIntro onComplete={() => setUnwrapped(true)} />}
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/portfolio" element={<PortfolioPage />} />
-        <Route path="/cake" element={<CakePage />} />
-        <Route path="/vinyl" element={<VinylPage />} />
-        <Route path="/letter" element={<LetterPage />} />
-        <Route path="/gifts" element={<GiftsPage />} />
-        <Route path="/gift-reveal" element={<GiftRevealPage />} />
-      </Routes>
-    </BrowserRouter>
+    <DiscoveryProvider>
+      <BrowserRouter>
+        {!unwrapped && <GiftBoxIntro onComplete={() => setUnwrapped(true)} />}
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/cake" element={<CakePage />} />
+          <Route path="/vinyl" element={<VinylPage />} />
+          <Route path="/letter" element={<LetterPage />} />
+          <Route path="/gifts" element={<GiftsPage />} />
+          <Route path="/gift-reveal" element={<GiftRevealPage />} />
+        </Routes>
+      </BrowserRouter>
+    </DiscoveryProvider>
   )
 }

@@ -1,79 +1,245 @@
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
-import Footer from '../components/Footer'
+import { useDiscovery } from '../context/DiscoveryContext'
 
-export default function HomePage() {
+const sections = [
+  {
+    key: 'gifts',
+    path: '/gifts',
+    number: '01',
+    verb: 'Explora',
+    title: 'Los Regalos',
+    description: 'Una colección curada de experiencias y sorpresas.',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBIkib_9CMDrogdpr16O5yBCXkuiq3MSSaICsPhZiMkt7fhkZZsypGwCMEB1AuL2rikr3W0bECU6Aa31gLiPINF8zBwUq7R6q5dgSL1Ya1LdOfKNKb07p_RiQKmtOa7hy6s1POQRZoOX2y-4qT0si_dei-a7_bBhAy6lG2G40hvuoeYiuvIYzgtqGhRWPGx_hNjBPR74Ird_EIFWPmw86qYQQkESC6CL685gHfKip97ReA_v7NyWf56ox80zTWg-C5epNefWoy_p60O',
+    span: 'md:col-span-7',
+    rotation: 'rotate-1',
+    style: 'photo',
+  },
+  {
+    key: 'letter',
+    path: '/letter',
+    number: '02',
+    verb: 'Lee',
+    title: 'La Carta',
+    description: 'Querido/a, hay palabras que solo se dicen una vez al año...',
+    span: 'md:col-span-5',
+    rotation: '-rotate-1',
+    style: 'letter',
+  },
+  {
+    key: 'vinyl',
+    path: '/vinyl',
+    number: '03',
+    verb: 'Escucha',
+    title: 'Las Canciones',
+    description: 'Un playlist curado para este día especial.',
+    span: 'md:col-span-5',
+    rotation: '-rotate-1',
+    style: 'vinyl',
+  },
+  {
+    key: 'cake',
+    path: '/cake',
+    number: '04',
+    verb: 'Celebra',
+    title: 'El Pastel',
+    description: 'Sopla las velas y pide un deseo.',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBcLwO6AdXgw94Homy5uNIzToae1WSkO6iCxLmqmqVcHZVMrMzyrMHnpknDhAnnSCkQXSPrRGi5nUGUUOYVmk-cuXVvGr1t-Jyh3fRSohnrf5c6L1XW-53SlCJ8PyrtpcjNK6OoPQI9toCGeBDB7CnCsq1k0DsEDx0zDv1t0QgoG21PLCB2NC3oXfeu4jVAms3KMwKJ0RtYGdqEAddBxgpDIvWqGKUpHyu-jMQMddANZ_S1k8qV43-aE-qtmHKfT-bUQhZXvpp_DBWu',
+    span: 'md:col-span-7',
+    rotation: 'rotate-2',
+    style: 'photo',
+  },
+]
+
+function SealedCard({ section, onReveal, index }) {
   return (
-    <div className="flex flex-col min-h-screen paper-texture">
-      <SideNavBar />
-      <main className="w-full p-8 md:p-20 mural-gradient min-h-screen">
-        <section className="mb-32 max-w-6xl">
-          <h1 className="font-headline text-8xl md:text-[11rem] font-black uppercase tracking-tighter leading-[0.85] mb-12">
-            El Mural <br /> <span className="italic text-primary">de Regalos</span>
-          </h1>
-          <div className="flex items-center space-x-12">
-            <div className="h-[1px] w-32 bg-primary"></div>
-            <p className="font-body text-2xl italic text-on-surface-variant max-w-2xl leading-relaxed">
-              A curated collection of artifacts, desires, and celebrations. <br className="hidden lg:block" /> A physical memory in a digital space.
-            </p>
+    <div
+      onClick={onReveal}
+      className={`${section.span} cursor-pointer group animate-[fadeUp_0.6s_ease-out_${0.6 + index * 0.15}s_both]`}
+      style={{ animationDelay: `${0.6 + index * 0.15}s`, animationFillMode: 'both' }}
+    >
+      <div className={`relative bg-[#e8e6da] dark:bg-[#2a2a22] shadow-lg transform ${section.rotation} group-hover:rotate-0 transition-all duration-500 overflow-hidden group-hover:shadow-xl`}>
+        {/* Sealed pattern */}
+        <div className="aspect-[16/10] flex flex-col items-center justify-center relative">
+          {/* Cross pattern like wrapping paper */}
+          <div className="absolute inset-0 opacity-[0.06]" style={{
+            backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 20px, #7b6100 20px, #7b6100 21px)',
+          }}></div>
+          {/* Seal ribbon */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-10 h-full gold-leaf-gradient opacity-30"></div>
+          <div className="absolute top-1/2 left-0 -translate-y-1/2 w-full h-10 gold-leaf-gradient opacity-30"></div>
+          {/* Center seal */}
+          <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#d4cfc0] dark:bg-[#3a3a30] border-4 border-[#c5c0b0] dark:border-[#4a4a3a] flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+            <span className="font-headline text-2xl md:text-3xl font-black text-outline/60">{section.number}</span>
           </div>
-        </section>
+          {/* Tape strips */}
+          <div className="absolute -top-2 left-[20%] w-24 h-6 tape-overlay rotate-[-3deg]"></div>
+          <div className="absolute -bottom-2 right-[15%] w-20 h-6 tape-overlay rotate-[2deg]"></div>
+        </div>
+        <div className="p-6 md:p-8 bg-[#e8e6da] dark:bg-[#2a2a22]">
+          <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline/50 mb-2 block">{section.number} — {section.verb}</span>
+          <h2 className="font-headline text-2xl md:text-3xl font-black italic tracking-tight text-on-surface/40">???</h2>
+          <p className="font-body text-sm italic text-on-surface-variant/40 mt-2">Toca para descubrir</p>
+        </div>
+        {/* Hover glow */}
+        <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-300"></div>
+      </div>
+    </div>
+  )
+}
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-y-24 md:gap-x-16 relative items-start">
-          {/* Balloons */}
-          <div className="md:col-span-8 relative z-10 transform rotate-1 shadow-[0_40px_80px_rgba(56,56,48,0.12)] bg-white p-6 md:p-8">
-            <div className="absolute -top-6 left-1/4 w-48 h-10 tape-overlay z-20"></div>
-            <Link to="/gift-reveal">
-              <img
-                alt="Balloons"
-                className="w-full aspect-[16/10] object-cover cursor-pointer hover:opacity-90 transition-opacity"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIkib_9CMDrogdpr16O5yBCXkuiq3MSSaICsPhZiMkt7fhkZZsypGwCMEB1AuL2rikr3W0bECU6Aa31gLiPINF8zBwUq7R6q5dgSL1Ya1LdOfKNKb07p_RiQKmtOa7hy6s1POQRZoOX2y-4qT0si_dei-a7_bBhAy6lG2G40hvuoeYiuvIYzgtqGhRWPGx_hNjBPR74Ird_EIFWPmw86qYQQkESC6CL685gHfKip97ReA_v7NyWf56ox80zTWg-C5epNefWoy_p60O"
-              />
-            </Link>
-            <div className="mt-8 flex justify-between items-end">
-              <div className="flex flex-col">
-                <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline mb-2">Registry Ref: 001 / Edition 24</span>
-                <span className="font-headline text-4xl font-black italic tracking-tight">THE GOLDEN ERA</span>
-              </div>
+function RevealedCard({ section, index }) {
+  const navigate = useNavigate()
+
+  const handleClick = () => navigate(section.path)
+
+  if (section.style === 'letter') {
+    return (
+      <div
+        onClick={handleClick}
+        className={`${section.span} cursor-pointer group animate-[revealPop_0.6s_ease-out]`}
+      >
+        <div className={`bg-white p-10 md:p-14 shadow-[20px_20px_60px_rgba(0,0,0,0.06)] border-l-[10px] border-primary transform ${section.rotation} group-hover:rotate-0 transition-transform duration-500`}>
+          <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline mb-4 block">{section.number} — {section.verb}</span>
+          <h2 className="font-headline text-4xl md:text-5xl mb-6 italic font-bold leading-[0.95]">{section.title}</h2>
+          <p className="font-body text-lg leading-relaxed text-on-surface/70">{section.description}</p>
+          <span className="inline-flex items-center gap-2 text-primary font-bold text-sm mt-4 group-hover:gap-3 transition-all">
+            Leer carta completa <span className="text-lg">→</span>
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  if (section.style === 'vinyl') {
+    return (
+      <div
+        onClick={handleClick}
+        className={`${section.span} cursor-pointer group animate-[revealPop_0.6s_ease-out]`}
+      >
+        <div className={`bg-on-background p-8 md:p-10 shadow-[0_40px_80px_rgba(0,0,0,0.2)] transform ${section.rotation} group-hover:rotate-0 transition-transform duration-500 flex items-center gap-8`}>
+          <div className="w-28 h-28 md:w-36 md:h-36 rounded-full bg-[#0a0a08] shadow-xl flex items-center justify-center flex-shrink-0 group-hover:rotate-[60deg] transition-transform duration-1000">
+            <div className="w-full h-full rounded-full border-[6px] border-white/5 flex items-center justify-center">
+              <div className="w-10 h-10 md:w-12 md:h-12 bg-primary-container rounded-full shadow-inner"></div>
             </div>
           </div>
-
-          {/* Letter */}
-          <div className="md:col-span-4 md:sticky md:top-40 bg-white p-12 md:p-16 shadow-[20px_20px_60px_rgba(0,0,0,0.05)] border-l-[12px] border-primary relative transform -rotate-1">
-            <h2 className="font-headline text-5xl mb-8 italic font-bold">Dearest <br />Curator,</h2>
-            <div className="space-y-6 font-body text-xl leading-relaxed text-on-surface/80">
-              <p>This collection represents the tactile moments we cherish...</p>
-              <Link to="/letter" className="text-primary hover:underline font-bold text-sm">Read Full Letter</Link>
-            </div>
-          </div>
-
-          {/* Vinyl */}
-          <div className="md:col-span-5 md:ml-20 md:-mt-20 relative z-30 group">
-            <Link to="/vinyl">
-              <div className="bg-on-background rounded-full aspect-square p-12 shadow-[0_50px_100px_rgba(0,0,0,0.3)] flex items-center justify-center cursor-pointer hover:rotate-[30deg] transition-transform duration-1000">
-                <div className="w-full h-full rounded-full border-[10px] border-white/5 flex items-center justify-center">
-                  <div className="w-40 h-40 bg-primary-container rounded-full flex flex-col items-center justify-center text-center p-6 shadow-inner">
-                    <span className="font-label text-[11px] uppercase tracking-tighter mb-2 font-bold">Curator Records</span>
-                    <span className="font-headline text-[12px] font-black leading-none uppercase">SIDE A: <br />MEMORIES</span>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          </div>
-
-          {/* Cake */}
-          <div className="md:col-span-4 md:col-start-8 bg-surface-container-highest p-4 shadow-2xl relative rotate-3">
-            <Link to="/cake">
-              <img
-                alt="Cake"
-                className="w-full grayscale hover:grayscale-0 transition-all duration-1000 scale-105 hover:scale-100 cursor-pointer"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcLwO6AdXgw94Homy5uNIzToae1WSkO6iCxLmqmqVcHZVMrMzyrMHnpknDhAnnSCkQXSPrRGi5nUGUUOYVmk-cuXVvGr1t-Jyh3fRSohnrf5c6L1XW-53SlCJ8PyrtpcjNK6OoPQI9toCGeBDB7CnCsq1k0DsEDx0zDv1t0QgoG21PLCB2NC3oXfeu4jVAms3KMwKJ0RtYGdqEAddBxgpDIvWqGKUpHyu-jMQMddANZ_S1k8qV43-aE-qtmHKfT-bUQhZXvpp_DBWu"
-              />
-            </Link>
+          <div>
+            <span className="font-label text-[11px] uppercase tracking-[0.3em] text-[#828177] mb-2 block">{section.number} — {section.verb}</span>
+            <h2 className="font-headline text-3xl md:text-4xl font-black italic text-[#f6f4ea] tracking-tight leading-[0.95]">{section.title}</h2>
+            <p className="font-body text-sm italic text-[#a09f93] mt-3">{section.description}</p>
           </div>
         </div>
-      </main>
-      <Footer />
+      </div>
+    )
+  }
+
+  // photo style (gifts + cake)
+  return (
+    <div
+      onClick={handleClick}
+      className={`${section.span} cursor-pointer group animate-[revealPop_0.6s_ease-out]`}
+    >
+      <div className={`bg-white shadow-[0_30px_60px_rgba(56,56,48,0.1)] transform ${section.rotation} group-hover:rotate-0 transition-transform duration-500 overflow-hidden`}>
+        {section.key === 'gifts' && <div className="absolute -top-5 left-1/4 w-40 h-8 tape-overlay z-10"></div>}
+        <img
+          alt={section.title}
+          className={`w-full aspect-[16/10] object-cover group-hover:scale-[1.02] transition-transform duration-700 ${
+            section.key === 'cake' ? 'grayscale group-hover:grayscale-0 transition-all duration-1000' : ''
+          }`}
+          src={section.image}
+        />
+        <div className="p-6 md:p-8">
+          <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline mb-2 block">{section.number} — {section.verb}</span>
+          <h2 className="font-headline text-3xl md:text-4xl font-black italic tracking-tight">{section.title}</h2>
+          <p className="font-body text-base italic text-on-surface-variant mt-2">{section.description}</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default function HomePage() {
+  const { isDiscovered, discover, discoveredCount, allDiscovered } = useDiscovery()
+
+  const handleReveal = (key) => {
+    discover(key)
+  }
+
+  return (
+    <div className="min-h-screen mural-gradient relative overflow-hidden">
+      <SideNavBar />
+
+      {/* Hero */}
+      <section className="px-8 md:px-16 pt-16 md:pt-24 pb-8 md:pb-12 max-w-7xl mx-auto">
+        <p className="font-label text-[11px] uppercase tracking-[0.5em] text-outline mb-4 animate-[fadeUp_0.6s_ease-out_0.2s_both]">Birthday Edition — 2026</p>
+        <h1 className="font-headline text-7xl md:text-[9rem] lg:text-[11rem] font-black uppercase tracking-tighter leading-[0.85] mb-8 animate-[fadeUp_0.6s_ease-out_0.3s_both]">
+          El Mural <br /> <span className="italic text-primary">de Regalos</span>
+        </h1>
+        <div className="flex items-center space-x-8 md:space-x-12 animate-[fadeUp_0.6s_ease-out_0.5s_both]">
+          <div className="h-[1px] w-20 md:w-32 bg-primary"></div>
+          <p className="font-body text-lg md:text-2xl italic text-on-surface-variant max-w-xl leading-relaxed">
+            Toca cada sección para descubrir lo que hay dentro.
+          </p>
+        </div>
+        {/* Progress */}
+        <div className="flex items-center gap-3 mt-8 animate-[fadeUp_0.6s_ease-out_0.55s_both]">
+          {sections.map(s => (
+            <div
+              key={s.key}
+              className={`w-3 h-3 transition-all duration-500 ${
+                isDiscovered(s.key)
+                  ? 'bg-primary scale-100'
+                  : 'bg-outline-variant/30 scale-75'
+              }`}
+            ></div>
+          ))}
+          <span className="font-label text-[11px] uppercase tracking-[0.2em] text-outline ml-2">
+            {discoveredCount}/4
+          </span>
+        </div>
+      </section>
+
+      {/* 4 Sections */}
+      <section className="px-8 md:px-16 pb-16 md:pb-24 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
+          {sections.map((section, i) =>
+            isDiscovered(section.key) ? (
+              <RevealedCard key={section.key} section={section} index={i} />
+            ) : (
+              <SealedCard key={section.key} section={section} onReveal={() => handleReveal(section.key)} index={i} />
+            )
+          )}
+        </div>
+      </section>
+
+      {/* Bottom */}
+      <footer className="px-8 md:px-16 py-12 md:py-16 text-center border-t border-outline-variant/20">
+        {allDiscovered ? (
+          <div className="animate-[fadeUp_0.6s_ease-out]">
+            <p className="font-script text-3xl md:text-4xl text-primary mb-4">Todo descubierto!</p>
+            <p className="font-body text-lg italic text-on-surface-variant">Ahora explora cada sección a tu ritmo.</p>
+          </div>
+        ) : (
+          <p className="font-body text-base italic text-on-surface-variant/60">
+            {discoveredCount === 0 && 'Toca cualquier sección para empezar...'}
+            {discoveredCount === 1 && 'Sigue descubriendo...'}
+            {discoveredCount === 2 && 'Ya casi...'}
+            {discoveredCount === 3 && 'Falta una más!'}
+          </p>
+        )}
+      </footer>
+
+      <style>{`
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(24px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes revealPop {
+          0% { opacity: 0; transform: scale(0.9) rotate(0deg); }
+          50% { transform: scale(1.02); }
+          100% { opacity: 1; transform: scale(1); }
+        }
+      `}</style>
     </div>
   )
 }
