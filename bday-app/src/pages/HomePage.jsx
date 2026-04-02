@@ -170,14 +170,14 @@ export default function HomePage() {
       <SideNavBar />
 
       {/* Hero */}
-      <section className="px-8 md:px-16 pt-16 md:pt-24 pb-8 md:pb-12 max-w-7xl mx-auto">
-        <p className="font-label text-[11px] uppercase tracking-[0.5em] text-outline mb-4 animate-[fadeUp_0.6s_ease-out_0.2s_both]">Birthday Edition — 2026</p>
-        <h1 className="font-headline text-7xl md:text-[9rem] lg:text-[11rem] font-black uppercase tracking-tighter leading-[0.85] mb-8 animate-[fadeUp_0.6s_ease-out_0.3s_both]">
+      <section className="px-6 md:px-16 pt-14 md:pt-24 pb-6 md:pb-12 max-w-7xl mx-auto">
+        <p className="font-label text-[11px] uppercase tracking-[0.5em] text-outline mb-3 md:mb-4 animate-[fadeUp_0.6s_ease-out_0.2s_both]">Birthday Edition — 2026</p>
+        <h1 className="font-headline text-5xl sm:text-6xl md:text-[9rem] lg:text-[11rem] font-black uppercase tracking-tighter leading-[0.85] mb-6 md:mb-8 animate-[fadeUp_0.6s_ease-out_0.3s_both]">
           El Mural <br /> <span className="italic text-primary">de Regalos</span>
         </h1>
-        <div className="flex items-center space-x-8 md:space-x-12 animate-[fadeUp_0.6s_ease-out_0.5s_both]">
-          <div className="h-[1px] w-20 md:w-32 bg-primary"></div>
-          <p className="font-body text-lg md:text-2xl italic text-on-surface-variant max-w-xl leading-relaxed">
+        <div className="flex items-center space-x-6 md:space-x-12 animate-[fadeUp_0.6s_ease-out_0.5s_both]">
+          <div className="h-[1px] w-12 md:w-32 bg-primary flex-shrink-0"></div>
+          <p className="font-body text-base md:text-2xl italic text-on-surface-variant max-w-xl leading-relaxed">
             Toca cada sección para descubrir lo que hay dentro.
           </p>
         </div>
@@ -200,7 +200,7 @@ export default function HomePage() {
       </section>
 
       {/* 4 Sections */}
-      <section className="px-8 md:px-16 pb-16 md:pb-24 max-w-7xl mx-auto">
+      <section className="px-4 sm:px-8 md:px-16 pb-16 md:pb-24 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
           {sections.map((section, i) =>
             isDiscovered(section.key) ? (
