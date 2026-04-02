@@ -1,7 +1,9 @@
 import SideNavBar from '../components/SideNavBar'
 import Footer from '../components/Footer'
+import { useRequireDiscovery } from '../context/DiscoveryContext'
 
 export default function PortfolioPage() {
+  useRequireDiscovery()
   return (
     <div className="flex flex-col min-h-screen">
       <SideNavBar />

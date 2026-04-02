@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
 import Footer from '../components/Footer'
+import { useRequireDiscovery } from '../context/DiscoveryContext'
 
 export default function CakePage() {
+  useRequireDiscovery()
   const [litCandles, setLitCandles] = useState([true, true, true])
   const allBlown = litCandles.every(c => !c)
 

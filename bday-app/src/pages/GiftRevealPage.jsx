@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import SideNavBar from '../components/SideNavBar'
 import Footer from '../components/Footer'
+import { useRequireDiscovery } from '../context/DiscoveryContext'
 
 export default function GiftRevealPage() {
+  useRequireDiscovery()
   const [revealed, setRevealed] = useState(false)
   const [shaking, setShaking] = useState(false)
 

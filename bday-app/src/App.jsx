@@ -11,12 +11,23 @@ import GiftsPage from './pages/GiftsPage'
 import GiftRevealPage from './pages/GiftRevealPage'
 
 export default function App() {
-  const [unwrapped, setUnwrapped] = useState(false)
+  const [unwrapped, setUnwrapped] = useState(() => {
+    try {
+      return localStorage.getItem('curator-unwrapped') === 'true'
+    } catch {
+      return false
+    }
+  })
+
+  const handleUnwrap = () => {
+    localStorage.setItem('curator-unwrapped', 'true')
+    setUnwrapped(true)
+  }
 
   return (
     <DiscoveryProvider>
       <BrowserRouter>
-        {!unwrapped && <GiftBoxIntro onComplete={() => setUnwrapped(true)} />}
+        {!unwrapped && <GiftBoxIntro onComplete={handleUnwrap} />}
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
