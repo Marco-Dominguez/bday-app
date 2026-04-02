@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import TopAppBar from '../components/TopAppBar'
+import SideNavBar from '../components/SideNavBar'
 import Footer from '../components/Footer'
 
 export default function CakePage() {
@@ -20,7 +20,7 @@ export default function CakePage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <TopAppBar />
+      <SideNavBar />
       <main className="flex-1 w-full min-h-screen bg-surface p-8 md:p-12 lg:p-24">
         <div className="max-w-[900px] mx-auto text-center">
           <h1 className="font-headline text-6xl md:text-7xl lg:text-9xl uppercase tracking-tighter text-on-surface mb-8 md:mb-12">El Pastel</h1>
@@ -68,15 +68,10 @@ export default function CakePage() {
 
               {/* Cake layers */}
               <div className="flex flex-col items-center -mt-1">
-                {/* Frosting */}
                 <div className="w-64 md:w-80 h-6 bg-[#fff3c4] border-b-2 border-primary/20"></div>
-                {/* Top layer */}
                 <div className="w-64 md:w-80 h-16 bg-surface-container-high border-x-2 border-b-2 border-outline-variant/20"></div>
-                {/* Middle frosting */}
                 <div className="w-72 md:w-[22rem] h-4 bg-[#fff3c4] border-b-2 border-primary/20"></div>
-                {/* Bottom layer */}
                 <div className="w-72 md:w-[22rem] h-20 bg-surface-container-highest border-x-2 border-b-2 border-outline-variant/20"></div>
-                {/* Plate */}
                 <div className="w-80 md:w-[26rem] h-3 bg-surface-container-lowest shadow-md border border-outline-variant/10"></div>
               </div>
             </div>

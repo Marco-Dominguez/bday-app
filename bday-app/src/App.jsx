@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import GiftBoxIntro from './components/GiftBoxIntro'
 import HomePage from './pages/HomePage'
 import PortfolioPage from './pages/PortfolioPage'
 import CakePage from './pages/CakePage'
@@ -8,8 +10,11 @@ import GiftsPage from './pages/GiftsPage'
 import GiftRevealPage from './pages/GiftRevealPage'
 
 export default function App() {
+  const [unwrapped, setUnwrapped] = useState(false)
+
   return (
     <BrowserRouter>
+      {!unwrapped && <GiftBoxIntro onComplete={() => setUnwrapped(true)} />}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
