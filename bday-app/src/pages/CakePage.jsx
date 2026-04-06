@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
 import Footer from '../components/Footer'
 import { useRequireDiscovery } from '../context/DiscoveryContext'
@@ -20,6 +20,7 @@ export default function CakePage() {
   }
 
   const relightAll = () => setLitCandles([true, true, true])
+  const navigate = useNavigate()
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -88,12 +89,12 @@ export default function CakePage() {
                   {t.cakePage.relight}
                 </button>
                 <div className="block">
-                  <Link
-                    to="/gift-reveal"
+                  <button
+                    onClick={() => navigate('/pijamada', { state: { openStepper: true, startStep: 0 } })}
                     className="inline-block gold-leaf-gradient text-on-primary font-label text-[11px] sm:text-[12px] uppercase tracking-[0.2em] py-3 px-6 sm:py-4 sm:px-8 mt-4 font-bold hover:scale-[0.98] transition-transform"
                   >
                     {t.cakePage.openGift}
-                  </Link>
+                  </button>
                 </div>
               </div>
             )}

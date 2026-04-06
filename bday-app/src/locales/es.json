@@ -227,7 +227,7 @@
     "happy": "¡Feliz Cumpleaños, mi amor!",
     "wishesSent": "Todos los deseos enviados al universo.",
     "relight": "Encender de nuevo",
-    "openGift": "Ahora abre tu regalo",
+    "openGift": "¡Vamos a planear la pijamada! →",
     "candleAriaLit": "Soplar vela",
     "candleAriaOut": "Vela apagada"
   },
@@ -259,7 +259,16 @@
   "pijamadaPage": {
     "next": "Siguiente",
     "viewOrder": "Ver mi orden",
+    "save": "Guardar",
     "backAria": "Regresar",
+    "overview": {
+      "title": "La Pijamada",
+      "subtitle": "Diseña la noche perfecta",
+      "buildButton": "Armar Pijamada",
+      "showReceipt": "Mostrar recibo",
+      "notSelected": "Toca para elegir",
+      "editLabel": "Editar"
+    },
     "categories": [
       {
         "id": "pastel",

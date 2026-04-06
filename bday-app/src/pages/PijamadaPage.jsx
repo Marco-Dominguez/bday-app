@@ -1,32 +1,44 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
 import MiniCalendar, { formatDate } from '../components/MiniCalendar'
 import { useRequireDiscovery } from '../context/DiscoveryContext'
 import t from '../locales/es.json'
 
 const CATEGORIES = t.pijamadaPage.categories
+const STORAGE_SELECTIONS = 'pijamada-selections'
+const STORAGE_DATE = 'pijamada-date'
 
+function loadSelections() {
+  try {
+    const saved = localStorage.getItem(STORAGE_SELECTIONS)
+    if (saved) return JSON.parse(saved)
+  } catch {}
+  const init = {}
+  CATEGORIES.forEach(c => { init[c.id] = [] })
+  return init
+}
+
+function loadDate() {
+  try {
+    const saved = localStorage.getItem(STORAGE_DATE)
+    if (saved && saved !== 'null') return new Date(saved)
+  } catch {}
+  return null
+}
+
+// ─── Date Card ────────────────────────────────────────────────────────────────
 function DateCard({ selectedDate, onSelectDate, isActive }) {
+  const cat = CATEGORIES.find(c => c.isCalendar)
   return (
-    <div
-      className={`min-h-screen w-full flex flex-col items-center justify-center px-6 py-16 transition-opacity duration-500 ${
-        isActive ? 'opacity-100' : 'opacity-0 pointer-events-none absolute inset-0'
-      }`}
-    >
+    <div className={`min-h-screen w-full flex flex-col items-center justify-center px-6 py-16 transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-0 pointer-events-none absolute inset-0'}`}>
       <div className="w-full max-w-sm mx-auto flex flex-col items-center">
-        <span className="text-6xl md:text-7xl mb-6 animate-[fadeUp_0.5s_ease-out]">📅</span>
-        <h2 className="font-headline text-4xl md:text-5xl font-black italic tracking-tight text-on-background text-center mb-2 animate-[fadeUp_0.5s_ease-out_0.1s_both]">
-          La Fecha
-        </h2>
-        <p className="font-body text-base italic text-on-surface-variant mb-10 animate-[fadeUp_0.5s_ease-out_0.15s_both]">
-          Cuándo será la noche
-        </p>
-
+        <span className="text-6xl md:text-7xl mb-6 animate-[fadeUp_0.5s_ease-out]">{cat.icon}</span>
+        <h2 className="font-headline text-4xl md:text-5xl font-black italic tracking-tight text-on-background text-center mb-2 animate-[fadeUp_0.5s_ease-out_0.1s_both]">{cat.title}</h2>
+        <p className="font-body text-base italic text-on-surface-variant mb-10 animate-[fadeUp_0.5s_ease-out_0.15s_both]">{cat.subtitle}</p>
         <div className="w-full bg-surface-container border border-outline-variant/20 p-6 animate-[fadeUp_0.4s_ease-out_0.2s_both]">
           <MiniCalendar onSelect={onSelectDate} selected={selectedDate} />
         </div>
-
         {selectedDate && (
           <p className="mt-6 font-body text-lg italic text-primary text-center capitalize animate-[fadeUp_0.3s_ease-out]">
             {formatDate(selectedDate)}
@@ -37,28 +49,15 @@ function DateCard({ selectedDate, onSelectDate, isActive }) {
   )
 }
 
+// ─── Category Card ────────────────────────────────────────────────────────────
 function CategoryCard({ category, selections, onToggle, isActive }) {
   const selected = selections[category.id] || []
-
   return (
-    <div
-      className={`min-h-screen w-full flex flex-col items-center justify-center px-6 py-16 transition-opacity duration-500 ${
-        isActive ? 'opacity-100' : 'opacity-0 pointer-events-none absolute inset-0'
-      }`}
-    >
+    <div className={`min-h-screen w-full flex flex-col items-center justify-center px-6 py-16 transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-0 pointer-events-none absolute inset-0'}`}>
       <div className="w-full max-w-lg mx-auto flex flex-col items-center">
-        {/* Icon */}
         <span className="text-6xl md:text-7xl mb-6 animate-[fadeUp_0.5s_ease-out]">{category.icon}</span>
-
-        {/* Title */}
-        <h2 className="font-headline text-4xl md:text-5xl font-black italic tracking-tight text-on-background text-center mb-2 animate-[fadeUp_0.5s_ease-out_0.1s_both]">
-          {category.title}
-        </h2>
-        <p className="font-body text-base italic text-on-surface-variant mb-10 animate-[fadeUp_0.5s_ease-out_0.15s_both]">
-          {category.subtitle}
-        </p>
-
-        {/* Options */}
+        <h2 className="font-headline text-4xl md:text-5xl font-black italic tracking-tight text-on-background text-center mb-2 animate-[fadeUp_0.5s_ease-out_0.1s_both]">{category.title}</h2>
+        <p className="font-body text-base italic text-on-surface-variant mb-10 animate-[fadeUp_0.5s_ease-out_0.15s_both]">{category.subtitle}</p>
         <div className="grid grid-cols-2 gap-4 w-full">
           {category.options.map((option, i) => {
             const isSelected = selected.includes(option.id)
@@ -66,19 +65,11 @@ function CategoryCard({ category, selections, onToggle, isActive }) {
               <button
                 key={option.id}
                 onClick={() => onToggle(category.id, option.id)}
-                className={`relative flex flex-col items-center gap-3 p-6 md:p-8 border-2 transition-all duration-300 min-h-[120px] justify-center animate-[fadeUp_0.4s_ease-out_${0.2 + i * 0.08}s_both] ${
-                  isSelected
-                    ? 'border-primary bg-primary-container shadow-lg scale-[1.02]'
-                    : 'border-outline-variant/30 bg-surface-container hover:border-outline-variant hover:shadow-md'
-                }`}
+                className={`relative flex flex-col items-center gap-3 p-6 md:p-8 border-2 transition-all duration-300 min-h-[120px] justify-center ${isSelected ? 'border-primary bg-primary-container shadow-lg scale-[1.02]' : 'border-outline-variant/30 bg-surface-container hover:border-outline-variant hover:shadow-md'}`}
                 style={{ animationDelay: `${0.2 + i * 0.08}s`, animationFillMode: 'both' }}
               >
                 <span className="text-3xl md:text-4xl">{option.emoji}</span>
-                <span className={`font-label text-[12px] uppercase tracking-widest font-bold ${
-                  isSelected ? 'text-on-primary-container' : 'text-on-surface-variant'
-                }`}>
-                  {option.label}
-                </span>
+                <span className={`font-label text-[12px] uppercase tracking-widest font-bold ${isSelected ? 'text-on-primary-container' : 'text-on-surface-variant'}`}>{option.label}</span>
                 {isSelected && (
                   <div className="absolute top-2 right-2 w-5 h-5 bg-primary flex items-center justify-center">
                     <span className="material-symbols-outlined text-sm text-on-primary">check</span>
@@ -93,14 +84,15 @@ function CategoryCard({ category, selections, onToggle, isActive }) {
   )
 }
 
-function ReceiptSummary({ selections, selectedDate, onReset }) {
+// ─── Receipt ──────────────────────────────────────────────────────────────────
+function ReceiptView({ selections, selectedDate, onReset, onBack }) {
   const navigate = useNavigate()
+  const r = t.pijamadaPage.receipt
 
-  const getSelectedLabels = (categoryId) => {
-    const category = CATEGORIES.find(c => c.id === categoryId)
-    if (!category.options) return []
-    const selected = selections[categoryId] || []
-    return selected.map(id => category.options.find(o => o.id === id)).filter(Boolean)
+  const getItems = (categoryId) => {
+    const cat = CATEGORIES.find(c => c.id === categoryId)
+    if (!cat?.options) return []
+    return (selections[categoryId] || []).map(id => cat.options.find(o => o.id === id)).filter(Boolean)
   }
 
   const totalItems = Object.values(selections).reduce((sum, arr) => sum + arr.length, 0)
@@ -111,31 +103,24 @@ function ReceiptSummary({ selections, selectedDate, onReset }) {
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center px-6 py-16">
       <div className="w-full max-w-sm mx-auto animate-[fadeUp_0.5s_ease-out]">
-        {/* Receipt */}
         <div className="bg-white p-8 shadow-2xl relative">
-          {/* Zigzag top edge */}
+          {/* Zigzag top */}
           <div className="absolute -top-3 left-0 right-0 h-3 overflow-hidden">
-            <div className="w-full h-6" style={{
-              backgroundImage: 'linear-gradient(135deg, #fff 25%, transparent 25%), linear-gradient(225deg, #fff 25%, transparent 25%)',
-              backgroundSize: '12px 12px',
-              backgroundPosition: '0 0',
-            }}></div>
+            <div className="w-full h-6" style={{ backgroundImage: 'linear-gradient(135deg, #fff 25%, transparent 25%), linear-gradient(225deg, #fff 25%, transparent 25%)', backgroundSize: '12px 12px', transform: 'scaleY(-1)' }}></div>
           </div>
 
-          {/* Header */}
           <div className="text-center mb-6 pb-4 border-b border-dashed border-outline-variant/40">
-            <h2 className="font-headline text-2xl font-black italic tracking-tight">{t.pijamadaPage.receipt.title}</h2>
-            <p className="font-label text-[10px] uppercase tracking-[0.4em] text-outline mt-1">{t.pijamadaPage.receipt.subtitle}</p>
+            <h2 className="font-headline text-2xl font-black italic tracking-tight">{r.title}</h2>
+            <p className="font-label text-[10px] uppercase tracking-[0.4em] text-outline mt-1">{r.subtitle}</p>
             <div className="flex justify-between mt-3 font-label text-[10px] text-outline">
               <span>{dateStr}</span>
               <span>{timeStr}</span>
             </div>
           </div>
 
-          {/* Items */}
           <div className="space-y-4 mb-6">
             {CATEGORIES.filter(c => !c.isCalendar).map(category => {
-              const items = getSelectedLabels(category.id)
+              const items = getItems(category.id)
               if (items.length === 0) return null
               return (
                 <div key={category.id}>
@@ -143,7 +128,7 @@ function ReceiptSummary({ selections, selectedDate, onReset }) {
                     <span className="text-sm">{category.icon}</span>
                     <span className="font-label text-[10px] uppercase tracking-[0.3em] text-outline font-bold">{category.title}</span>
                   </div>
-                  {items.map((item) => (
+                  {items.map(item => (
                     <div key={item.id} className="flex justify-between items-center py-1 pl-6">
                       <span className="font-body text-sm text-on-surface">{item.emoji} {item.label}</span>
                       <span className="font-label text-[10px] text-outline">x1</span>
@@ -156,7 +141,7 @@ function ReceiptSummary({ selections, selectedDate, onReset }) {
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-sm">📅</span>
-                  <span className="font-label text-[10px] uppercase tracking-[0.3em] text-outline font-bold">{t.pijamadaPage.receipt.fechaLabel}</span>
+                  <span className="font-label text-[10px] uppercase tracking-[0.3em] text-outline font-bold">{r.fechaLabel}</span>
                 </div>
                 <div className="py-1 pl-6">
                   <span className="font-body text-sm text-on-surface capitalize">{formatDate(selectedDate)}</span>
@@ -165,56 +150,37 @@ function ReceiptSummary({ selections, selectedDate, onReset }) {
             )}
           </div>
 
-          {/* Total line */}
           <div className="border-t border-dashed border-outline-variant/40 pt-3 mb-6">
             <div className="flex justify-between items-center">
-              <span className="font-label text-[11px] uppercase tracking-[0.2em] font-bold">{t.pijamadaPage.receipt.total}</span>
-              <span className="font-headline text-lg font-black">{totalItems} {t.pijamadaPage.receipt.totalUnit}</span>
+              <span className="font-label text-[11px] uppercase tracking-[0.2em] font-bold">{r.total}</span>
+              <span className="font-headline text-lg font-black">{totalItems} {r.totalUnit}</span>
             </div>
             <div className="flex justify-between items-center mt-1">
-              <span className="font-label text-[10px] uppercase tracking-[0.2em] text-outline">{t.pijamadaPage.receipt.precioLabel}</span>
-              <span className="font-body text-sm italic text-primary">{t.pijamadaPage.receipt.precioValue}</span>
+              <span className="font-label text-[10px] uppercase tracking-[0.2em] text-outline">{r.precioLabel}</span>
+              <span className="font-body text-sm italic text-primary">{r.precioValue}</span>
             </div>
           </div>
 
-          {/* Barcode-style decoration */}
           <div className="flex justify-center gap-[2px] mb-4">
             {Array.from({ length: 30 }, (_, i) => (
-              <div
-                key={i}
-                className="bg-on-background"
-                style={{ width: Math.random() > 0.5 ? '2px' : '1px', height: '32px' }}
-              ></div>
+              <div key={i} className="bg-on-background" style={{ width: i % 3 === 0 ? '2px' : '1px', height: '32px' }}></div>
             ))}
           </div>
 
-          <p className="text-center font-body text-xs italic text-outline">
-            {t.pijamadaPage.receipt.thanks}
-          </p>
+          <p className="text-center font-body text-xs italic text-outline">{r.thanks}</p>
 
-          {/* Zigzag bottom edge */}
+          {/* Zigzag bottom */}
           <div className="absolute -bottom-3 left-0 right-0 h-3 overflow-hidden">
-            <div className="w-full h-6" style={{
-              backgroundImage: 'linear-gradient(315deg, #fff 25%, transparent 25%), linear-gradient(45deg, #fff 25%, transparent 25%)',
-              backgroundSize: '12px 12px',
-              backgroundPosition: '0 0',
-            }}></div>
+            <div className="w-full h-6" style={{ backgroundImage: 'linear-gradient(315deg, #fff 25%, transparent 25%), linear-gradient(45deg, #fff 25%, transparent 25%)', backgroundSize: '12px 12px', transform: 'scaleY(-1)' }}></div>
           </div>
         </div>
 
-        {/* Actions */}
         <div className="flex gap-4 mt-10">
-          <button
-            onClick={onReset}
-            className="flex-1 py-4 border-2 border-outline-variant/30 font-label text-[12px] uppercase tracking-widest font-bold text-outline hover:bg-surface-container transition-colors min-h-[44px]"
-          >
-            {t.pijamadaPage.receipt.reset}
+          <button onClick={onReset} className="flex-1 py-4 border-2 border-outline-variant/30 font-label text-[12px] uppercase tracking-widest font-bold text-outline hover:bg-surface-container transition-colors min-h-[44px]">
+            {r.reset}
           </button>
-          <button
-            onClick={() => navigate('/')}
-            className="flex-1 py-4 bg-on-background text-surface font-label text-[12px] uppercase tracking-widest font-bold hover:bg-on-background/80 transition-colors min-h-[44px]"
-          >
-            {t.pijamadaPage.receipt.backToMural}
+          <button onClick={onBack} className="flex-1 py-4 bg-on-background text-surface font-label text-[12px] uppercase tracking-widest font-bold hover:bg-on-background/80 transition-colors min-h-[44px]">
+            {r.backToMural}
           </button>
         </div>
       </div>
@@ -222,16 +188,131 @@ function ReceiptSummary({ selections, selectedDate, onReset }) {
   )
 }
 
+// ─── Overview ─────────────────────────────────────────────────────────────────
+function PijamadaOverview({ selections, selectedDate, onBuild, onEditCategory, onShowReceipt }) {
+  const ov = t.pijamadaPage.overview
+
+  const hasAnySelection = Object.values(selections).some(arr => arr.length > 0) || selectedDate !== null
+
+  return (
+    <div className="min-h-screen w-full px-6 pb-32 pt-24 md:pt-28">
+      <div className="max-w-lg mx-auto">
+        {/* Header */}
+        <div className="mb-10 animate-[fadeUp_0.5s_ease-out]">
+          <span className="text-4xl block mb-4">🌙</span>
+          <h1 className="font-headline text-5xl md:text-6xl font-black italic tracking-tight text-on-background">{ov.title}</h1>
+          <p className="font-body text-base italic text-on-surface-variant mt-2">{ov.subtitle}</p>
+        </div>
+
+        {/* Build CTA */}
+        <button
+          onClick={onBuild}
+          className="w-full bg-on-background text-surface font-label text-[12px] uppercase tracking-widest font-bold py-5 min-h-[56px] mb-10 hover:bg-primary transition-colors animate-[fadeUp_0.5s_ease-out_0.1s_both]"
+        >
+          {ov.buildButton} →
+        </button>
+
+        {/* Category mini-cards grid */}
+        <div className="grid grid-cols-2 gap-3 mb-10">
+          {CATEGORIES.map((category, i) => {
+            const isCalendar = category.isCalendar
+            const selectedIds = isCalendar ? [] : (selections[category.id] || [])
+            const hasDate = isCalendar && selectedDate
+            const hasSelection = isCalendar ? hasDate : selectedIds.length > 0
+
+            const selectedItems = isCalendar
+              ? []
+              : selectedIds.map(id => category.options.find(o => o.id === id)).filter(Boolean)
+
+            return (
+              <button
+                key={category.id}
+                onClick={() => onEditCategory(i)}
+                className={`text-left p-4 border-2 transition-all duration-300 min-h-[100px] flex flex-col gap-2 animate-[fadeUp_0.4s_ease-out_both] ${
+                  hasSelection
+                    ? 'border-primary/60 bg-primary-container'
+                    : 'border-outline-variant/30 bg-surface-container hover:border-outline-variant'
+                }`}
+                style={{ animationDelay: `${0.15 + i * 0.06}s` }}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xl">{category.icon}</span>
+                  {hasSelection && (
+                    <span className="material-symbols-outlined text-sm text-primary">check_circle</span>
+                  )}
+                </div>
+                <span className={`font-label text-[10px] uppercase tracking-widest font-bold leading-tight ${hasSelection ? 'text-on-primary-container' : 'text-on-surface-variant'}`}>
+                  {category.title}
+                </span>
+                {hasSelection ? (
+                  <div className="flex flex-wrap gap-1 mt-auto">
+                    {isCalendar ? (
+                      <span className="font-body text-[10px] italic text-on-primary-container/80 capitalize leading-tight">
+                        {formatDate(selectedDate)}
+                      </span>
+                    ) : (
+                      selectedItems.slice(0, 2).map(item => (
+                        <span key={item.id} className="text-[11px]">{item.emoji}</span>
+                      ))
+                    )}
+                    {!isCalendar && selectedItems.length > 2 && (
+                      <span className="font-label text-[9px] text-on-primary-container/60">+{selectedItems.length - 2}</span>
+                    )}
+                  </div>
+                ) : (
+                  <span className="font-body text-[10px] italic text-outline/60 mt-auto">{ov.notSelected}</span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Show receipt button */}
+        <button
+          onClick={onShowReceipt}
+          disabled={!hasAnySelection}
+          className={`w-full py-4 border-2 font-label text-[12px] uppercase tracking-widest font-bold min-h-[44px] transition-all ${
+            hasAnySelection
+              ? 'border-primary text-primary hover:bg-primary hover:text-on-primary'
+              : 'border-outline-variant/20 text-outline/30 cursor-not-allowed'
+          }`}
+        >
+          {ov.showReceipt}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// ─── Page ─────────────────────────────────────────────────────────────────────
 export default function PijamadaPage() {
   useRequireDiscovery()
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  const [selections, setSelections] = useState(loadSelections)
+  const [selectedDate, setSelectedDate] = useState(loadDate)
+  const [view, setView] = useState('overview')   // 'overview' | 'stepper' | 'receipt'
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [selections, setSelections] = useState(() => {
-    const initial = {}
-    CATEGORIES.forEach(c => { initial[c.id] = [] })
-    return initial
-  })
-  const [selectedDate, setSelectedDate] = useState(null)
-  const [showReceipt, setShowReceipt] = useState(false)
+  const [isSingleStep, setIsSingleStep] = useState(false)
+
+  // Persist to localStorage
+  useEffect(() => {
+    localStorage.setItem(STORAGE_SELECTIONS, JSON.stringify(selections))
+  }, [selections])
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_DATE, selectedDate ? selectedDate.toISOString() : 'null')
+  }, [selectedDate])
+
+  // Handle navigation state from CakePage
+  useEffect(() => {
+    if (location.state?.openStepper) {
+      setCurrentIndex(location.state.startStep ?? 0)
+      setIsSingleStep(false)
+      setView('stepper')
+    }
+  }, [])
 
   const toggleOption = (categoryId, optionId) => {
     setSelections(prev => {
@@ -249,42 +330,59 @@ export default function PijamadaPage() {
     : (selections[currentCategory?.id] || []).length > 0
 
   const handleNext = () => {
-    if (currentIndex < CATEGORIES.length - 1) {
+    if (isSingleStep) {
+      setView('overview')
+    } else if (currentIndex < CATEGORIES.length - 1) {
       setCurrentIndex(prev => prev + 1)
     } else {
-      setShowReceipt(true)
+      setView('receipt')
     }
   }
 
   const handleBack = () => {
-    if (showReceipt) {
-      setShowReceipt(false)
+    if (isSingleStep) {
+      setView('overview')
     } else if (currentIndex > 0) {
       setCurrentIndex(prev => prev - 1)
+    } else {
+      setView('overview')
     }
   }
 
+  const handleBuild = () => {
+    setCurrentIndex(0)
+    setIsSingleStep(false)
+    setView('stepper')
+  }
+
+  const handleEditCategory = (index) => {
+    setCurrentIndex(index)
+    setIsSingleStep(true)
+    setView('stepper')
+  }
+
   const handleReset = () => {
-    const initial = {}
-    CATEGORIES.forEach(c => { initial[c.id] = [] })
-    setSelections(initial)
+    const init = {}
+    CATEGORIES.forEach(c => { init[c.id] = [] })
+    setSelections(init)
     setSelectedDate(null)
     setCurrentIndex(0)
-    setShowReceipt(false)
+    setView('overview')
   }
+
+  const isInStepper = view === 'stepper'
+  const isInReceipt = view === 'receipt'
+  const isInOverview = view === 'overview'
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
       <SideNavBar />
 
-      {/* Subtle pattern */}
-      <div className="fixed inset-0 opacity-[0.02] pointer-events-none" style={{
-        backgroundImage: 'radial-gradient(circle, #7b6100 1px, transparent 1px)',
-        backgroundSize: '24px 24px',
-      }}></div>
+      {/* Subtle dot pattern */}
+      <div className="fixed inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle, #7b6100 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
 
-      {/* Progress bar */}
-      {!showReceipt && (
+      {/* Progress bar — stepper only */}
+      {isInStepper && (
         <div className="fixed top-0 left-0 right-0 z-40 h-1 bg-outline-variant/10">
           <div
             className="h-full gold-leaf-gradient transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
@@ -293,51 +391,64 @@ export default function PijamadaPage() {
         </div>
       )}
 
-      {/* Step indicator */}
-      {!showReceipt && (
+      {/* Step indicator — stepper only */}
+      {isInStepper && (
         <div className="fixed top-6 right-6 z-40 font-label text-[11px] uppercase tracking-[0.3em] text-outline">
           {currentIndex + 1} / {CATEGORIES.length}
         </div>
       )}
 
-      {/* Category cards */}
+      {/* Views */}
       <div className="relative">
-        {showReceipt ? (
-          <ReceiptSummary selections={selections} selectedDate={selectedDate} onReset={handleReset} />
-        ) : (
-          CATEGORIES.map((category, i) =>
-            category.isCalendar ? (
-              <DateCard
-                key={category.id}
-                selectedDate={selectedDate}
-                onSelectDate={setSelectedDate}
-                isActive={i === currentIndex}
-              />
-            ) : (
-              <CategoryCard
-                key={category.id}
-                category={category}
-                selections={selections}
-                onToggle={toggleOption}
-                isActive={i === currentIndex}
-              />
-            )
+        {isInOverview && (
+          <PijamadaOverview
+            selections={selections}
+            selectedDate={selectedDate}
+            onBuild={handleBuild}
+            onEditCategory={handleEditCategory}
+            onShowReceipt={() => setView('receipt')}
+          />
+        )}
+
+        {isInStepper && CATEGORIES.map((category, i) =>
+          category.isCalendar ? (
+            <DateCard
+              key={category.id}
+              selectedDate={selectedDate}
+              onSelectDate={setSelectedDate}
+              isActive={i === currentIndex}
+            />
+          ) : (
+            <CategoryCard
+              key={category.id}
+              category={category}
+              selections={selections}
+              onToggle={toggleOption}
+              isActive={i === currentIndex}
+            />
           )
+        )}
+
+        {isInReceipt && (
+          <ReceiptView
+            selections={selections}
+            selectedDate={selectedDate}
+            onReset={handleReset}
+            onBack={() => setView('overview')}
+          />
         )}
       </div>
 
-      {/* Navigation buttons */}
-      {!showReceipt && (
+      {/* Nav buttons — stepper only */}
+      {isInStepper && (
         <div className="fixed bottom-0 left-0 right-0 z-40 px-6 py-6 flex gap-4 max-w-lg mx-auto">
-          {currentIndex > 0 && (
-            <button
-              onClick={handleBack}
-              className="py-4 px-6 border-2 border-outline-variant/30 bg-background font-label text-[12px] uppercase tracking-widest font-bold text-outline hover:bg-surface-container transition-colors min-h-[44px]"
-              aria-label={t.pijamadaPage.backAria}
-            >
-              <span className="material-symbols-outlined text-lg">arrow_back</span>
-            </button>
-          )}
+          <button
+            onClick={handleBack}
+            className="py-4 px-6 border-2 border-outline-variant/30 bg-background font-label text-[12px] uppercase tracking-widest font-bold text-outline hover:bg-surface-container transition-colors min-h-[44px]"
+            aria-label={t.pijamadaPage.backAria}
+          >
+            <span className="material-symbols-outlined text-lg">arrow_back</span>
+          </button>
           <button
             onClick={handleNext}
             disabled={!canProceed}
@@ -347,7 +458,12 @@ export default function PijamadaPage() {
                 : 'bg-outline-variant/20 text-outline/40 cursor-not-allowed'
             }`}
           >
-            {currentIndex < CATEGORIES.length - 1 ? t.pijamadaPage.next : t.pijamadaPage.viewOrder}
+            {isSingleStep
+              ? t.pijamadaPage.save
+              : currentIndex < CATEGORIES.length - 1
+                ? t.pijamadaPage.next
+                : t.pijamadaPage.viewOrder
+            }
           </button>
         </div>
       )}
