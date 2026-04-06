@@ -26,8 +26,12 @@ export default function GiftRevealPage() {
 
           {!revealed ? (
             <div
+              role="button"
+              tabIndex={0}
               onClick={handleReveal}
-              className={`bg-surface-container-lowest w-72 md:w-80 h-80 md:h-96 shadow-2xl border-[6px] border-double border-surface-container-high flex flex-col items-center justify-center p-10 cursor-pointer hover:-translate-y-2 transition-transform mx-auto ${
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleReveal() } }}
+              aria-label="Tap para revelar tu regalo"
+              className={`bg-surface-container-lowest w-72 md:w-80 h-80 md:h-96 shadow-2xl border-[6px] border-double border-surface-container-high flex flex-col items-center justify-center p-10 cursor-pointer hover:-translate-y-2 transition-transform mx-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                 shaking ? 'animate-[shake_0.6s_ease-in-out]' : ''
               }`}
             >
@@ -61,21 +65,6 @@ export default function GiftRevealPage() {
       </main>
       <Footer />
 
-      <style>{`
-        @keyframes shake {
-          0%, 100% { transform: translateX(0) rotate(0deg); }
-          15% { transform: translateX(-8px) rotate(-2deg); }
-          30% { transform: translateX(8px) rotate(2deg); }
-          45% { transform: translateX(-6px) rotate(-1deg); }
-          60% { transform: translateX(6px) rotate(1deg); }
-          75% { transform: translateX(-3px) rotate(-0.5deg); }
-          90% { transform: translateX(3px) rotate(0.5deg); }
-        }
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(24px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
     </div>
   )
 }

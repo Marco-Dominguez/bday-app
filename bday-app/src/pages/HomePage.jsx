@@ -52,13 +52,24 @@ const sections = [
 ]
 
 function SealedCard({ section, onReveal, index }) {
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      onReveal()
+    }
+  }
+
   return (
     <div
+      role="button"
+      tabIndex={0}
       onClick={onReveal}
-      className={`${section.span} cursor-pointer group animate-[fadeUp_0.6s_ease-out_${0.6 + index * 0.15}s_both]`}
+      onKeyDown={handleKeyDown}
+      aria-label={`Descubrir sección ${section.number}: ${section.verb}`}
+      className={`${section.span} cursor-pointer group animate-[fadeUp_0.6s_ease-out_${0.6 + index * 0.15}s_both] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`}
       style={{ animationDelay: `${0.6 + index * 0.15}s`, animationFillMode: 'both' }}
     >
-      <div className={`relative bg-[#e8e6da] dark:bg-[#2a2a22] shadow-lg transform ${section.rotation} group-hover:rotate-0 transition-all duration-500 overflow-hidden group-hover:shadow-xl`}>
+      <div className={`relative bg-surface-variant shadow-lg transform ${section.rotation} group-hover:rotate-0 transition-all duration-500 overflow-hidden group-hover:shadow-xl`}>
         {/* Sealed pattern */}
         <div className="aspect-[16/10] flex flex-col items-center justify-center relative">
           {/* Cross pattern like wrapping paper */}
@@ -69,14 +80,14 @@ function SealedCard({ section, onReveal, index }) {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-10 h-full gold-leaf-gradient opacity-30"></div>
           <div className="absolute top-1/2 left-0 -translate-y-1/2 w-full h-10 gold-leaf-gradient opacity-30"></div>
           {/* Center seal */}
-          <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#d4cfc0] dark:bg-[#3a3a30] border-4 border-[#c5c0b0] dark:border-[#4a4a3a] flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+          <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-surface-dim dark:bg-surface-container-high border-4 border-outline-variant flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
             <span className="font-headline text-2xl md:text-3xl font-black text-outline/60">{section.number}</span>
           </div>
           {/* Tape strips */}
           <div className="absolute -top-2 left-[20%] w-24 h-6 tape-overlay rotate-[-3deg]"></div>
           <div className="absolute -bottom-2 right-[15%] w-20 h-6 tape-overlay rotate-[2deg]"></div>
         </div>
-        <div className="p-6 md:p-8 bg-[#e8e6da] dark:bg-[#2a2a22]">
+        <div className="p-6 md:p-8 bg-surface-variant">
           <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline/50 mb-2 block">{section.number} — {section.verb}</span>
           <h2 className="font-headline text-2xl md:text-3xl font-black italic tracking-tight text-on-surface/40">???</h2>
           <p className="font-body text-sm italic text-on-surface-variant/40 mt-2">Toca para descubrir</p>
@@ -88,16 +99,26 @@ function SealedCard({ section, onReveal, index }) {
   )
 }
 
-function RevealedCard({ section, index }) {
+function RevealedCard({ section }) {
   const navigate = useNavigate()
 
   const handleClick = () => navigate(section.path)
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      handleClick()
+    }
+  }
 
   if (section.style === 'letter') {
     return (
       <div
+        role="button"
+        tabIndex={0}
         onClick={handleClick}
-        className={`${section.span} cursor-pointer group animate-[revealPop_0.6s_ease-out]`}
+        onKeyDown={handleKeyDown}
+        aria-label={`Ir a ${section.title}`}
+        className={`${section.span} cursor-pointer group animate-[revealPop_0.6s_ease-out] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`}
       >
         <div className={`bg-white p-10 md:p-14 shadow-[20px_20px_60px_rgba(0,0,0,0.06)] border-l-[10px] border-primary transform ${section.rotation} group-hover:rotate-0 transition-transform duration-500`}>
           <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline mb-4 block">{section.number} — {section.verb}</span>
@@ -114,19 +135,23 @@ function RevealedCard({ section, index }) {
   if (section.style === 'vinyl') {
     return (
       <div
+        role="button"
+        tabIndex={0}
         onClick={handleClick}
-        className={`${section.span} cursor-pointer group animate-[revealPop_0.6s_ease-out]`}
+        onKeyDown={handleKeyDown}
+        aria-label={`Ir a ${section.title}`}
+        className={`${section.span} cursor-pointer group animate-[revealPop_0.6s_ease-out] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`}
       >
-        <div className={`bg-on-background p-8 md:p-10 shadow-[0_40px_80px_rgba(0,0,0,0.2)] transform ${section.rotation} group-hover:rotate-0 transition-transform duration-500 flex items-center gap-8`}>
-          <div className="w-28 h-28 md:w-36 md:h-36 rounded-full bg-[#0a0a08] shadow-xl flex items-center justify-center flex-shrink-0 group-hover:rotate-[60deg] transition-transform duration-1000">
+        <div className={`bg-on-background p-8 md:p-10 shadow-[0_40px_80px_rgba(0,0,0,0.2)] transform ${section.rotation} group-hover:rotate-0 transition-transform duration-500 flex flex-col lg:flex-row items-center gap-6 lg:gap-8 overflow-hidden`}>
+          <div className="w-24 h-24 md:w-28 md:h-28 lg:w-36 lg:h-36 rounded-full bg-inverse-surface shadow-xl flex items-center justify-center flex-shrink-0 group-hover:rotate-[60deg] transition-transform duration-1000">
             <div className="w-full h-full rounded-full border-[6px] border-white/5 flex items-center justify-center">
-              <div className="w-10 h-10 md:w-12 md:h-12 bg-primary-container rounded-full shadow-inner"></div>
+              <div className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 bg-primary-container rounded-full shadow-inner"></div>
             </div>
           </div>
-          <div>
-            <span className="font-label text-[11px] uppercase tracking-[0.3em] text-[#828177] mb-2 block">{section.number} — {section.verb}</span>
-            <h2 className="font-headline text-3xl md:text-4xl font-black italic text-[#f6f4ea] tracking-tight leading-[0.95]">{section.title}</h2>
-            <p className="font-body text-sm italic text-[#a09f93] mt-3">{section.description}</p>
+          <div className="text-center lg:text-left">
+            <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline mb-2 block">{section.number} — {section.verb}</span>
+            <h2 className="font-headline text-2xl md:text-3xl lg:text-4xl font-black italic text-surface-container tracking-tight leading-[0.95]">{section.title}</h2>
+            <p className="font-body text-sm italic text-outline-variant mt-3">{section.description}</p>
           </div>
         </div>
       </div>
@@ -136,8 +161,12 @@ function RevealedCard({ section, index }) {
   // photo style (gifts + cake)
   return (
     <div
+      role="button"
+      tabIndex={0}
       onClick={handleClick}
-      className={`${section.span} cursor-pointer group animate-[revealPop_0.6s_ease-out]`}
+      onKeyDown={handleKeyDown}
+      aria-label={`Ir a ${section.title}`}
+      className={`${section.span} cursor-pointer group animate-[revealPop_0.6s_ease-out] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`}
     >
       <div className={`bg-white shadow-[0_30px_60px_rgba(56,56,48,0.1)] transform ${section.rotation} group-hover:rotate-0 transition-transform duration-500 overflow-hidden`}>
         {section.key === 'gifts' && <div className="absolute -top-5 left-1/4 w-40 h-8 tape-overlay z-10"></div>}
@@ -169,6 +198,7 @@ export default function HomePage() {
     <div className="min-h-screen mural-gradient relative overflow-hidden">
       <SideNavBar />
 
+      <main>
       {/* Hero */}
       <section className="px-6 md:px-16 pt-14 md:pt-24 pb-6 md:pb-12 max-w-7xl mx-auto">
         <p className="font-label text-[11px] uppercase tracking-[0.5em] text-outline mb-3 md:mb-4 animate-[fadeUp_0.6s_ease-out_0.2s_both]">Birthday Edition — 2026</p>
@@ -211,6 +241,7 @@ export default function HomePage() {
           )}
         </div>
       </section>
+      </main>
 
       {/* Bottom */}
       <footer className="px-8 md:px-16 py-12 md:py-16 text-center border-t border-outline-variant/20">
@@ -229,17 +260,6 @@ export default function HomePage() {
         )}
       </footer>
 
-      <style>{`
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(24px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes revealPop {
-          0% { opacity: 0; transform: scale(0.9) rotate(0deg); }
-          50% { transform: scale(1.02); }
-          100% { opacity: 1; transform: scale(1); }
-        }
-      `}</style>
     </div>
   )
 }

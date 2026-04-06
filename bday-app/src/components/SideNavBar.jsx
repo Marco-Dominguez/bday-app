@@ -25,12 +25,12 @@ export default function SideNavBar() {
       {/* Toggle button */}
       <button
         onClick={() => setOpen(true)}
-        className={`fixed top-6 left-6 z-50 w-11 h-11 flex items-center justify-center bg-[#f6f4ea] dark:bg-[#252520] border border-outline-variant/20 shadow-lg hover:shadow-xl transition-all hover:scale-105 ${
+        className={`fixed top-6 left-6 z-50 w-11 h-11 flex items-center justify-center bg-surface-container border border-outline-variant/20 shadow-lg hover:shadow-xl transition-all hover:scale-105 ${
           open ? 'opacity-0 pointer-events-none' : 'opacity-100'
         }`}
         aria-label="Open menu"
       >
-        <span className="material-symbols-outlined text-xl text-on-background dark:text-[#eae8dd]">menu</span>
+        <span className="material-symbols-outlined text-xl text-on-background">menu</span>
         {/* Discovery badge */}
         {discoveredCount > 0 && discoveredCount < 4 && (
           <span className="absolute -top-1 -right-1 w-4 h-4 bg-primary text-on-primary font-label text-[9px] font-bold flex items-center justify-center">
@@ -49,21 +49,21 @@ export default function SideNavBar() {
 
       {/* Panel */}
       <aside
-        className={`fixed left-0 top-0 h-full flex flex-col py-8 px-8 w-72 bg-[#f6f4ea] dark:bg-[#252520] border-r border-outline-variant/10 z-[60] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+        className={`fixed left-0 top-0 h-full flex flex-col py-8 px-8 w-72 bg-surface-container border-r border-outline-variant/10 z-[60] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Header */}
         <div className="flex items-start justify-between mb-10">
           <div>
-            <Link to="/" onClick={() => setOpen(false)} className="font-headline text-2xl font-black tracking-tighter italic text-on-background dark:text-[#eae8dd] block mb-1">
+            <Link to="/" onClick={() => setOpen(false)} className="font-headline text-2xl font-black tracking-tighter italic text-on-background block mb-1">
               THE CURATOR
             </Link>
             <p className="text-[11px] uppercase tracking-[0.4em] text-outline opacity-60">Birthday Edition</p>
           </div>
           <button
             onClick={() => setOpen(false)}
-            className="w-9 h-9 flex items-center justify-center hover:bg-[#eae8dd] dark:hover:bg-[#383830] transition-colors mt-1 -mr-2"
+            className="w-9 h-9 flex items-center justify-center hover:bg-surface-container-highest transition-colors mt-1 -mr-2"
             aria-label="Close menu"
           >
             <span className="material-symbols-outlined text-xl text-outline">close</span>
@@ -79,8 +79,8 @@ export default function SideNavBar() {
               onClick={() => setOpen(false)}
               className={`w-full text-left flex items-center space-x-4 px-4 py-4 font-label text-[12px] font-bold uppercase tracking-widest transition-all group ${
                 isActive(item.path)
-                  ? 'text-on-background dark:text-white bg-[#eae8dd] dark:bg-[#383830] shadow-sm'
-                  : 'text-outline dark:text-[#a09f93] hover:bg-[#eae8dd] hover:text-on-background'
+                  ? 'text-on-background bg-surface-container-highest shadow-sm'
+                  : 'text-outline hover:bg-surface-container-highest hover:text-on-background'
               } ${!item.alwaysVisible ? 'animate-[slideIn_0.4s_ease-out]' : ''}`}
             >
               <span className={`material-symbols-outlined text-lg transition-transform ${!isActive(item.path) ? 'group-hover:scale-110' : ''}`}>{item.icon}</span>
@@ -124,12 +124,6 @@ export default function SideNavBar() {
         </div>
       </aside>
 
-      <style>{`
-        @keyframes slideIn {
-          from { opacity: 0; transform: translateX(-12px); }
-          to { opacity: 1; transform: translateX(0); }
-        }
-      `}</style>
     </>
   )
 }

@@ -9,7 +9,7 @@ export default function GiftsPage() {
       <SideNavBar />
       <main className="flex-1 px-6 md:px-12 lg:px-16 py-10 md:py-16">
         {/* Header */}
-        <div className="max-w-5xl">
+        <div className="w-full">
           <div className="flex justify-between items-start mb-2">
             <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline font-bold">Portfolio Exhibition // Autumn 2024</span>
             <div className="text-right hidden md:block">
@@ -25,7 +25,7 @@ export default function GiftsPage() {
         </div>
 
         {/* Gift Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 max-w-5xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 w-full">
 
           {/* Cine de Verano Club — Large Card */}
           <div className="lg:col-span-7 bg-surface-container-lowest shadow-xl">
@@ -34,6 +34,7 @@ export default function GiftsPage() {
               <img
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLO745YsSGgtnaQCZZAFa4Ad6jhQ-iodAfWUAoFtXFFejr0bUguLB0DAClztg8EGW_msSB911hR88DML3-VioWqIecPo7XKzPmGU77lGhai8H7DNhnbUBVnHz3OAju-3jUtsLiOM6nI-DDf-pl8cXQ9A7QRSwvic894VcEPbW5Hp1Kb2bBkxfUqABd48s9weAPGhwdbrV9G7CQzR8GzudNz5bnRENqM5VvNoO7yTJiXzMR899yGPPFKfXaEadBGvws_rqvhfEJwv46"
                 alt="Cine de Verano Club"
+                loading="lazy"
                 className="w-full aspect-[16/10] object-cover"
               />
             </div>
@@ -57,7 +58,7 @@ export default function GiftsPage() {
                     <span className="font-headline text-sm font-bold uppercase">Palacio Real</span>
                   </div>
                 </div>
-                <button className="bg-on-background text-background font-label text-[11px] uppercase tracking-[0.2em] px-6 py-3 font-bold hover:bg-on-background/90 transition-colors">
+                <button className="bg-on-background text-background font-label text-[11px] uppercase tracking-[0.2em] px-6 py-3.5 min-h-[44px] font-bold hover:bg-on-background/90 transition-colors">
                   Claim Invitation
                 </button>
               </div>
@@ -86,7 +87,7 @@ export default function GiftsPage() {
             </div>
 
             {/* Atelier Pottery Workshop */}
-            <div className="bg-surface-container-lowest p-6 md:p-8 shadow-lg border border-outline-variant/15">
+            <div className="bg-surface-container-lowest p-6 md:p-8 shadow-lg border border-outline-variant/15 flex-1">
               <div className="flex items-start justify-between mb-4">
                 <span className="font-label text-[11px] uppercase tracking-[0.15em] text-outline">Voucher #882</span>
                 <span className="material-symbols-outlined text-xl text-outline">palette</span>
@@ -111,6 +112,7 @@ export default function GiftsPage() {
               <img
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcLwO6AdXgw94Homy5uNIzToae1WSkO6iCxLmqmqVcHZVMrMzyrMHnpknDhAnnSCkQXSPrRGi5nUGUUOYVmk-cuXVvGr1t-Jyh3fRSohnrf5c6L1XW-53SlCJ8PyrtpcjNK6OoPQI9toCGeBDB7CnCsq1k0DsEDx0zDv1t0QgoG21PLCB2NC3oXfeu4jVAms3KMwKJ0RtYGdqEAddBxgpDIvWqGKUpHyu-jMQMddANZ_S1k8qV43-aE-qtmHKfT-bUQhZXvpp_DBWu"
                 alt="Rare Book Subscription"
+                loading="lazy"
                 className="w-full aspect-[3/4] object-cover grayscale"
               />
             </div>
@@ -122,7 +124,7 @@ export default function GiftsPage() {
                   Twelve months of meticulously selected first-editions and rare finds delivered to your study.
                 </p>
               </div>
-              <span className="font-label text-[11px] uppercase tracking-[0.15em] text-on-background font-bold mt-4 inline-flex items-center gap-1 cursor-pointer hover:text-primary transition-colors">
+              <span className="font-label text-[11px] uppercase tracking-[0.15em] text-on-background font-bold mt-4 inline-flex items-center gap-1 cursor-pointer hover:text-primary transition-colors py-2.5 min-h-[44px]">
                 Discover the Library <span className="text-base">→</span>
               </span>
             </div>
@@ -132,7 +134,7 @@ export default function GiftsPage() {
           <div className="lg:col-span-7 bg-on-background text-background p-8 md:p-10 shadow-xl relative overflow-hidden">
             <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline block mb-4">Membership Portal</span>
             <h3 className="font-headline text-4xl md:text-5xl lg:text-6xl font-black italic uppercase leading-[0.9] mb-6">The Collector&rsquo;s Archive</h3>
-            <p className="font-body text-base md:text-lg italic text-[#a09f93] leading-relaxed max-w-md mb-8">
+            <p className="font-body text-base md:text-lg italic text-outline-variant leading-relaxed max-w-md mb-8">
               Synchronize your physical collection with our digital vault. Every token becomes a permanent memory in your editorial workspace.
             </p>
             <button className="gold-leaf-gradient text-on-primary font-label text-[11px] uppercase tracking-[0.2em] px-8 py-4 font-bold hover:scale-[0.98] transition-transform">
@@ -142,6 +144,7 @@ export default function GiftsPage() {
               <img
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIkib_9CMDrogdpr16O5yBCXkuiq3MSSaICsPhZiMkt7fhkZZsypGwCMEB1AuL2rikr3W0bECU6Aa31gLiPINF8zBwUq7R6q5dgSL1Ya1LdOfKNKb07p_RiQKmtOa7hy6s1POQRZoOX2y-4qT0si_dei-a7_bBhAy6lG2G40hvuoeYiuvIYzgtqGhRWPGx_hNjBPR74Ird_EIFWPmw86qYQQkESC6CL685gHfKip97ReA_v7NyWf56ox80zTWg-C5epNefWoy_p60O"
                 alt=""
+                loading="lazy"
                 className="w-full h-full object-cover shadow-lg"
               />
             </div>

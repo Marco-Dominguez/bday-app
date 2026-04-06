@@ -5,7 +5,7 @@ import { useRequireDiscovery } from '../context/DiscoveryContext'
 export default function LetterPage() {
   useRequireDiscovery()
   return (
-    <div className="flex flex-col min-h-screen bg-[#fdffda]">
+    <div className="flex flex-col min-h-screen bg-background">
       <SideNavBar />
       <main className="flex-1 p-8 md:p-12 lg:p-24 max-w-[1400px] mx-auto w-full">
         <article className="bg-white p-8 md:p-12 lg:p-24 shadow-2xl border-l-8 border-primary relative">

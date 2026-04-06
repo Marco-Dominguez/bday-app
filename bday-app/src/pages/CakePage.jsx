@@ -101,18 +101,6 @@ export default function CakePage() {
       </main>
       <Footer />
 
-      <style>{`
-        @keyframes flicker {
-          0%, 100% { transform: scaleY(1) scaleX(1); }
-          25% { transform: scaleY(1.1) scaleX(0.9); }
-          50% { transform: scaleY(0.95) scaleX(1.05); }
-          75% { transform: scaleY(1.05) scaleX(0.95); }
-        }
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(24px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
     </div>
   )
 }

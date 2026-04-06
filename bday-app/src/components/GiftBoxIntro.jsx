@@ -28,10 +28,9 @@ export default function GiftBoxIntro({ onComplete }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[200] flex flex-col items-center justify-center transition-opacity duration-700 ${
+      className={`fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#1a1a14] transition-opacity duration-700 ${
         opening ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
-      style={{ background: '#1a1a14' }}
     >
       {/* Subtle pattern overlay */}
       <div className="absolute inset-0 opacity-[0.03]" style={{
@@ -40,7 +39,7 @@ export default function GiftBoxIntro({ onComplete }) {
       }}></div>
 
       {/* Title above box */}
-      <p className={`font-label text-[11px] uppercase tracking-[0.5em] text-[#828177] mb-8 transition-all duration-700 ${
+      <p className={`font-label text-[11px] uppercase tracking-[0.5em] text-outline mb-8 transition-all duration-700 ${
         opening ? 'opacity-0 -translate-y-4' : 'opacity-100'
       }`}>
         A Gift for You
@@ -51,12 +50,12 @@ export default function GiftBoxIntro({ onComplete }) {
         opening ? 'scale-[1.8] opacity-0 rotate-6' : 'scale-100 opacity-100 rotate-0'
       }`}>
         {/* Lid surface */}
-        <div className="absolute inset-0 bg-[#f6f4ea] shadow-[0_0_80px_rgba(245,206,83,0.15)]">
+        <div className="absolute inset-0 bg-surface-container shadow-[0_0_80px_rgba(245,206,83,0.15)]">
           {/* Inner border detail */}
-          <div className="absolute inset-5 md:inset-6 border border-[#e0ddd0]"></div>
+          <div className="absolute inset-5 md:inset-6 border border-outline-variant"></div>
           {/* Center text */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-            <span className="font-body text-lg italic text-[#c5c2b5] select-none">para ti</span>
+            <span className="font-body text-lg italic text-outline-variant select-none">para ti</span>
           </div>
         </div>
 
@@ -127,7 +126,7 @@ export default function GiftBoxIntro({ onComplete }) {
       </div>
 
       {/* Instruction */}
-      <p className={`font-body text-base italic text-[#6b6a60] mt-10 transition-all duration-700 ${
+      <p className={`font-body text-base italic text-on-surface-variant mt-10 transition-all duration-700 ${
         opening ? 'opacity-0 translate-y-4' : 'opacity-100'
       }`}>
         {remaining === 3 && 'Tap each ribbon to unwrap...'}
@@ -144,37 +143,12 @@ export default function GiftBoxIntro({ onComplete }) {
           <div
             key={i}
             className={`w-2 h-2 rounded-full transition-all duration-500 ${
-              i < remaining ? 'bg-[#f5ce53]' : 'bg-[#383830]'
+              i < remaining ? 'bg-primary-container' : 'bg-on-background'
             }`}
           ></div>
         ))}
       </div>
 
-      <style>{`
-        @keyframes slideRight {
-          to { transform: translateX(110%) translateY(-50%); opacity: 0; }
-        }
-        @keyframes slideDown {
-          to { transform: translateY(110%) translateX(-50%); opacity: 0; }
-        }
-        @keyframes popAway {
-          0% { transform: scale(1); opacity: 1; }
-          50% { transform: scale(1.3); opacity: 0.5; }
-          100% { transform: scale(0); opacity: 0; }
-        }
-        @keyframes ribbonAppearH {
-          from { transform: translateY(-50%) scaleX(0); opacity: 0; }
-          to { transform: translateY(-50%) scaleX(1); opacity: 1; }
-        }
-        @keyframes ribbonAppearV {
-          from { transform: translateX(-50%) scaleY(0); opacity: 0; }
-          to { transform: translateX(-50%) scaleY(1); opacity: 1; }
-        }
-        @keyframes bowAppear {
-          from { transform: translate(-50%, -50%) scale(0) rotate(-90deg); opacity: 0; }
-          to { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
-        }
-      `}</style>
     </div>
   )
 }
