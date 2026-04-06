@@ -265,10 +265,13 @@
       "title": "La Pijamada",
       "subtitle": "Diseña la noche perfecta",
       "buildButton": "Armar Pijamada",
+      "rebuildButton": "Volver a armar la pijamada",
       "showReceipt": "Mostrar recibo",
       "notSelected": "Toca para elegir",
       "editLabel": "Editar"
     },
+    "timeQuestion": "¿A qué hora empieza?",
+    "timePlaceholder": "Selecciona una hora",
     "categories": [
       {
         "id": "pastel",

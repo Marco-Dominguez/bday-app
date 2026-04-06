@@ -8,6 +8,7 @@ import t from '../locales/es.json'
 const CATEGORIES = t.pijamadaPage.categories
 const STORAGE_SELECTIONS = 'pijamada-selections'
 const STORAGE_DATE = 'pijamada-date'
+const STORAGE_TIME = 'pijamada-time'
 
 function loadSelections() {
   try {
@@ -27,8 +28,24 @@ function loadDate() {
   return null
 }
 
+function loadTime() {
+  try {
+    const saved = localStorage.getItem(STORAGE_TIME)
+    if (saved && saved !== 'null') return saved
+  } catch {}
+  return null
+}
+
+function formatTime(timeStr) {
+  if (!timeStr) return null
+  const [h, m] = timeStr.split(':').map(Number)
+  const period = h >= 12 ? 'PM' : 'AM'
+  const hour = h % 12 || 12
+  return `${hour}:${m.toString().padStart(2, '0')} ${period}`
+}
+
 // ─── Date Card ────────────────────────────────────────────────────────────────
-function DateCard({ selectedDate, onSelectDate, isActive }) {
+function DateCard({ selectedDate, onSelectDate, selectedTime, onSelectTime, isActive }) {
   const cat = CATEGORIES.find(c => c.isCalendar)
   return (
     <div className={`min-h-screen w-full flex flex-col items-center justify-center px-6 py-16 transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-0 pointer-events-none absolute inset-0'}`}>
@@ -36,13 +53,39 @@ function DateCard({ selectedDate, onSelectDate, isActive }) {
         <span className="text-6xl md:text-7xl mb-6 animate-[fadeUp_0.5s_ease-out]">{cat.icon}</span>
         <h2 className="font-headline text-4xl md:text-5xl font-black italic tracking-tight text-on-background text-center mb-2 animate-[fadeUp_0.5s_ease-out_0.1s_both]">{cat.title}</h2>
         <p className="font-body text-base italic text-on-surface-variant mb-10 animate-[fadeUp_0.5s_ease-out_0.15s_both]">{cat.subtitle}</p>
+
+        {/* Calendar */}
         <div className="w-full bg-surface-container border border-outline-variant/20 p-6 animate-[fadeUp_0.4s_ease-out_0.2s_both]">
           <MiniCalendar onSelect={onSelectDate} selected={selectedDate} />
         </div>
+
+        {/* Date confirmation */}
         {selectedDate && (
-          <p className="mt-6 font-body text-lg italic text-primary text-center capitalize animate-[fadeUp_0.3s_ease-out]">
+          <p className="mt-5 font-body text-base italic text-primary text-center capitalize animate-[fadeUp_0.3s_ease-out]">
             {formatDate(selectedDate)}
           </p>
+        )}
+
+        {/* Time picker — appears after date is selected */}
+        {selectedDate && (
+          <div className="w-full mt-6 animate-[fadeUp_0.4s_ease-out]">
+            <p className="font-label text-[11px] uppercase tracking-[0.3em] text-outline mb-3 text-center">
+              {t.pijamadaPage.timeQuestion}
+            </p>
+            <div className="relative">
+              <input
+                type="time"
+                value={selectedTime || ''}
+                onChange={e => onSelectTime(e.target.value || null)}
+                className="w-full bg-surface-container border-2 border-outline-variant/30 px-5 py-4 font-headline text-2xl font-black tracking-tight text-on-background text-center focus:outline-none focus:border-primary transition-colors min-h-[64px] appearance-none cursor-pointer"
+              />
+              {selectedTime && (
+                <p className="mt-3 font-body text-lg italic text-primary text-center animate-[fadeUp_0.3s_ease-out]">
+                  {formatTime(selectedTime)}
+                </p>
+              )}
+            </div>
+          </div>
         )}
       </div>
     </div>
@@ -85,7 +128,7 @@ function CategoryCard({ category, selections, onToggle, isActive }) {
 }
 
 // ─── Receipt ──────────────────────────────────────────────────────────────────
-function ReceiptView({ selections, selectedDate, onReset, onBack }) {
+function ReceiptView({ selections, selectedDate, selectedTime, onReset, onBack }) {
   const navigate = useNavigate()
   const r = t.pijamadaPage.receipt
 
@@ -98,7 +141,7 @@ function ReceiptView({ selections, selectedDate, onReset, onBack }) {
   const totalItems = Object.values(selections).reduce((sum, arr) => sum + arr.length, 0)
   const now = new Date()
   const dateStr = now.toLocaleDateString('es-MX', { day: '2-digit', month: '2-digit', year: 'numeric' })
-  const timeStr = now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })
+  const timeStr = selectedTime ? formatTime(selectedTime) : now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center px-6 py-16">
@@ -143,8 +186,11 @@ function ReceiptView({ selections, selectedDate, onReset, onBack }) {
                   <span className="text-sm">📅</span>
                   <span className="font-label text-[10px] uppercase tracking-[0.3em] text-outline font-bold">{r.fechaLabel}</span>
                 </div>
-                <div className="py-1 pl-6">
-                  <span className="font-body text-sm text-on-surface capitalize">{formatDate(selectedDate)}</span>
+                <div className="py-1 pl-6 space-y-0.5">
+                  <span className="font-body text-sm text-on-surface capitalize block">{formatDate(selectedDate)}</span>
+                  {selectedTime && (
+                    <span className="font-body text-sm text-primary italic">{formatTime(selectedTime)}</span>
+                  )}
                 </div>
               </div>
             )}
@@ -189,7 +235,7 @@ function ReceiptView({ selections, selectedDate, onReset, onBack }) {
 }
 
 // ─── Overview ─────────────────────────────────────────────────────────────────
-function PijamadaOverview({ selections, selectedDate, onBuild, onEditCategory, onShowReceipt }) {
+function PijamadaOverview({ selections, selectedDate, selectedTime, onBuild, onRebuild, onEditCategory, onShowReceipt }) {
   const ov = t.pijamadaPage.overview
 
   const hasAnySelection = Object.values(selections).some(arr => arr.length > 0) || selectedDate !== null
@@ -206,10 +252,10 @@ function PijamadaOverview({ selections, selectedDate, onBuild, onEditCategory, o
 
         {/* Build CTA */}
         <button
-          onClick={onBuild}
+          onClick={hasAnySelection ? onRebuild : onBuild}
           className="w-full bg-on-background text-surface font-label text-[12px] uppercase tracking-widest font-bold py-5 min-h-[56px] mb-10 hover:bg-primary transition-colors animate-[fadeUp_0.5s_ease-out_0.1s_both]"
         >
-          {ov.buildButton} →
+          {hasAnySelection ? ov.rebuildButton : ov.buildButton} →
         </button>
 
         {/* Category mini-cards grid */}
@@ -217,7 +263,7 @@ function PijamadaOverview({ selections, selectedDate, onBuild, onEditCategory, o
           {CATEGORIES.map((category, i) => {
             const isCalendar = category.isCalendar
             const selectedIds = isCalendar ? [] : (selections[category.id] || [])
-            const hasDate = isCalendar && selectedDate
+            const hasDate = isCalendar && selectedDate && selectedTime
             const hasSelection = isCalendar ? hasDate : selectedIds.length > 0
 
             const selectedItems = isCalendar
@@ -248,7 +294,7 @@ function PijamadaOverview({ selections, selectedDate, onBuild, onEditCategory, o
                   <div className="flex flex-wrap gap-1 mt-auto">
                     {isCalendar ? (
                       <span className="font-body text-[10px] italic text-on-primary-container/80 capitalize leading-tight">
-                        {formatDate(selectedDate)}
+                        {formatDate(selectedDate)}{selectedTime ? ` · ${formatTime(selectedTime)}` : ''}
                       </span>
                     ) : (
                       selectedItems.slice(0, 2).map(item => (
@@ -292,6 +338,7 @@ export default function PijamadaPage() {
 
   const [selections, setSelections] = useState(loadSelections)
   const [selectedDate, setSelectedDate] = useState(loadDate)
+  const [selectedTime, setSelectedTime] = useState(loadTime)
   const [view, setView] = useState('overview')   // 'overview' | 'stepper' | 'receipt'
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isSingleStep, setIsSingleStep] = useState(false)
@@ -304,6 +351,10 @@ export default function PijamadaPage() {
   useEffect(() => {
     localStorage.setItem(STORAGE_DATE, selectedDate ? selectedDate.toISOString() : 'null')
   }, [selectedDate])
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_TIME, selectedTime ?? 'null')
+  }, [selectedTime])
 
   // Handle navigation state from CakePage
   useEffect(() => {
@@ -326,7 +377,7 @@ export default function PijamadaPage() {
 
   const currentCategory = CATEGORIES[currentIndex]
   const canProceed = currentCategory?.isCalendar
-    ? selectedDate !== null
+    ? selectedDate !== null && selectedTime !== null
     : (selections[currentCategory?.id] || []).length > 0
 
   const handleNext = () => {
@@ -355,6 +406,17 @@ export default function PijamadaPage() {
     setView('stepper')
   }
 
+  const handleRebuild = () => {
+    const init = {}
+    CATEGORIES.forEach(c => { init[c.id] = [] })
+    setSelections(init)
+    setSelectedDate(null)
+    setSelectedTime(null)
+    setCurrentIndex(0)
+    setIsSingleStep(false)
+    setView('stepper')
+  }
+
   const handleEditCategory = (index) => {
     setCurrentIndex(index)
     setIsSingleStep(true)
@@ -366,6 +428,7 @@ export default function PijamadaPage() {
     CATEGORIES.forEach(c => { init[c.id] = [] })
     setSelections(init)
     setSelectedDate(null)
+    setSelectedTime(null)
     setCurrentIndex(0)
     setView('overview')
   }
@@ -404,7 +467,9 @@ export default function PijamadaPage() {
           <PijamadaOverview
             selections={selections}
             selectedDate={selectedDate}
+            selectedTime={selectedTime}
             onBuild={handleBuild}
+            onRebuild={handleRebuild}
             onEditCategory={handleEditCategory}
             onShowReceipt={() => setView('receipt')}
           />
@@ -416,6 +481,8 @@ export default function PijamadaPage() {
               key={category.id}
               selectedDate={selectedDate}
               onSelectDate={setSelectedDate}
+              selectedTime={selectedTime}
+              onSelectTime={setSelectedTime}
               isActive={i === currentIndex}
             />
           ) : (
@@ -433,6 +500,7 @@ export default function PijamadaPage() {
           <ReceiptView
             selections={selections}
             selectedDate={selectedDate}
+            selectedTime={selectedTime}
             onReset={handleReset}
             onBack={() => setView('overview')}
           />
