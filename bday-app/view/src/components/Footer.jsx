@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
 import { useDiscovery } from '../context/DiscoveryContext'
+import { useSession } from '../context/SessionContext'
 import t from '../locales/es.json'
 
 export default function Footer() {
   const { isDiscovered } = useDiscovery()
+  const { buildPath } = useSession()
 
   const links = [
     { label: t.footer.links.scrapbook, path: '/', alwaysVisible: true },
@@ -22,7 +24,7 @@ export default function Footer() {
       <div className="text-surface font-black text-3xl md:text-4xl tracking-tighter italic">{t.footer.title}</div>
       <nav className="flex flex-wrap justify-center gap-8 md:gap-16" aria-label="Footer navigation">
         {visibleLinks.map(l => (
-          <Link key={l.path} to={l.path} className="font-label text-[12px] tracking-[0.3em] uppercase text-outline hover:text-surface-container-lowest transition-colors font-bold">
+          <Link key={l.path} to={buildPath(l.path)} className="font-label text-[12px] tracking-[0.3em] uppercase text-outline hover:text-surface-container-lowest transition-colors font-bold">
             {l.label}
           </Link>
         ))}

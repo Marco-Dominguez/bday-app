@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
 import Footer from '../components/Footer'
 import { useRequireDiscovery } from '../context/DiscoveryContext'
+import { useSession } from '../context/SessionContext'
 import t from '../locales/es.json'
 
 export default function CakePage() {
@@ -21,6 +22,7 @@ export default function CakePage() {
 
   const relightAll = () => setLitCandles([true, true, true])
   const navigate = useNavigate()
+  const { buildPath } = useSession()
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -90,7 +92,7 @@ export default function CakePage() {
                 </button>
                 <div className="block">
                   <button
-                    onClick={() => navigate('/pijamada', { state: { openStepper: true, startStep: 0 } })}
+                    onClick={() => navigate(buildPath('/pijamada'), { state: { openStepper: true, startStep: 0 } })}
                     className="inline-block gold-leaf-gradient text-on-primary font-label text-[11px] sm:text-[12px] uppercase tracking-[0.2em] py-3 px-6 sm:py-4 sm:px-8 mt-4 font-bold hover:scale-[0.98] transition-transform"
                   >
                     {t.cakePage.openGift}

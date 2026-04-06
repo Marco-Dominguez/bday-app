@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useDiscovery } from '../context/DiscoveryContext'
+import { useSession } from '../context/SessionContext'
 import t from '../locales/es.json'
 
 const navItems = [
@@ -16,7 +17,8 @@ export default function SideNavBar() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
   const { isDiscovered, discoveredCount } = useDiscovery()
-  const isActive = (path) => location.pathname === path
+  const { buildPath } = useSession()
+  const isActive = (path) => location.pathname === buildPath(path)
 
   const visibleItems = navItems.filter(
     item => item.alwaysVisible || isDiscovered(item.discoveryKey)
@@ -58,7 +60,7 @@ export default function SideNavBar() {
         {/* Header */}
         <div className="flex items-start justify-between mb-10">
           <div>
-            <Link to="/" onClick={() => setOpen(false)} className="font-headline text-2xl font-black tracking-tighter italic text-on-background block mb-1">
+            <Link to={buildPath('/')} onClick={() => setOpen(false)} className="font-headline text-2xl font-black tracking-tighter italic text-on-background block mb-1">
               {t.sideNav.title}
             </Link>
             <p className="text-[11px] uppercase tracking-[0.4em] text-outline opacity-60">{t.sideNav.subtitle}</p>
@@ -77,7 +79,7 @@ export default function SideNavBar() {
           {visibleItems.map((item, i) => (
             <Link
               key={item.path}
-              to={item.path}
+              to={buildPath(item.path)}
               onClick={() => setOpen(false)}
               className={`w-full text-left flex items-center space-x-4 px-4 py-4 font-label text-[12px] font-bold uppercase tracking-widest transition-all group ${
                 isActive(item.path)

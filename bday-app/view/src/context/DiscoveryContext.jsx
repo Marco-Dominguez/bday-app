@@ -1,5 +1,7 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
+import { useSession } from './SessionContext'
+import { getSession, updateSession } from '../service/sessionService'
 
 const DiscoveryContext = createContext()
 
@@ -16,28 +18,47 @@ const ROUTE_TO_KEY = {
 }
 
 export function DiscoveryProvider({ children }) {
-  const [discovered, setDiscovered] = useState(() => {
-    try {
-      const saved = localStorage.getItem('curator-discovered')
-      if (saved) return JSON.parse(saved)
-    } catch {}
-    return { gifts: false, letter: false, vinyl: false, cake: false, pijamada: false }
-  })
+  const { sessionId } = useSession()
+  const [discovered, setDiscovered] = useState({ gifts: false, letter: false, vinyl: false, cake: false, pijamada: false })
+  const [unwrapped, setUnwrapped] = useState(false)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    localStorage.setItem('curator-discovered', JSON.stringify(discovered))
-  }, [discovered])
+    let cancelled = false
+    getSession(sessionId).then(data => {
+      if (cancelled) return
+      setUnwrapped(data.unwrapped)
+      setDiscovered(prev => ({
+        ...prev,
+        ...data.discovered,
+      }))
+      setLoading(false)
+    }).catch(err => {
+      console.error('Failed to load session:', err)
+      if (!cancelled) setLoading(false)
+    })
+    return () => { cancelled = true }
+  }, [sessionId])
 
-  const discover = (key) => {
-    setDiscovered(prev => ({ ...prev, [key]: true }))
-  }
+  const discover = useCallback((key) => {
+    setDiscovered(prev => {
+      const next = { ...prev, [key]: true }
+      updateSession(sessionId, { discovered: next }).catch(console.error)
+      return next
+    })
+  }, [sessionId])
+
+  const handleUnwrap = useCallback(() => {
+    setUnwrapped(true)
+    updateSession(sessionId, { unwrapped: true }).catch(console.error)
+  }, [sessionId])
 
   const isDiscovered = (key) => discovered[key]
   const discoveredCount = Object.values(discovered).filter(Boolean).length
   const allDiscovered = discoveredCount === SECTIONS.length
 
   return (
-    <DiscoveryContext.Provider value={{ discovered, discover, isDiscovered, discoveredCount, allDiscovered, ROUTE_TO_KEY }}>
+    <DiscoveryContext.Provider value={{ discovered, discover, isDiscovered, discoveredCount, allDiscovered, ROUTE_TO_KEY, unwrapped, handleUnwrap, loading }}>
       {children}
     </DiscoveryContext.Provider>
   )
@@ -49,13 +70,15 @@ export function useDiscovery() {
 
 export function useRequireDiscovery() {
   const { isDiscovered, ROUTE_TO_KEY } = useDiscovery()
+  const { sessionId, buildPath } = useSession()
   const navigate = useNavigate()
   const location = useLocation()
 
   useEffect(() => {
-    const key = ROUTE_TO_KEY[location.pathname]
+    const pagePath = location.pathname.replace(`/${sessionId}`, '') || '/'
+    const key = ROUTE_TO_KEY[pagePath]
     if (key && !isDiscovered(key)) {
-      navigate('/', { replace: true })
+      navigate(buildPath('/'), { replace: true })
     }
-  }, [location.pathname, isDiscovered, navigate, ROUTE_TO_KEY])
+  }, [location.pathname, isDiscovered, navigate, sessionId, buildPath, ROUTE_TO_KEY])
 }

@@ -1,39 +1,18 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
 import MiniCalendar, { formatDate } from '../components/MiniCalendar'
 import { useRequireDiscovery } from '../context/DiscoveryContext'
+import { useSession } from '../context/SessionContext'
+import { getPijamada, updatePijamada } from '../service/pijamadaService'
 import t from '../locales/es.json'
 
 const CATEGORIES = t.pijamadaPage.categories
-const STORAGE_SELECTIONS = 'pijamada-selections'
-const STORAGE_DATE = 'pijamada-date'
-const STORAGE_TIME = 'pijamada-time'
 
-function loadSelections() {
-  try {
-    const saved = localStorage.getItem(STORAGE_SELECTIONS)
-    if (saved) return JSON.parse(saved)
-  } catch {}
+function initSelections() {
   const init = {}
   CATEGORIES.forEach(c => { init[c.id] = [] })
   return init
-}
-
-function loadDate() {
-  try {
-    const saved = localStorage.getItem(STORAGE_DATE)
-    if (saved && saved !== 'null') return new Date(saved)
-  } catch {}
-  return null
-}
-
-function loadTime() {
-  try {
-    const saved = localStorage.getItem(STORAGE_TIME)
-    if (saved && saved !== 'null') return saved
-  } catch {}
-  return null
 }
 
 function formatTime(timeStr) {
@@ -129,7 +108,6 @@ function CategoryCard({ category, selections, onToggle, isActive }) {
 
 // ─── Receipt ──────────────────────────────────────────────────────────────────
 function ReceiptView({ selections, selectedDate, selectedTime, onReset, onBack }) {
-  const navigate = useNavigate()
   const r = t.pijamadaPage.receipt
 
   const getItems = (categoryId) => {
@@ -334,40 +312,66 @@ function PijamadaOverview({ selections, selectedDate, selectedTime, onBuild, onR
 export default function PijamadaPage() {
   useRequireDiscovery()
   const location = useLocation()
-  const navigate = useNavigate()
+  const { sessionId } = useSession()
 
-  const [selections, setSelections] = useState(loadSelections)
-  const [selectedDate, setSelectedDate] = useState(loadDate)
-  const [selectedTime, setSelectedTime] = useState(loadTime)
+  const [selections, setSelections] = useState(initSelections)
+  const [selectedDate, setSelectedDate] = useState(null)
+  const [selectedTime, setSelectedTime] = useState(null)
   const [view, setView] = useState('overview')   // 'overview' | 'stepper' | 'receipt'
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isSingleStep, setIsSingleStep] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const loaded = useRef(false)
 
-  // Persist to localStorage
+  // Fetch initial state from API
   useEffect(() => {
-    localStorage.setItem(STORAGE_SELECTIONS, JSON.stringify(selections))
-  }, [selections])
+    getPijamada(sessionId).then(data => {
+      const sel = data.selections && Object.keys(data.selections).length > 0
+        ? data.selections
+        : initSelections()
+      setSelections(sel)
+      setSelectedDate(data.date ? new Date(data.date) : null)
+      setSelectedTime(data.time || null)
+      loaded.current = true
+      setLoading(false)
+    }).catch(err => {
+      console.error('Failed to load pijamada:', err)
+      loaded.current = true
+      setLoading(false)
+    })
+  }, [sessionId])
 
+  // Handle navigation state from CakePage (after data loads)
   useEffect(() => {
-    localStorage.setItem(STORAGE_DATE, selectedDate ? selectedDate.toISOString() : 'null')
-  }, [selectedDate])
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_TIME, selectedTime ?? 'null')
-  }, [selectedTime])
-
-  // Handle navigation state from CakePage
-  useEffect(() => {
+    if (loading) return
     if (location.state?.openStepper) {
       const startStep = location.state.startStep ?? 0
       setCurrentIndex(startStep)
-      // If selections already exist, open in single-step edit so "Guardar" appears instead of "Siguiente"
-      const savedSelections = loadSelections()
-      const hasExisting = Object.values(savedSelections).some(arr => arr.length > 0) || loadDate() !== null
+      const hasExisting = Object.values(selections).some(arr => arr.length > 0) || selectedDate !== null
       setIsSingleStep(hasExisting)
       setView('stepper')
     }
-  }, [])
+  }, [loading])
+
+  // Persist selections to API
+  useEffect(() => {
+    if (!loaded.current) return
+    updatePijamada(sessionId, { selections }).catch(console.error)
+  }, [selections, sessionId])
+
+  // Persist date to API
+  useEffect(() => {
+    if (!loaded.current) return
+    updatePijamada(sessionId, {
+      date: selectedDate ? selectedDate.toISOString().split('T')[0] : null,
+    }).catch(console.error)
+  }, [selectedDate, sessionId])
+
+  // Persist time to API
+  useEffect(() => {
+    if (!loaded.current) return
+    updatePijamada(sessionId, { time: selectedTime || null }).catch(console.error)
+  }, [selectedTime, sessionId])
 
   const toggleOption = (categoryId, optionId) => {
     const cat = CATEGORIES.find(c => c.id === categoryId)
@@ -417,9 +421,7 @@ export default function PijamadaPage() {
   }
 
   const handleRebuild = () => {
-    const init = {}
-    CATEGORIES.forEach(c => { init[c.id] = [] })
-    setSelections(init)
+    setSelections(initSelections())
     setSelectedDate(null)
     setSelectedTime(null)
     setCurrentIndex(0)
@@ -434,13 +436,19 @@ export default function PijamadaPage() {
   }
 
   const handleReset = () => {
-    const init = {}
-    CATEGORIES.forEach(c => { init[c.id] = [] })
-    setSelections(init)
+    setSelections(initSelections())
     setSelectedDate(null)
     setSelectedTime(null)
     setCurrentIndex(0)
     setView('overview')
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-6 h-6 border-2 border-primary border-t-transparent animate-spin"></div>
+      </div>
+    )
   }
 
   const isInStepper = view === 'stepper'

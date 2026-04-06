@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
 import { useDiscovery } from '../context/DiscoveryContext'
+import { useSession } from '../context/SessionContext'
 import t from '../locales/es.json'
 
 const sections = [
@@ -98,8 +99,9 @@ function SealedCard({ section, onReveal, index }) {
 
 function RevealedCard({ section }) {
   const navigate = useNavigate()
+  const { buildPath } = useSession()
 
-  const handleClick = () => navigate(section.path)
+  const handleClick = () => navigate(buildPath(section.path))
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()

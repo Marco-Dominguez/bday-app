@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { DiscoveryProvider } from './context/DiscoveryContext'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom'
+import { SessionProvider } from './context/SessionContext'
+import { DiscoveryProvider, useDiscovery } from './context/DiscoveryContext'
 import GiftBoxIntro from './components/GiftBoxIntro'
 import HomePage from './pages/HomePage'
 import PortfolioPage from './pages/PortfolioPage'
@@ -19,36 +20,51 @@ function ScrollToTop() {
   return null
 }
 
-export default function App() {
-  const [unwrapped, setUnwrapped] = useState(() => {
-    try {
-      return localStorage.getItem('curator-unwrapped') === 'true'
-    } catch {
-      return false
-    }
-  })
+function SessionLayout() {
+  return (
+    <SessionProvider>
+      <DiscoveryProvider>
+        <AppShell />
+      </DiscoveryProvider>
+    </SessionProvider>
+  )
+}
 
-  const handleUnwrap = () => {
-    localStorage.setItem('curator-unwrapped', 'true')
-    setUnwrapped(true)
+function AppShell() {
+  const { unwrapped, handleUnwrap, loading } = useDiscovery()
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-6 h-6 border-2 border-primary border-t-transparent animate-spin"></div>
+      </div>
+    )
   }
 
   return (
-    <DiscoveryProvider>
-      <BrowserRouter>
-        {!unwrapped && <GiftBoxIntro onComplete={handleUnwrap} />}
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/portfolio" element={<PortfolioPage />} />
-          <Route path="/cake" element={<CakePage />} />
-          <Route path="/vinyl" element={<VinylPage />} />
-          <Route path="/letter" element={<LetterPage />} />
-          <Route path="/gifts" element={<GiftsPage />} />
-          <Route path="/gift-reveal" element={<GiftRevealPage />} />
-          <Route path="/pijamada" element={<PijamadaPage />} />
-        </Routes>
-      </BrowserRouter>
-    </DiscoveryProvider>
+    <>
+      {!unwrapped && <GiftBoxIntro onComplete={handleUnwrap} />}
+      <ScrollToTop />
+      <Outlet />
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/:sessionId/*" element={<SessionLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="portfolio" element={<PortfolioPage />} />
+          <Route path="cake" element={<CakePage />} />
+          <Route path="vinyl" element={<VinylPage />} />
+          <Route path="letter" element={<LetterPage />} />
+          <Route path="gifts" element={<GiftsPage />} />
+          <Route path="gift-reveal" element={<GiftRevealPage />} />
+          <Route path="pijamada" element={<PijamadaPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }

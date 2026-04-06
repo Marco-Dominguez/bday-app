@@ -1,41 +1,36 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import SideNavBar from '../components/SideNavBar'
 import Footer from '../components/Footer'
 import MiniCalendar, { formatDate } from '../components/MiniCalendar'
 import { useRequireDiscovery } from '../context/DiscoveryContext'
+import { useSession } from '../context/SessionContext'
+import { getGifts, updateGifts } from '../service/giftsService'
 import t from '../locales/es.json'
 
 const { cine, cena, peluche, suegra, dq, wrap, header } = t.giftsPage
 
 // ─── Gift Wrap Overlay ────────────────────────────────────────────────────────
-function GiftWrap({ number, children, span }) {
-  const [wrapped, setWrapped] = useState(true)
-
-  if (!wrapped) return children
+function GiftWrap({ number, children, span, isWrapped, onUnwrap }) {
+  if (!isWrapped) return children
 
   return (
     <div
       className={`${span} relative cursor-pointer group`}
-      onClick={() => setWrapped(false)}
+      onClick={onUnwrap}
       role="button"
       tabIndex={0}
       aria-label={`${wrap.ariaLabel} ${number}`}
-      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setWrapped(false) } }}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onUnwrap() } }}
     >
       <div className="relative overflow-hidden shadow-xl min-h-[320px] flex items-center justify-center bg-[#c9a420] group-hover:scale-[0.99] transition-transform duration-300">
-        {/* Wrapping paper pattern */}
         <div className="absolute inset-0 opacity-[0.08]" style={{
           backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 12px, #fff 12px, #fff 13px), repeating-linear-gradient(-45deg, transparent, transparent 12px, #fff 12px, #fff 13px)',
         }}></div>
-        {/* Horizontal ribbon */}
         <div className="absolute top-1/2 left-0 w-full h-6 -translate-y-1/2 gold-leaf-gradient opacity-60"></div>
-        {/* Vertical ribbon */}
         <div className="absolute left-1/2 top-0 h-full w-6 -translate-x-1/2 gold-leaf-gradient opacity-60"></div>
-        {/* Center seal */}
         <div className="relative z-10 w-20 h-20 rounded-full bg-on-background/80 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
           <span className="font-headline text-2xl font-black text-primary-container">{number}</span>
         </div>
-        {/* Tap hint */}
         <div className="absolute bottom-4 inset-x-0 text-center">
           <span className="font-label text-[10px] uppercase tracking-widest text-white/60">{wrap.tapToOpen}</span>
         </div>
@@ -45,25 +40,13 @@ function GiftWrap({ number, children, span }) {
 }
 
 // ─── 1. Cine ──────────────────────────────────────────────────────────────────
-// face: 'front' | 'cartelera' | 'calendar'
-function CineCard() {
-  const [face, setFace] = useState('front')
+function CineCard({ date, onDateChange }) {
+  const [face, setFace] = useState(date ? 'front' : 'front')
   const [flipped, setFlipped] = useState(false)
-  const [date, setDate] = useState(null)
 
-  const goToCartelera = () => {
-    setFace('cartelera')
-    setFlipped(true)
-  }
-  const goToCalendar = () => {
-    setFace('calendar')
-    // no extra flip — swap content on the same back face
-  }
-  const handleDatePick = (d) => {
-    setDate(d)
-    setFace('front')
-    setFlipped(false)
-  }
+  const goToCartelera = () => { setFace('cartelera'); setFlipped(true) }
+  const goToCalendar = () => { setFace('calendar') }
+  const handleDatePick = (d) => { onDateChange(d); setFace('front'); setFlipped(false) }
   const IMAGE = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDLO745YsSGgtnaQCZZAFa4Ad6jhQ-iodAfWUAoFtXFFejr0bUguLB0DAClztg8EGW_msSB911hR88DML3-VioWqIecPo7XKzPmGU77lGhai8H7DNhnbUBVnHz3OAju-3jUtsLiOM6nI-DDf-pl8cXQ9A7QRSwvic894VcEPbW5Hp1Kb2bBkxfUqABd48s9weAPGhwdbrV9G7CQzR8GzudNz5bnRENqM5VvNoO7yTJiXzMR899yGPPFKfXaEadBGvws_rqvhfEJwv46'
 
   return (
@@ -72,7 +55,6 @@ function CineCard() {
         className="relative w-full transition-all duration-700"
         style={{ transformStyle: 'preserve-3d', transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)', minHeight: '480px' }}
       >
-
         {/* ── FRONT ── */}
         <div className="absolute inset-0 bg-surface-container-lowest flex flex-col" style={{ backfaceVisibility: 'hidden' }}>
           <div className="relative overflow-hidden">
@@ -88,16 +70,10 @@ function CineCard() {
               <span className="material-symbols-outlined text-xl text-primary">movie</span>
             </div>
             <h2 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tight mb-2">{cine.title}</h2>
-            <p className="font-body text-base italic text-on-surface-variant leading-relaxed">
-              {cine.description}
-            </p>
-
+            <p className="font-body text-base italic text-on-surface-variant leading-relaxed">{cine.description}</p>
             <div className="mt-auto pt-6 border-t border-outline-variant/20">
               {!date ? (
-                <button
-                  onClick={goToCartelera}
-                  className="w-full bg-on-background text-background font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:bg-primary transition-colors"
-                >
+                <button onClick={goToCartelera} className="w-full bg-on-background text-background font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:bg-primary transition-colors">
                   {cine.cta}
                 </button>
               ) : (
@@ -106,7 +82,7 @@ function CineCard() {
                     <p className="font-label text-[10px] uppercase tracking-widest text-outline mb-0.5">{cine.confirmedLabel}</p>
                     <p className="font-headline text-base font-black capitalize text-primary">{formatDate(date)}</p>
                   </div>
-                  <button onClick={() => { setDate(null); setFace('calendar'); setFlipped(true) }} className="font-label text-[9px] uppercase tracking-widest text-outline hover:text-on-background underline underline-offset-2 transition-colors shrink-0">
+                  <button onClick={() => { onDateChange(null); setFace('calendar'); setFlipped(true) }} className="font-label text-[9px] uppercase tracking-widest text-outline hover:text-on-background underline underline-offset-2 transition-colors shrink-0">
                     {cine.change}
                   </button>
                 </div>
@@ -116,10 +92,7 @@ function CineCard() {
         </div>
 
         {/* ── BACK ── */}
-        <div
-          className="absolute inset-0 bg-surface-container-lowest flex flex-col p-6 md:p-8"
-          style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-        >
+        <div className="absolute inset-0 bg-surface-container-lowest flex flex-col p-6 md:p-8" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
           {face === 'cartelera' && (
             <div className="flex flex-col h-full animate-[fadeUp_0.3s_ease-out]">
               <div className="flex items-center justify-between mb-6">
@@ -129,15 +102,12 @@ function CineCard() {
                 </div>
                 <span className="material-symbols-outlined text-2xl text-primary">local_movies</span>
               </div>
-              <p className="font-body text-sm italic text-on-surface-variant mb-8 leading-relaxed">
-                {cine.step1desc}
-              </p>
+              <p className="font-body text-sm italic text-on-surface-variant mb-8 leading-relaxed">{cine.step1desc}</p>
               <div className="flex flex-col gap-3 mt-auto">
                 <a
                   href="cinepolis://"
                   onClick={e => {
                     e.preventDefault()
-                    // Intenta abrir la app; si falla, abre web
                     const app = window.open('cinepolis://', '_blank')
                     setTimeout(() => {
                       if (!app || app.closed) window.open('https://cinepolis.com/cines/misiones', '_blank', 'noopener')
@@ -168,16 +138,12 @@ function CineCard() {
                   </div>
                   <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-base">open_in_new</span>
                 </a>
-                <button
-                  onClick={goToCalendar}
-                  className="w-full bg-on-background text-background font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:bg-primary transition-colors mt-2"
-                >
+                <button onClick={goToCalendar} className="w-full bg-on-background text-background font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:bg-primary transition-colors mt-2">
                   {cine.continuarFecha}
                 </button>
               </div>
             </div>
           )}
-
           {face === 'calendar' && (
             <div className="flex flex-col h-full animate-[fadeUp_0.3s_ease-out]">
               <div className="flex items-center justify-between mb-5">
@@ -185,40 +151,31 @@ function CineCard() {
                   <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-1">{cine.step2label}</span>
                   <h3 className="font-headline text-2xl font-black uppercase tracking-tight">{cine.step2title}</h3>
                 </div>
-                <button
-                  onClick={() => setFace('cartelera')}
-                  className="font-label text-[10px] uppercase tracking-widest text-outline hover:text-on-background transition-colors flex items-center gap-1"
-                >
+                <button onClick={() => setFace('cartelera')} className="font-label text-[10px] uppercase tracking-widest text-outline hover:text-on-background transition-colors flex items-center gap-1">
                   <span className="material-symbols-outlined text-sm">arrow_back</span> {cine.back}
                 </button>
               </div>
               <div className="max-w-sm mx-auto w-full">
                 <MiniCalendar onSelect={handleDatePick} selected={date} />
               </div>
-              <p className="font-body text-[11px] italic text-outline/50 text-center mt-4">
-                {cine.autoConfirm}
-              </p>
+              <p className="font-body text-[11px] italic text-outline/50 text-center mt-4">{cine.autoConfirm}</p>
             </div>
           )}
         </div>
-
       </div>
     </div>
   )
 }
 
 // ─── 2. Cena ──────────────────────────────────────────────────────────────────
-function CenaCard() {
-  const [face, setFace] = useState('front') // 'front' | 'restaurant' | 'calendar'
+function CenaCard({ date, restaurant, onDateChange, onRestaurantChange }) {
+  const [face, setFace] = useState('front')
   const [flipped, setFlipped] = useState(false)
-  const [date, setDate] = useState(null)
-  const [restaurant, setRestaurant] = useState('')
 
   const goToRestaurant = () => { setFace('restaurant'); setFlipped(true) }
   const goToCalendar = () => { if (restaurant.trim()) setFace('calendar') }
-  const handleDatePick = (d) => { setDate(d); setFace('front'); setFlipped(false) }
-  const reset = () => { setDate(null); setRestaurant(''); setFace('restaurant'); setFlipped(true) }
-
+  const handleDatePick = (d) => { onDateChange(d); setFace('front'); setFlipped(false) }
+  const reset = () => { onDateChange(null); onRestaurantChange(''); setFace('restaurant'); setFlipped(true) }
   const IMAGE = 'https://lh3.googleusercontent.com/aida-public/AB6AXuBcLwO6AdXgw94Homy5uNIzToae1WSkO6iCxLmqmqVcHZVMrMzyrMHnpknDhAnnSCkQXSPrRGi5nUGUUOYVmk-cuXVvGr1t-Jyh3fRSohnrf5c6L1XW-53SlCJ8PyrtpcjNK6OoPQI9toCGeBDB7CnCsq1k0DsEDx0zDv1t0QgoG21PLCB2NC3oXfeu4jVAms3KMwKJ0RtYGdqEAddBxgpDIvWqGKUpHyu-jMQMddANZ_S1k8qV43-aE-qtmHKfT-bUQhZXvpp_DBWu'
 
   return (
@@ -227,7 +184,6 @@ function CenaCard() {
         className="relative w-full transition-all duration-700"
         style={{ transformStyle: 'preserve-3d', transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)', minHeight: '580px' }}
       >
-
         {/* ── FRONT ── */}
         <div className="absolute inset-0 bg-surface-container-lowest flex flex-col" style={{ backfaceVisibility: 'hidden' }}>
           <div className="relative overflow-hidden">
@@ -242,16 +198,10 @@ function CenaCard() {
               <span className="material-symbols-outlined text-xl text-primary">restaurant</span>
             </div>
             <h2 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tight mb-2">{cena.title}</h2>
-            <p className="font-body text-base italic text-on-surface-variant leading-relaxed">
-              {cena.description}
-            </p>
-
+            <p className="font-body text-base italic text-on-surface-variant leading-relaxed">{cena.description}</p>
             <div className="mt-auto pt-6 border-t border-outline-variant/20">
               {!date ? (
-                <button
-                  onClick={goToRestaurant}
-                  className="w-full bg-on-background text-background font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:bg-primary transition-colors"
-                >
+                <button onClick={goToRestaurant} className="w-full bg-on-background text-background font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:bg-primary transition-colors">
                   {cena.cta}
                 </button>
               ) : (
@@ -270,10 +220,7 @@ function CenaCard() {
         </div>
 
         {/* ── BACK ── */}
-        <div
-          className="absolute inset-0 bg-surface-container-lowest flex flex-col p-6 md:p-8"
-          style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-        >
+        <div className="absolute inset-0 bg-surface-container-lowest flex flex-col p-6 md:p-8" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
           {face === 'restaurant' && (
             <div className="flex flex-col h-full animate-[fadeUp_0.3s_ease-out]">
               <div className="flex items-center justify-between mb-6">
@@ -283,13 +230,11 @@ function CenaCard() {
                 </div>
                 <span className="material-symbols-outlined text-2xl text-primary">restaurant_menu</span>
               </div>
-              <p className="font-body text-sm italic text-on-surface-variant mb-6 leading-relaxed">
-                {cena.step1desc}
-              </p>
+              <p className="font-body text-sm italic text-on-surface-variant mb-6 leading-relaxed">{cena.step1desc}</p>
               <input
                 type="text"
                 value={restaurant}
-                onChange={e => setRestaurant(e.target.value)}
+                onChange={e => onRestaurantChange(e.target.value)}
                 placeholder={cena.placeholder}
                 className="w-full bg-surface-container border border-outline-variant px-4 py-3 font-body text-base text-on-background placeholder:text-outline/40 focus:outline-none focus:border-primary transition-colors mb-4"
               />
@@ -307,7 +252,6 @@ function CenaCard() {
               </div>
             </div>
           )}
-
           {face === 'calendar' && (
             <div className="flex flex-col h-full animate-[fadeUp_0.3s_ease-out]">
               <div className="flex items-center justify-between mb-5">
@@ -315,10 +259,7 @@ function CenaCard() {
                   <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-1">{cena.step2label}</span>
                   <h3 className="font-headline text-2xl font-black uppercase tracking-tight">{cena.step2title}</h3>
                 </div>
-                <button
-                  onClick={() => setFace('restaurant')}
-                  className="font-label text-[10px] uppercase tracking-widest text-outline hover:text-on-background transition-colors flex items-center gap-1"
-                >
+                <button onClick={() => setFace('restaurant')} className="font-label text-[10px] uppercase tracking-widest text-outline hover:text-on-background transition-colors flex items-center gap-1">
                   <span className="material-symbols-outlined text-sm">arrow_back</span> {cena.back}
                 </button>
               </div>
@@ -328,13 +269,10 @@ function CenaCard() {
               <div className="max-w-sm mx-auto w-full">
                 <MiniCalendar onSelect={handleDatePick} selected={date} />
               </div>
-              <p className="font-body text-[11px] italic text-outline/50 text-center mt-4">
-                {cena.autoConfirm}
-              </p>
+              <p className="font-body text-[11px] italic text-outline/50 text-center mt-4">{cena.autoConfirm}</p>
             </div>
           )}
         </div>
-
       </div>
     </div>
   )
@@ -355,10 +293,8 @@ function PelucheCard() {
         aria-label={flipped ? peluche.ariaFront : peluche.ariaBack}
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlipped(f => !f) } }}
       >
-        {/* Front — foto */}
         <div className="absolute inset-0" style={{ backfaceVisibility: 'hidden' }}>
           <div className="w-full h-full bg-surface-container-high flex items-center justify-center relative overflow-hidden">
-            {/* Placeholder warm bg — swap con tu imagen */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#f5ce53]/20 to-[#7b6100]/10"></div>
             <div className="relative z-10 text-center p-12">
               <div className="text-8xl mb-6">🧸</div>
@@ -372,17 +308,10 @@ function PelucheCard() {
             </div>
           </div>
         </div>
-
-        {/* Back — descripción */}
-        <div
-          className="absolute inset-0 bg-surface-container-high p-8 md:p-12 flex flex-col justify-center"
-          style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-        >
+        <div className="absolute inset-0 bg-surface-container-high p-8 md:p-12 flex flex-col justify-center" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
           <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-4">{peluche.giftLabel}</span>
           <h2 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tight mb-6">{peluche.title}</h2>
-          <p className="font-body text-lg italic text-on-surface-variant leading-relaxed">
-            {peluche.description}
-          </p>
+          <p className="font-body text-lg italic text-on-surface-variant leading-relaxed">{peluche.description}</p>
           <span className="font-label text-[10px] uppercase tracking-widest text-outline mt-8 flex items-center gap-1">
             <span className="material-symbols-outlined text-sm">touch_app</span> {peluche.tapFlip}
           </span>
@@ -395,9 +324,7 @@ function PelucheCard() {
 // ─── 4. Suegra ────────────────────────────────────────────────────────────────
 const SUEGRA_STEPS = t.giftsPage.suegra.steps
 
-function SuegraCard() {
-  const [step, setStep] = useState(0) // 0=sellado, 1-3=confirmaciones, 4=revelado, -1=esperar
-
+function SuegraCard({ step, onStepChange }) {
   const sealed = (
     <div className="relative overflow-hidden flex flex-col items-center justify-center p-10 text-center min-h-[420px] h-full bg-on-background">
       <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 20px, #f5ce53 20px, #f5ce53 21px)' }}></div>
@@ -407,13 +334,8 @@ function SuegraCard() {
         </div>
         <span className="font-label text-[10px] uppercase tracking-widest text-outline mb-2 block">{suegra.giftLabel}</span>
         <p className="font-headline text-2xl font-black italic text-surface-container mb-2 leading-tight">{suegra.from}</p>
-        <p className="font-body text-sm italic text-outline-variant mb-8 max-w-xs leading-relaxed">
-          {suegra.sealedDesc}
-        </p>
-        <button
-          onClick={() => setStep(1)}
-          className="gold-leaf-gradient text-on-primary font-label text-[11px] uppercase tracking-widest px-8 py-3 min-h-[44px] font-bold hover:scale-[0.98] transition-transform"
-        >
+        <p className="font-body text-sm italic text-outline-variant mb-8 max-w-xs leading-relaxed">{suegra.sealedDesc}</p>
+        <button onClick={() => onStepChange(1)} className="gold-leaf-gradient text-on-primary font-label text-[11px] uppercase tracking-widest px-8 py-3 min-h-[44px] font-bold hover:scale-[0.98] transition-transform">
           {suegra.discover}
         </button>
       </div>
@@ -424,10 +346,8 @@ function SuegraCard() {
     <div className="flex flex-col items-center justify-center p-10 text-center min-h-[420px] h-full bg-on-background animate-[fadeUp_0.5s_ease-out]">
       <span className="material-symbols-outlined text-5xl text-primary mb-4">favorite</span>
       <p className="font-headline text-2xl font-black italic text-surface-container mb-3">{suegra.wiseName}</p>
-      <p className="font-body text-sm italic text-outline-variant leading-relaxed max-w-xs">
-        {suegra.wiseSub}
-      </p>
-      <button onClick={() => setStep(0)} className="mt-6 font-label text-[10px] uppercase tracking-widest text-outline hover:text-surface-container transition-colors underline underline-offset-4">
+      <p className="font-body text-sm italic text-outline-variant leading-relaxed max-w-xs">{suegra.wiseSub}</p>
+      <button onClick={() => onStepChange(0)} className="mt-6 font-label text-[10px] uppercase tracking-widest text-outline hover:text-surface-container transition-colors underline underline-offset-4">
         {suegra.changed}
       </button>
     </div>
@@ -440,9 +360,7 @@ function SuegraCard() {
       </div>
       <span className="font-label text-[10px] uppercase tracking-widest text-outline mb-2 block">{suegra.revealedFrom}</span>
       <p className="font-headline text-2xl font-black italic text-surface-container mb-4">{suegra.revealedTitle}</p>
-      <p className="font-body text-sm italic text-outline-variant leading-relaxed max-w-xs">
-        {suegra.revealedDesc}
-      </p>
+      <p className="font-body text-sm italic text-outline-variant leading-relaxed max-w-xs">{suegra.revealedDesc}</p>
     </div>
   )
 
@@ -457,13 +375,13 @@ function SuegraCard() {
       <p className="font-body text-sm italic text-outline-variant mb-8 max-w-xs leading-relaxed">{s.sub}</p>
       <div className="flex flex-col gap-3 w-full max-w-xs">
         <button
-          onClick={() => step < 3 ? setStep(prev => prev + 1) : setStep(4)}
+          onClick={() => step < 3 ? onStepChange(step + 1) : onStepChange(4)}
           className="bg-primary text-on-primary font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:opacity-90 transition-opacity"
         >
           {s.yes}
         </button>
         <button
-          onClick={() => setStep(-1)}
+          onClick={() => onStepChange(-1)}
           className="border border-outline/25 text-outline font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] hover:bg-white/5 transition-colors"
         >
           {s.no}
@@ -485,26 +403,20 @@ function SuegraCard() {
 // ─── 5. Dairy Queen ───────────────────────────────────────────────────────────
 const DQ_FLAVORS = t.giftsPage.dq.flavors
 
-function DairyQueenCard() {
-  const [selected, setSelected] = useState(null)
-  const [confirmed, setConfirmed] = useState(false)
-
+function DairyQueenCard({ selected, confirmed, onSelectFlavor, onConfirm, onReset }) {
   return (
     <div className="lg:col-span-12 bg-on-background relative overflow-hidden shadow-xl">
       <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-primary/8 pointer-events-none"></div>
       <div className="absolute -right-8 -top-8 w-48 h-48 rounded-full bg-primary/8 pointer-events-none"></div>
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-0">
-        {/* Left */}
         <div className="p-8 md:p-10 lg:border-r border-outline/10 flex flex-col justify-center">
           <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-3">{dq.giftLabel}</span>
           <h2 className="font-headline text-5xl md:text-6xl lg:text-7xl font-black italic uppercase leading-[0.85] text-surface-container mb-4">
             {dq.title}<br />{dq.titleLine2}
           </h2>
           {!confirmed ? (
-            <p className="font-body text-base italic text-outline-variant leading-relaxed max-w-sm">
-              {dq.desc}
-            </p>
+            <p className="font-body text-base italic text-outline-variant leading-relaxed max-w-sm">{dq.desc}</p>
           ) : (
             <div className="animate-[fadeUp_0.5s_ease-out]">
               <p className="font-body text-sm italic text-outline-variant mb-2">{dq.orderReady}</p>
@@ -516,7 +428,6 @@ function DairyQueenCard() {
           )}
         </div>
 
-        {/* Right */}
         <div className="p-8 md:p-10">
           {!confirmed ? (
             <>
@@ -525,7 +436,7 @@ function DairyQueenCard() {
                 {DQ_FLAVORS.map(flavor => (
                   <button
                     key={flavor.name}
-                    onClick={() => setSelected(flavor.name)}
+                    onClick={() => onSelectFlavor(flavor.name)}
                     className={`p-4 text-left transition-all border ${selected === flavor.name
                       ? 'bg-primary border-primary text-on-primary'
                       : 'border-outline/15 hover:border-primary/40 hover:bg-white/5'
@@ -538,10 +449,7 @@ function DairyQueenCard() {
                 ))}
               </div>
               {selected && (
-                <button
-                  onClick={() => setConfirmed(true)}
-                  className="mt-4 w-full gold-leaf-gradient text-on-primary font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:scale-[0.99] transition-transform animate-[fadeUp_0.4s_ease-out]"
-                >
+                <button onClick={onConfirm} className="mt-4 w-full gold-leaf-gradient text-on-primary font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:scale-[0.99] transition-transform animate-[fadeUp_0.4s_ease-out]">
                   {dq.confirm}
                 </button>
               )}
@@ -551,7 +459,7 @@ function DairyQueenCard() {
               <span className="text-6xl mb-4">🍦</span>
               <p className="font-label text-[10px] uppercase tracking-widest text-outline mb-2">{dq.confirmedLabel}</p>
               <p className="font-headline text-xl font-black text-primary mb-1">{selected}</p>
-              <button onClick={() => { setConfirmed(false); setSelected(null) }} className="mt-4 font-label text-[9px] uppercase tracking-widest text-outline hover:text-surface-container underline underline-offset-2 transition-colors">
+              <button onClick={onReset} className="mt-4 font-label text-[9px] uppercase tracking-widest text-outline hover:text-surface-container underline underline-offset-2 transition-colors">
                 {dq.changeFlav}
               </button>
             </div>
@@ -565,6 +473,98 @@ function DairyQueenCard() {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function GiftsPage() {
   useRequireDiscovery()
+  const { sessionId } = useSession()
+  const loaded = useRef(false)
+
+  const [unwrappedGifts, setUnwrappedGifts] = useState([])
+  const [cineDate, setCineDate] = useState(null)
+  const [cenaDate, setCenaDate] = useState(null)
+  const [cenaRestaurant, setCenaRestaurant] = useState('')
+  const [dqFlavor, setDqFlavor] = useState(null)
+  const [dqConfirmed, setDqConfirmed] = useState(false)
+  const [suegraStep, setSuegraStep] = useState(0)
+  const [loading, setLoading] = useState(true)
+
+  // Fetch initial state
+  useEffect(() => {
+    getGifts(sessionId).then(data => {
+      setUnwrappedGifts(data.unwrapped_gifts || [])
+      setCineDate(data.cine_date ? new Date(data.cine_date) : null)
+      setCenaDate(data.cena_date ? new Date(data.cena_date) : null)
+      setCenaRestaurant(data.cena_restaurant || '')
+      setDqFlavor(data.dq_flavor || null)
+      setDqConfirmed(data.dq_confirmed || false)
+      setSuegraStep(data.suegra_step ?? 0)
+      loaded.current = true
+      setLoading(false)
+    }).catch(err => {
+      console.error('Failed to load gifts:', err)
+      loaded.current = true
+      setLoading(false)
+    })
+  }, [sessionId])
+
+  // Persist helpers
+  const save = (patch) => {
+    if (!loaded.current) return
+    updateGifts(sessionId, patch).catch(console.error)
+  }
+
+  const handleUnwrapGift = (number) => {
+    setUnwrappedGifts(prev => {
+      const next = [...prev, number]
+      save({ unwrapped_gifts: next })
+      return next
+    })
+  }
+
+  const handleCineDateChange = (d) => {
+    setCineDate(d)
+    save({ cine_date: d ? d.toISOString().split('T')[0] : null })
+  }
+
+  const handleCenaDateChange = (d) => {
+    setCenaDate(d)
+    save({ cena_date: d ? d.toISOString().split('T')[0] : null })
+  }
+
+  const handleCenaRestaurantChange = (val) => {
+    setCenaRestaurant(val)
+    // Debounce-ish: save on blur would be better, but for simplicity save on each keystroke
+    // The API call is fire-and-forget so it's fine
+    save({ cena_restaurant: val })
+  }
+
+  const handleDqSelect = (flavor) => {
+    setDqFlavor(flavor)
+    save({ dq_flavor: flavor })
+  }
+
+  const handleDqConfirm = () => {
+    setDqConfirmed(true)
+    save({ dq_confirmed: true })
+  }
+
+  const handleDqReset = () => {
+    setDqConfirmed(false)
+    setDqFlavor(null)
+    save({ dq_confirmed: false, dq_flavor: null })
+  }
+
+  const handleSuegraStep = (step) => {
+    setSuegraStep(step)
+    save({ suegra_step: step })
+  }
+
+  const isGiftWrapped = (number) => !unwrappedGifts.includes(number)
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-surface flex items-center justify-center">
+        <div className="w-6 h-6 border-2 border-primary border-t-transparent animate-spin"></div>
+      </div>
+    )
+  }
 
   return (
     <div className="flex flex-col min-h-screen bg-surface">
@@ -580,19 +580,17 @@ export default function GiftsPage() {
             </div>
           </div>
           <h1 className="font-headline text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter leading-[0.85] mb-6">{header.title}</h1>
-          <p className="font-body text-xl md:text-2xl italic text-on-surface-variant max-w-2xl leading-relaxed">
-            {header.subtitle}
-          </p>
+          <p className="font-body text-xl md:text-2xl italic text-on-surface-variant max-w-2xl leading-relaxed">{header.subtitle}</p>
           <div className="h-[1px] w-full bg-outline-variant/30 mt-10 mb-12"></div>
         </div>
 
         {/* Gift Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 w-full">
-          <GiftWrap number="01" span="lg:col-span-5"><PelucheCard /></GiftWrap>
-          <GiftWrap number="02" span="lg:col-span-7"><CineCard /></GiftWrap>
-          <GiftWrap number="03" span="lg:col-span-7"><CenaCard /></GiftWrap>
-          <GiftWrap number="04" span="lg:col-span-5"><SuegraCard /></GiftWrap>
-          <GiftWrap number="05" span="lg:col-span-12"><DairyQueenCard /></GiftWrap>
+          <GiftWrap number="01" span="lg:col-span-5" isWrapped={isGiftWrapped('01')} onUnwrap={() => handleUnwrapGift('01')}><PelucheCard /></GiftWrap>
+          <GiftWrap number="02" span="lg:col-span-7" isWrapped={isGiftWrapped('02')} onUnwrap={() => handleUnwrapGift('02')}><CineCard date={cineDate} onDateChange={handleCineDateChange} /></GiftWrap>
+          <GiftWrap number="03" span="lg:col-span-7" isWrapped={isGiftWrapped('03')} onUnwrap={() => handleUnwrapGift('03')}><CenaCard date={cenaDate} restaurant={cenaRestaurant} onDateChange={handleCenaDateChange} onRestaurantChange={handleCenaRestaurantChange} /></GiftWrap>
+          <GiftWrap number="04" span="lg:col-span-5" isWrapped={isGiftWrapped('04')} onUnwrap={() => handleUnwrapGift('04')}><SuegraCard step={suegraStep} onStepChange={handleSuegraStep} /></GiftWrap>
+          <GiftWrap number="05" span="lg:col-span-12" isWrapped={isGiftWrapped('05')} onUnwrap={() => handleUnwrapGift('05')}><DairyQueenCard selected={dqFlavor} confirmed={dqConfirmed} onSelectFlavor={handleDqSelect} onConfirm={handleDqConfirm} onReset={handleDqReset} /></GiftWrap>
         </div>
       </main>
       <Footer />
