@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
+import MiniCalendar, { formatDate } from '../components/MiniCalendar'
 import { useRequireDiscovery } from '../context/DiscoveryContext'
 
 const CATEGORIES = [
@@ -69,14 +70,39 @@ const CATEGORIES = [
     title: 'La Fecha',
     subtitle: 'Cuándo será la noche',
     icon: '📅',
-    options: [
-      { id: 'este-finde', label: 'Este fin de semana', emoji: '⚡' },
-      { id: 'proximo-finde', label: 'El próximo finde', emoji: '📆' },
-      { id: 'quincena', label: 'En quincena', emoji: '💰' },
-      { id: 'sorpresa', label: 'Sorpréndeme', emoji: '🎁' },
-    ],
+    isCalendar: true,
   },
 ]
+
+function DateCard({ selectedDate, onSelectDate, isActive }) {
+  return (
+    <div
+      className={`min-h-screen w-full flex flex-col items-center justify-center px-6 py-16 transition-opacity duration-500 ${
+        isActive ? 'opacity-100' : 'opacity-0 pointer-events-none absolute inset-0'
+      }`}
+    >
+      <div className="w-full max-w-sm mx-auto flex flex-col items-center">
+        <span className="text-6xl md:text-7xl mb-6 animate-[fadeUp_0.5s_ease-out]">📅</span>
+        <h2 className="font-headline text-4xl md:text-5xl font-black italic tracking-tight text-on-background text-center mb-2 animate-[fadeUp_0.5s_ease-out_0.1s_both]">
+          La Fecha
+        </h2>
+        <p className="font-body text-base italic text-on-surface-variant mb-10 animate-[fadeUp_0.5s_ease-out_0.15s_both]">
+          Cuándo será la noche
+        </p>
+
+        <div className="w-full bg-surface-container border border-outline-variant/20 p-6 animate-[fadeUp_0.4s_ease-out_0.2s_both]">
+          <MiniCalendar onSelect={onSelectDate} selected={selectedDate} />
+        </div>
+
+        {selectedDate && (
+          <p className="mt-6 font-body text-lg italic text-primary text-center capitalize animate-[fadeUp_0.3s_ease-out]">
+            {formatDate(selectedDate)}
+          </p>
+        )}
+      </div>
+    </div>
+  )
+}
 
 function CategoryCard({ category, selections, onToggle, isActive }) {
   const selected = selections[category.id] || []
@@ -134,11 +160,12 @@ function CategoryCard({ category, selections, onToggle, isActive }) {
   )
 }
 
-function ReceiptSummary({ selections, onReset }) {
+function ReceiptSummary({ selections, selectedDate, onReset }) {
   const navigate = useNavigate()
 
   const getSelectedLabels = (categoryId) => {
     const category = CATEGORIES.find(c => c.id === categoryId)
+    if (!category.options) return []
     const selected = selections[categoryId] || []
     return selected.map(id => category.options.find(o => o.id === id)).filter(Boolean)
   }
@@ -174,7 +201,7 @@ function ReceiptSummary({ selections, onReset }) {
 
           {/* Items */}
           <div className="space-y-4 mb-6">
-            {CATEGORIES.map(category => {
+            {CATEGORIES.filter(c => !c.isCalendar).map(category => {
               const items = getSelectedLabels(category.id)
               if (items.length === 0) return null
               return (
@@ -183,7 +210,7 @@ function ReceiptSummary({ selections, onReset }) {
                     <span className="text-sm">{category.icon}</span>
                     <span className="font-label text-[10px] uppercase tracking-[0.3em] text-outline font-bold">{category.title}</span>
                   </div>
-                  {items.map((item, i) => (
+                  {items.map((item) => (
                     <div key={item.id} className="flex justify-between items-center py-1 pl-6">
                       <span className="font-body text-sm text-on-surface">{item.emoji} {item.label}</span>
                       <span className="font-label text-[10px] text-outline">x1</span>
@@ -192,6 +219,17 @@ function ReceiptSummary({ selections, onReset }) {
                 </div>
               )
             })}
+            {selectedDate && (
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-sm">📅</span>
+                  <span className="font-label text-[10px] uppercase tracking-[0.3em] text-outline font-bold">La Fecha</span>
+                </div>
+                <div className="py-1 pl-6">
+                  <span className="font-body text-sm text-on-surface capitalize">{formatDate(selectedDate)}</span>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Total line */}
@@ -259,6 +297,7 @@ export default function PijamadaPage() {
     CATEGORIES.forEach(c => { initial[c.id] = [] })
     return initial
   })
+  const [selectedDate, setSelectedDate] = useState(null)
   const [showReceipt, setShowReceipt] = useState(false)
 
   const toggleOption = (categoryId, optionId) => {
@@ -271,7 +310,10 @@ export default function PijamadaPage() {
     })
   }
 
-  const canProceed = (selections[CATEGORIES[currentIndex]?.id] || []).length > 0
+  const currentCategory = CATEGORIES[currentIndex]
+  const canProceed = currentCategory?.isCalendar
+    ? selectedDate !== null
+    : (selections[currentCategory?.id] || []).length > 0
 
   const handleNext = () => {
     if (currentIndex < CATEGORIES.length - 1) {
@@ -293,6 +335,7 @@ export default function PijamadaPage() {
     const initial = {}
     CATEGORIES.forEach(c => { initial[c.id] = [] })
     setSelections(initial)
+    setSelectedDate(null)
     setCurrentIndex(0)
     setShowReceipt(false)
   }
@@ -327,17 +370,26 @@ export default function PijamadaPage() {
       {/* Category cards */}
       <div className="relative">
         {showReceipt ? (
-          <ReceiptSummary selections={selections} onReset={handleReset} />
+          <ReceiptSummary selections={selections} selectedDate={selectedDate} onReset={handleReset} />
         ) : (
-          CATEGORIES.map((category, i) => (
-            <CategoryCard
-              key={category.id}
-              category={category}
-              selections={selections}
-              onToggle={toggleOption}
-              isActive={i === currentIndex}
-            />
-          ))
+          CATEGORIES.map((category, i) =>
+            category.isCalendar ? (
+              <DateCard
+                key={category.id}
+                selectedDate={selectedDate}
+                onSelectDate={setSelectedDate}
+                isActive={i === currentIndex}
+              />
+            ) : (
+              <CategoryCard
+                key={category.id}
+                category={category}
+                selections={selections}
+                onToggle={toggleOption}
+                isActive={i === currentIndex}
+              />
+            )
+          )
         )}
       </div>
 
