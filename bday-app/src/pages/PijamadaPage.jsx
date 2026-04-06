@@ -359,18 +359,28 @@ export default function PijamadaPage() {
   // Handle navigation state from CakePage
   useEffect(() => {
     if (location.state?.openStepper) {
-      setCurrentIndex(location.state.startStep ?? 0)
-      setIsSingleStep(false)
+      const startStep = location.state.startStep ?? 0
+      setCurrentIndex(startStep)
+      // If selections already exist, open in single-step edit so "Guardar" appears instead of "Siguiente"
+      const savedSelections = loadSelections()
+      const hasExisting = Object.values(savedSelections).some(arr => arr.length > 0) || loadDate() !== null
+      setIsSingleStep(hasExisting)
       setView('stepper')
     }
   }, [])
 
   const toggleOption = (categoryId, optionId) => {
+    const cat = CATEGORIES.find(c => c.id === categoryId)
     setSelections(prev => {
       const current = prev[categoryId] || []
-      const next = current.includes(optionId)
-        ? current.filter(id => id !== optionId)
-        : [...current, optionId]
+      let next
+      if (cat?.singleSelect) {
+        next = current.includes(optionId) ? [] : [optionId]
+      } else {
+        next = current.includes(optionId)
+          ? current.filter(id => id !== optionId)
+          : [...current, optionId]
+      }
       return { ...prev, [categoryId]: next }
     })
   }

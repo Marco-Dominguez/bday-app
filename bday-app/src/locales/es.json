@@ -278,6 +278,7 @@
         "title": "El Pastel",
         "subtitle": "Elige el sabor perfecto",
         "icon": "🎂",
+        "singleSelect": true,
         "options": [
           { "id": "chocolate", "label": "Chocolate", "emoji": "🍫" },
           { "id": "fresa", "label": "Fresa", "emoji": "🍓" },
