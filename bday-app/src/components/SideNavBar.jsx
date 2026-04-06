@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useDiscovery } from '../context/DiscoveryContext'
+import t from '../locales/es.json'
 
 const navItems = [
-  { label: 'Scrapbook', path: '/', icon: 'auto_stories', alwaysVisible: true },
-  { label: 'Los Regalos', path: '/gifts', icon: 'redeem', discoveryKey: 'gifts' },
-  { label: 'La Carta', path: '/letter', icon: 'mail', discoveryKey: 'letter' },
-  { label: 'Las Canciones', path: '/vinyl', icon: 'album', discoveryKey: 'vinyl' },
-  { label: 'El Pastel', path: '/cake', icon: 'cake', discoveryKey: 'cake' },
-  { label: 'La Pijamada', path: '/pijamada', icon: 'bedtime', discoveryKey: 'pijamada' },
+  { label: t.sideNav.items.scrapbook, path: '/', icon: 'auto_stories', alwaysVisible: true },
+  { label: t.sideNav.items.gifts, path: '/gifts', icon: 'redeem', discoveryKey: 'gifts' },
+  { label: t.sideNav.items.letter, path: '/letter', icon: 'mail', discoveryKey: 'letter' },
+  { label: t.sideNav.items.vinyl, path: '/vinyl', icon: 'album', discoveryKey: 'vinyl' },
+  { label: t.sideNav.items.cake, path: '/cake', icon: 'cake', discoveryKey: 'cake' },
+  { label: t.sideNav.items.pijamada, path: '/pijamada', icon: 'bedtime', discoveryKey: 'pijamada' },
 ]
 
 export default function SideNavBar() {
@@ -58,9 +59,9 @@ export default function SideNavBar() {
         <div className="flex items-start justify-between mb-10">
           <div>
             <Link to="/" onClick={() => setOpen(false)} className="font-headline text-2xl font-black tracking-tighter italic text-on-background block mb-1">
-              THE CURATOR
+              {t.sideNav.title}
             </Link>
-            <p className="text-[11px] uppercase tracking-[0.4em] text-outline opacity-60">Birthday Edition</p>
+            <p className="text-[11px] uppercase tracking-[0.4em] text-outline opacity-60">{t.sideNav.subtitle}</p>
           </div>
           <button
             onClick={() => setOpen(false)}
@@ -109,7 +110,7 @@ export default function SideNavBar() {
         {/* Progress */}
         <div className="pt-6 border-t border-outline-variant/20 mt-4">
           <div className="flex items-center justify-between mb-3">
-            <span className="font-label text-[11px] uppercase tracking-[0.2em] text-outline">Descubierto</span>
+            <span className="font-label text-[11px] uppercase tracking-[0.2em] text-outline">{t.sideNav.discoveredLabel}</span>
             <span className="font-headline text-sm font-bold">{discoveredCount}/5</span>
           </div>
           <div className="flex gap-1">

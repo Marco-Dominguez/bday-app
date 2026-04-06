@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import t from '../locales/es.json'
 
 export default function GiftBoxIntro({ onComplete }) {
   // 3 elements: horizontal ribbon, vertical ribbon, bow
@@ -42,7 +43,7 @@ export default function GiftBoxIntro({ onComplete }) {
       <p className={`font-label text-[11px] uppercase tracking-[0.5em] text-outline mb-8 transition-all duration-700 ${
         opening ? 'opacity-0 -translate-y-4' : 'opacity-100'
       }`}>
-        A Gift for You
+        {t.giftBoxIntro.title}
       </p>
 
       {/* Box lid — top-down view */}
@@ -55,7 +56,7 @@ export default function GiftBoxIntro({ onComplete }) {
           <div className="absolute inset-5 md:inset-6 border border-outline-variant"></div>
           {/* Center text */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-            <span className="font-body text-lg italic text-outline-variant select-none">para ti</span>
+            <span className="font-body text-lg italic text-outline-variant select-none">{t.giftBoxIntro.centerText}</span>
           </div>
         </div>
 
@@ -129,9 +130,9 @@ export default function GiftBoxIntro({ onComplete }) {
       <p className={`font-body text-base italic text-on-surface-variant mt-10 transition-all duration-700 ${
         opening ? 'opacity-0 translate-y-4' : 'opacity-100'
       }`}>
-        {remaining === 3 && 'Tap each ribbon to unwrap...'}
-        {remaining === 2 && 'Keep going...'}
-        {remaining === 1 && 'One more...'}
+        {remaining === 3 && t.giftBoxIntro.instructions['3']}
+        {remaining === 2 && t.giftBoxIntro.instructions['2']}
+        {remaining === 1 && t.giftBoxIntro.instructions['1']}
         {remaining === 0 && ''}
       </p>
 

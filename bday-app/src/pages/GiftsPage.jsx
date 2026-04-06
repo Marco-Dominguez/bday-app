@@ -3,6 +3,9 @@ import SideNavBar from '../components/SideNavBar'
 import Footer from '../components/Footer'
 import MiniCalendar, { formatDate } from '../components/MiniCalendar'
 import { useRequireDiscovery } from '../context/DiscoveryContext'
+import t from '../locales/es.json'
+
+const { cine, cena, peluche, suegra, dq, wrap, header } = t.giftsPage
 
 // ─── Gift Wrap Overlay ────────────────────────────────────────────────────────
 function GiftWrap({ number, children, span }) {
@@ -16,7 +19,7 @@ function GiftWrap({ number, children, span }) {
       onClick={() => setWrapped(false)}
       role="button"
       tabIndex={0}
-      aria-label={`Abrir regalo ${number}`}
+      aria-label={`${wrap.ariaLabel} ${number}`}
       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setWrapped(false) } }}
     >
       <div className="relative overflow-hidden shadow-xl min-h-[320px] flex items-center justify-center bg-[#c9a420] group-hover:scale-[0.99] transition-transform duration-300">
@@ -34,7 +37,7 @@ function GiftWrap({ number, children, span }) {
         </div>
         {/* Tap hint */}
         <div className="absolute bottom-4 inset-x-0 text-center">
-          <span className="font-label text-[10px] uppercase tracking-widest text-white/60">Toca para abrir</span>
+          <span className="font-label text-[10px] uppercase tracking-widest text-white/60">{wrap.tapToOpen}</span>
         </div>
       </div>
     </div>
@@ -61,12 +64,6 @@ function CineCard() {
     setFace('front')
     setFlipped(false)
   }
-  const reset = () => {
-    setDate(null)
-    setFace('front')
-    setFlipped(false)
-  }
-
   const IMAGE = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDLO745YsSGgtnaQCZZAFa4Ad6jhQ-iodAfWUAoFtXFFejr0bUguLB0DAClztg8EGW_msSB911hR88DML3-VioWqIecPo7XKzPmGU77lGhai8H7DNhnbUBVnHz3OAju-3jUtsLiOM6nI-DDf-pl8cXQ9A7QRSwvic894VcEPbW5Hp1Kb2bBkxfUqABd48s9weAPGhwdbrV9G7CQzR8GzudNz5bnRENqM5VvNoO7yTJiXzMR899yGPPFKfXaEadBGvws_rqvhfEJwv46'
 
   return (
@@ -82,17 +79,17 @@ function CineCard() {
             <div className="absolute -top-4 left-1/4 w-40 h-8 tape-overlay z-10"></div>
             <img src={IMAGE} alt="Cine" loading="lazy" className="w-full aspect-[16/10] object-cover" />
             <div className="absolute top-4 right-4 bg-on-background/70 px-3 py-1">
-              <span className="font-label text-[10px] uppercase tracking-widest text-surface-container">Regalo 02</span>
+              <span className="font-label text-[10px] uppercase tracking-widest text-surface-container">{cine.giftLabel}</span>
             </div>
           </div>
           <div className="p-6 md:p-8 flex flex-col flex-1">
             <div className="flex items-center justify-between mb-3">
-              <span className="font-label text-[11px] uppercase tracking-[0.2em] text-outline">Experiencia</span>
+              <span className="font-label text-[11px] uppercase tracking-[0.2em] text-outline">{cine.tag}</span>
               <span className="material-symbols-outlined text-xl text-primary">movie</span>
             </div>
-            <h2 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tight mb-2">Una Ida al Cine</h2>
+            <h2 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tight mb-2">{cine.title}</h2>
             <p className="font-body text-base italic text-on-surface-variant leading-relaxed">
-              La película que quieras, el día que elijas. Tú decides cuándo y qué ver.
+              {cine.description}
             </p>
 
             <div className="mt-auto pt-6 border-t border-outline-variant/20">
@@ -101,16 +98,16 @@ function CineCard() {
                   onClick={goToCartelera}
                   className="w-full bg-on-background text-background font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:bg-primary transition-colors"
                 >
-                  Elegir fecha →
+                  {cine.cta}
                 </button>
               ) : (
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="font-label text-[10px] uppercase tracking-widest text-outline mb-0.5">Fecha confirmada</p>
+                    <p className="font-label text-[10px] uppercase tracking-widest text-outline mb-0.5">{cine.confirmedLabel}</p>
                     <p className="font-headline text-base font-black capitalize text-primary">{formatDate(date)}</p>
                   </div>
                   <button onClick={() => { setDate(null); setFace('calendar'); setFlipped(true) }} className="font-label text-[9px] uppercase tracking-widest text-outline hover:text-on-background underline underline-offset-2 transition-colors shrink-0">
-                    Cambiar
+                    {cine.change}
                   </button>
                 </div>
               )}
@@ -127,13 +124,13 @@ function CineCard() {
             <div className="flex flex-col h-full animate-[fadeUp_0.3s_ease-out]">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-1">Paso 1 de 2</span>
-                  <h3 className="font-headline text-2xl font-black uppercase tracking-tight">Ver Cartelera</h3>
+                  <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-1">{cine.step1label}</span>
+                  <h3 className="font-headline text-2xl font-black uppercase tracking-tight">{cine.step1title}</h3>
                 </div>
                 <span className="material-symbols-outlined text-2xl text-primary">local_movies</span>
               </div>
               <p className="font-body text-sm italic text-on-surface-variant mb-8 leading-relaxed">
-                Revisa qué hay en cartelera antes de elegir tu fecha. Cuando estés lista, continúa.
+                {cine.step1desc}
               </p>
               <div className="flex flex-col gap-3 mt-auto">
                 <a
@@ -149,8 +146,8 @@ function CineCard() {
                   className="flex items-center justify-between bg-surface-container px-5 py-4 min-h-[44px] border border-outline-variant/20 hover:border-primary/40 hover:bg-primary/5 transition-all group"
                 >
                   <div>
-                    <span className="font-label text-[11px] uppercase tracking-widest font-bold text-on-background block">Cinépolis Misiones</span>
-                    <span className="font-body text-[11px] italic text-outline">Ver cartelera →</span>
+                    <span className="font-label text-[11px] uppercase tracking-widest font-bold text-on-background block">{cine.misiones}</span>
+                    <span className="font-body text-[11px] italic text-outline">{cine.verCartelera}</span>
                   </div>
                   <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-base">open_in_new</span>
                 </a>
@@ -166,8 +163,8 @@ function CineCard() {
                   className="flex items-center justify-between bg-surface-container px-5 py-4 min-h-[44px] border border-outline-variant/20 hover:border-primary/40 hover:bg-primary/5 transition-all group"
                 >
                   <div>
-                    <span className="font-label text-[11px] uppercase tracking-widest font-bold text-on-background block">Cinépolis Cine 2</span>
-                    <span className="font-body text-[11px] italic text-outline">Ver cartelera →</span>
+                    <span className="font-label text-[11px] uppercase tracking-widest font-bold text-on-background block">{cine.cine2}</span>
+                    <span className="font-body text-[11px] italic text-outline">{cine.verCartelera}</span>
                   </div>
                   <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-base">open_in_new</span>
                 </a>
@@ -175,7 +172,7 @@ function CineCard() {
                   onClick={goToCalendar}
                   className="w-full bg-on-background text-background font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:bg-primary transition-colors mt-2"
                 >
-                  Continuar — elegir fecha →
+                  {cine.continuarFecha}
                 </button>
               </div>
             </div>
@@ -185,21 +182,21 @@ function CineCard() {
             <div className="flex flex-col h-full animate-[fadeUp_0.3s_ease-out]">
               <div className="flex items-center justify-between mb-5">
                 <div>
-                  <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-1">Paso 2 de 2</span>
-                  <h3 className="font-headline text-2xl font-black uppercase tracking-tight">Elige tu Fecha</h3>
+                  <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-1">{cine.step2label}</span>
+                  <h3 className="font-headline text-2xl font-black uppercase tracking-tight">{cine.step2title}</h3>
                 </div>
                 <button
                   onClick={() => setFace('cartelera')}
                   className="font-label text-[10px] uppercase tracking-widest text-outline hover:text-on-background transition-colors flex items-center gap-1"
                 >
-                  <span className="material-symbols-outlined text-sm">arrow_back</span> Volver
+                  <span className="material-symbols-outlined text-sm">arrow_back</span> {cine.back}
                 </button>
               </div>
               <div className="max-w-sm mx-auto w-full">
                 <MiniCalendar onSelect={handleDatePick} selected={date} />
               </div>
               <p className="font-body text-[11px] italic text-outline/50 text-center mt-4">
-                Al elegir una fecha se confirma automáticamente
+                {cine.autoConfirm}
               </p>
             </div>
           )}
@@ -236,17 +233,17 @@ function CenaCard() {
           <div className="relative overflow-hidden">
             <img src={IMAGE} alt="Restaurante" loading="lazy" className="w-full aspect-[16/10] object-cover" />
             <div className="absolute top-4 right-4 bg-on-background/70 px-3 py-1">
-              <span className="font-label text-[10px] uppercase tracking-widest text-surface-container">Regalo 03</span>
+              <span className="font-label text-[10px] uppercase tracking-widest text-surface-container">{cena.giftLabel}</span>
             </div>
           </div>
           <div className="p-6 md:p-8 flex flex-col flex-1">
             <div className="flex items-center justify-between mb-3">
-              <span className="font-label text-[11px] uppercase tracking-[0.2em] text-outline">Experiencia</span>
+              <span className="font-label text-[11px] uppercase tracking-[0.2em] text-outline">{cena.tag}</span>
               <span className="material-symbols-outlined text-xl text-primary">restaurant</span>
             </div>
-            <h2 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tight mb-2">Una Cena Especial</h2>
+            <h2 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tight mb-2">{cena.title}</h2>
             <p className="font-body text-base italic text-on-surface-variant leading-relaxed">
-              Elige el restaurante y la fecha. La noche es completamente tuya.
+              {cena.description}
             </p>
 
             <div className="mt-auto pt-6 border-t border-outline-variant/20">
@@ -255,16 +252,16 @@ function CenaCard() {
                   onClick={goToRestaurant}
                   className="w-full bg-on-background text-background font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:bg-primary transition-colors"
                 >
-                  Reservar cena →
+                  {cena.cta}
                 </button>
               ) : (
                 <div className="p-5 bg-primary text-on-primary -mx-6 md:-mx-8 -mb-6 md:-mb-8">
                   <span className="material-symbols-outlined text-2xl mb-2 block">dinner_dining</span>
-                  <p className="font-label text-[10px] uppercase tracking-widest opacity-80 mb-1">¡Reserva confirmada!</p>
+                  <p className="font-label text-[10px] uppercase tracking-widest opacity-80 mb-1">{cena.reservaConfirmada}</p>
                   <p className="font-headline text-xl font-black">{restaurant}</p>
                   <p className="font-label text-[11px] mt-1 opacity-80 capitalize">{formatDate(date)}</p>
                   <button onClick={reset} className="mt-3 font-label text-[9px] uppercase tracking-widest opacity-50 hover:opacity-100 underline underline-offset-2 transition-opacity">
-                    Cambiar
+                    {cena.change}
                   </button>
                 </div>
               )}
@@ -281,19 +278,19 @@ function CenaCard() {
             <div className="flex flex-col h-full animate-[fadeUp_0.3s_ease-out]">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-1">Paso 1 de 2</span>
-                  <h3 className="font-headline text-2xl font-black uppercase tracking-tight">¿A dónde quieres ir?</h3>
+                  <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-1">{cena.step1label}</span>
+                  <h3 className="font-headline text-2xl font-black uppercase tracking-tight">{cena.step1title}</h3>
                 </div>
                 <span className="material-symbols-outlined text-2xl text-primary">restaurant_menu</span>
               </div>
               <p className="font-body text-sm italic text-on-surface-variant mb-6 leading-relaxed">
-                Escribe el nombre del restaurante que prefieras. El lugar que elijas, la noche es tuya.
+                {cena.step1desc}
               </p>
               <input
                 type="text"
                 value={restaurant}
                 onChange={e => setRestaurant(e.target.value)}
-                placeholder="Nombre del restaurante..."
+                placeholder={cena.placeholder}
                 className="w-full bg-surface-container border border-outline-variant px-4 py-3 font-body text-base text-on-background placeholder:text-outline/40 focus:outline-none focus:border-primary transition-colors mb-4"
               />
               <div className="mt-auto">
@@ -305,7 +302,7 @@ function CenaCard() {
                     : 'bg-outline/20 text-outline/40 cursor-not-allowed'
                     }`}
                 >
-                  Continuar — elegir fecha →
+                  {cena.continuar}
                 </button>
               </div>
             </div>
@@ -315,24 +312,24 @@ function CenaCard() {
             <div className="flex flex-col h-full animate-[fadeUp_0.3s_ease-out]">
               <div className="flex items-center justify-between mb-5">
                 <div>
-                  <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-1">Paso 2 de 2</span>
-                  <h3 className="font-headline text-2xl font-black uppercase tracking-tight">Elige tu Fecha</h3>
+                  <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-1">{cena.step2label}</span>
+                  <h3 className="font-headline text-2xl font-black uppercase tracking-tight">{cena.step2title}</h3>
                 </div>
                 <button
                   onClick={() => setFace('restaurant')}
                   className="font-label text-[10px] uppercase tracking-widest text-outline hover:text-on-background transition-colors flex items-center gap-1"
                 >
-                  <span className="material-symbols-outlined text-sm">arrow_back</span> Volver
+                  <span className="material-symbols-outlined text-sm">arrow_back</span> {cena.back}
                 </button>
               </div>
               <p className="font-body text-sm italic text-on-surface-variant mb-4">
-                Restaurante: <span className="font-bold text-on-background">{restaurant}</span>
+                {cena.restauranteLabel} <span className="font-bold text-on-background">{restaurant}</span>
               </p>
               <div className="max-w-sm mx-auto w-full">
                 <MiniCalendar onSelect={handleDatePick} selected={date} />
               </div>
               <p className="font-body text-[11px] italic text-outline/50 text-center mt-4">
-                Al elegir una fecha se confirma automáticamente
+                {cena.autoConfirm}
               </p>
             </div>
           )}
@@ -355,7 +352,7 @@ function PelucheCard() {
         onClick={() => setFlipped(f => !f)}
         role="button"
         tabIndex={0}
-        aria-label={flipped ? 'Ver foto del peluche' : 'Ver descripción del peluche'}
+        aria-label={flipped ? peluche.ariaFront : peluche.ariaBack}
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlipped(f => !f) } }}
       >
         {/* Front — foto */}
@@ -365,12 +362,12 @@ function PelucheCard() {
             <div className="absolute inset-0 bg-gradient-to-br from-[#f5ce53]/20 to-[#7b6100]/10"></div>
             <div className="relative z-10 text-center p-12">
               <div className="text-8xl mb-6">🧸</div>
-              <span className="font-label text-[10px] uppercase tracking-widest text-outline block">Regalo 01</span>
+              <span className="font-label text-[10px] uppercase tracking-widest text-outline block">{peluche.giftLabel}</span>
             </div>
             <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-on-background/80 to-transparent p-6">
-              <h2 className="font-headline text-2xl font-black uppercase text-surface-container mb-1">Tu Peluche</h2>
+              <h2 className="font-headline text-2xl font-black uppercase text-surface-container mb-1">{peluche.title}</h2>
               <span className="font-label text-[10px] uppercase tracking-widest text-surface-container/60 flex items-center gap-1">
-                <span className="material-symbols-outlined text-sm">touch_app</span> Toca para ver más
+                <span className="material-symbols-outlined text-sm">touch_app</span> {peluche.tapMore}
               </span>
             </div>
           </div>
@@ -381,13 +378,13 @@ function PelucheCard() {
           className="absolute inset-0 bg-surface-container-high p-8 md:p-12 flex flex-col justify-center"
           style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
         >
-          <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-4">Regalo 01</span>
-          <h2 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tight mb-6">Tu Peluche</h2>
+          <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-4">{peluche.giftLabel}</span>
+          <h2 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tight mb-6">{peluche.title}</h2>
           <p className="font-body text-lg italic text-on-surface-variant leading-relaxed">
-            [Aquí va la descripción del peluche — por qué lo elegiste, qué significa, algo especial sobre él.]
+            {peluche.description}
           </p>
           <span className="font-label text-[10px] uppercase tracking-widest text-outline mt-8 flex items-center gap-1">
-            <span className="material-symbols-outlined text-sm">touch_app</span> Toca para voltear
+            <span className="material-symbols-outlined text-sm">touch_app</span> {peluche.tapFlip}
           </span>
         </div>
       </div>
@@ -396,26 +393,7 @@ function PelucheCard() {
 }
 
 // ─── 4. Suegra ────────────────────────────────────────────────────────────────
-const SUEGRA_STEPS = [
-  {
-    q: '¿Segura que quieres ver el regalo ahora?',
-    sub: 'Podrías recibirlo en persona... la sorpresa es parte del momento.',
-    yes: 'Sí, quiero verlo',
-    no: '🎁 Mejor lo espero',
-  },
-  {
-    q: '¿De verdad, de verdad segura?',
-    sub: 'Recibirlo en mano tiene algo que una pantalla no puede dar. 🤔',
-    yes: '¡Sí! Muero de curiosidad',
-    no: 'Mmm, mejor espero...',
-  },
-  {
-    q: '¡Última oportunidad! ¿Muuuy segura?',
-    sub: 'No hay vuelta atrás. Una vez que lo veas, ya no habrá sorpresa. 👀',
-    yes: '¡SÍ, revélalo ya!',
-    no: 'No... prefiero la sorpresa',
-  },
-]
+const SUEGRA_STEPS = t.giftsPage.suegra.steps
 
 function SuegraCard() {
   const [step, setStep] = useState(0) // 0=sellado, 1-3=confirmaciones, 4=revelado, -1=esperar
@@ -427,16 +405,16 @@ function SuegraCard() {
         <div className="w-20 h-20 border-2 border-primary/50 rounded-full flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(245,206,83,0.12)]">
           <span className="material-symbols-outlined text-3xl text-primary">lock</span>
         </div>
-        <span className="font-label text-[10px] uppercase tracking-widest text-outline mb-2 block">Regalo 04 — Secreto</span>
-        <p className="font-headline text-2xl font-black italic text-surface-container mb-2 leading-tight">De: Tu Suegra</p>
+        <span className="font-label text-[10px] uppercase tracking-widest text-outline mb-2 block">{suegra.giftLabel}</span>
+        <p className="font-headline text-2xl font-black italic text-surface-container mb-2 leading-tight">{suegra.from}</p>
         <p className="font-body text-sm italic text-outline-variant mb-8 max-w-xs leading-relaxed">
-          Hay un regalo esperándote. ¿Quieres verlo ahora... o guardarlo para el momento?
+          {suegra.sealedDesc}
         </p>
         <button
           onClick={() => setStep(1)}
           className="gold-leaf-gradient text-on-primary font-label text-[11px] uppercase tracking-widest px-8 py-3 min-h-[44px] font-bold hover:scale-[0.98] transition-transform"
         >
-          Descubrir regalo
+          {suegra.discover}
         </button>
       </div>
     </div>
@@ -445,12 +423,12 @@ function SuegraCard() {
   const waiting = (
     <div className="flex flex-col items-center justify-center p-10 text-center min-h-[420px] h-full bg-on-background animate-[fadeUp_0.5s_ease-out]">
       <span className="material-symbols-outlined text-5xl text-primary mb-4">favorite</span>
-      <p className="font-headline text-2xl font-black italic text-surface-container mb-3">Sabia decisión 🎁</p>
+      <p className="font-headline text-2xl font-black italic text-surface-container mb-3">{suegra.wiseName}</p>
       <p className="font-body text-sm italic text-outline-variant leading-relaxed max-w-xs">
-        La sorpresa llegará en el momento perfecto. Valdrá la pena esperar.
+        {suegra.wiseSub}
       </p>
       <button onClick={() => setStep(0)} className="mt-6 font-label text-[10px] uppercase tracking-widest text-outline hover:text-surface-container transition-colors underline underline-offset-4">
-        Cambié de opinión...
+        {suegra.changed}
       </button>
     </div>
   )
@@ -460,10 +438,10 @@ function SuegraCard() {
       <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
         <span className="material-symbols-outlined text-3xl text-on-primary">card_giftcard</span>
       </div>
-      <span className="font-label text-[10px] uppercase tracking-widest text-outline mb-2 block">De: Tu Suegra 💛</span>
-      <p className="font-headline text-2xl font-black italic text-surface-container mb-4">Un regalo especial</p>
+      <span className="font-label text-[10px] uppercase tracking-widest text-outline mb-2 block">{suegra.revealedFrom}</span>
+      <p className="font-headline text-2xl font-black italic text-surface-container mb-4">{suegra.revealedTitle}</p>
       <p className="font-body text-sm italic text-outline-variant leading-relaxed max-w-xs">
-        [Aquí va la descripción del regalo de tu suegra]
+        {suegra.revealedDesc}
       </p>
     </div>
   )
@@ -505,12 +483,7 @@ function SuegraCard() {
 }
 
 // ─── 5. Dairy Queen ───────────────────────────────────────────────────────────
-const DQ_FLAVORS = [
-  { name: 'Oreo Blizzard', emoji: '🖤', desc: 'El clásico irresistible' },
-  { name: "Reese's Peanut Butter", emoji: '🥜', desc: 'Chocolate y mantequilla de maní' },
-  { name: 'Strawberry Cheesecake', emoji: '🍓', desc: 'Fresco y cremoso' },
-  { name: 'Chocolate Xtreme', emoji: '🍫', desc: 'Para los amantes del chocolate' },
-]
+const DQ_FLAVORS = t.giftsPage.dq.flavors
 
 function DairyQueenCard() {
   const [selected, setSelected] = useState(null)
@@ -524,21 +497,21 @@ function DairyQueenCard() {
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-0">
         {/* Left */}
         <div className="p-8 md:p-10 lg:border-r border-outline/10 flex flex-col justify-center">
-          <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-3">Regalo 05</span>
+          <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-3">{dq.giftLabel}</span>
           <h2 className="font-headline text-5xl md:text-6xl lg:text-7xl font-black italic uppercase leading-[0.85] text-surface-container mb-4">
-            Dairy<br />Queen
+            {dq.title}<br />{dq.titleLine2}
           </h2>
           {!confirmed ? (
             <p className="font-body text-base italic text-outline-variant leading-relaxed max-w-sm">
-              Un Blizzard esperándote. Elige tu sabor y muéstrame la pantalla.
+              {dq.desc}
             </p>
           ) : (
             <div className="animate-[fadeUp_0.5s_ease-out]">
-              <p className="font-body text-sm italic text-outline-variant mb-2">Tu pedido está listo:</p>
+              <p className="font-body text-sm italic text-outline-variant mb-2">{dq.orderReady}</p>
               <p className="font-headline text-2xl font-black text-primary">
                 {DQ_FLAVORS.find(f => f.name === selected)?.emoji} {selected}
               </p>
-              <p className="font-body text-sm italic text-outline-variant/70 mt-2">Muéstrame esto y te lo consigo 😊</p>
+              <p className="font-body text-sm italic text-outline-variant/70 mt-2">{dq.showScreen}</p>
             </div>
           )}
         </div>
@@ -547,7 +520,7 @@ function DairyQueenCard() {
         <div className="p-8 md:p-10">
           {!confirmed ? (
             <>
-              <p className="font-label text-[11px] uppercase tracking-widest text-outline mb-4">Elige tu sabor</p>
+              <p className="font-label text-[11px] uppercase tracking-widest text-outline mb-4">{dq.chooseLabel}</p>
               <div className="grid grid-cols-2 gap-3">
                 {DQ_FLAVORS.map(flavor => (
                   <button
@@ -569,17 +542,17 @@ function DairyQueenCard() {
                   onClick={() => setConfirmed(true)}
                   className="mt-4 w-full gold-leaf-gradient text-on-primary font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:scale-[0.99] transition-transform animate-[fadeUp_0.4s_ease-out]"
                 >
-                  ¡Ese quiero! ✓
+                  {dq.confirm}
                 </button>
               )}
             </>
           ) : (
             <div className="flex flex-col items-center justify-center h-full text-center animate-[fadeUp_0.5s_ease-out] py-8">
               <span className="text-6xl mb-4">🍦</span>
-              <p className="font-label text-[10px] uppercase tracking-widest text-outline mb-2">Pedido confirmado</p>
+              <p className="font-label text-[10px] uppercase tracking-widest text-outline mb-2">{dq.confirmedLabel}</p>
               <p className="font-headline text-xl font-black text-primary mb-1">{selected}</p>
               <button onClick={() => { setConfirmed(false); setSelected(null) }} className="mt-4 font-label text-[9px] uppercase tracking-widest text-outline hover:text-surface-container underline underline-offset-2 transition-colors">
-                Cambiar sabor
+                {dq.changeFlav}
               </button>
             </div>
           )}
@@ -600,15 +573,15 @@ export default function GiftsPage() {
         {/* Header */}
         <div className="w-full">
           <div className="flex justify-between items-start mb-2">
-            <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline font-bold">Por tus 33 añitos</span>
+            <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline font-bold">{header.eyebrow}</span>
             <div className="text-right hidden md:block">
-              <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline block">Con amor</span>
-              <span className="font-headline text-sm font-bold tracking-tight">Birthday Edition 2026</span>
+              <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline block">{header.meta}</span>
+              <span className="font-headline text-sm font-bold tracking-tight">{header.metaSub}</span>
             </div>
           </div>
-          <h1 className="font-headline text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter leading-[0.85] mb-6">Regalos</h1>
+          <h1 className="font-headline text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter leading-[0.85] mb-6">{header.title}</h1>
           <p className="font-body text-xl md:text-2xl italic text-on-surface-variant max-w-2xl leading-relaxed">
-            Sorpresas y detallitos especialmente para ti.
+            {header.subtitle}
           </p>
           <div className="h-[1px] w-full bg-outline-variant/30 mt-10 mb-12"></div>
         </div>

@@ -1,15 +1,13 @@
 import { useNavigate } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
 import { useDiscovery } from '../context/DiscoveryContext'
+import t from '../locales/es.json'
 
 const sections = [
   {
     key: 'gifts',
     path: '/gifts',
-    number: '01',
-    verb: 'Explora',
-    title: 'Los Regalos',
-    description: 'Una colección curada de experiencias y sorpresas.',
+    ...t.homePage.sections.gifts,
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBIkib_9CMDrogdpr16O5yBCXkuiq3MSSaICsPhZiMkt7fhkZZsypGwCMEB1AuL2rikr3W0bECU6Aa31gLiPINF8zBwUq7R6q5dgSL1Ya1LdOfKNKb07p_RiQKmtOa7hy6s1POQRZoOX2y-4qT0si_dei-a7_bBhAy6lG2G40hvuoeYiuvIYzgtqGhRWPGx_hNjBPR74Ird_EIFWPmw86qYQQkESC6CL685gHfKip97ReA_v7NyWf56ox80zTWg-C5epNefWoy_p60O',
     span: 'md:col-span-7',
     rotation: 'rotate-1',
@@ -18,10 +16,7 @@ const sections = [
   {
     key: 'letter',
     path: '/letter',
-    number: '02',
-    verb: 'Lee',
-    title: 'La Carta',
-    description: 'Querido/a, hay palabras que solo se dicen una vez al año...',
+    ...t.homePage.sections.letter,
     span: 'md:col-span-5',
     rotation: '-rotate-1',
     style: 'letter',
@@ -29,10 +24,7 @@ const sections = [
   {
     key: 'vinyl',
     path: '/vinyl',
-    number: '03',
-    verb: 'Escucha',
-    title: 'Las Canciones',
-    description: 'Un playlist curado para este día especial.',
+    ...t.homePage.sections.vinyl,
     span: 'md:col-span-5',
     rotation: '-rotate-1',
     style: 'vinyl',
@@ -40,10 +32,7 @@ const sections = [
   {
     key: 'cake',
     path: '/cake',
-    number: '04',
-    verb: 'Celebra',
-    title: 'El Pastel',
-    description: 'Sopla las velas y pide un deseo.',
+    ...t.homePage.sections.cake,
     image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBcLwO6AdXgw94Homy5uNIzToae1WSkO6iCxLmqmqVcHZVMrMzyrMHnpknDhAnnSCkQXSPrRGi5nUGUUOYVmk-cuXVvGr1t-Jyh3fRSohnrf5c6L1XW-53SlCJ8PyrtpcjNK6OoPQI9toCGeBDB7CnCsq1k0DsEDx0zDv1t0QgoG21PLCB2NC3oXfeu4jVAms3KMwKJ0RtYGdqEAddBxgpDIvWqGKUpHyu-jMQMddANZ_S1k8qV43-aE-qtmHKfT-bUQhZXvpp_DBWu',
     span: 'md:col-span-7',
     rotation: 'rotate-2',
@@ -52,10 +41,7 @@ const sections = [
   {
     key: 'pijamada',
     path: '/pijamada',
-    number: '05',
-    verb: 'Planea',
-    title: 'La Pijamada',
-    description: 'Diseña la noche perfecta, elige cada detalle.',
+    ...t.homePage.sections.pijamada,
     span: 'md:col-span-12',
     rotation: 'rotate-0',
     style: 'pijamada',
@@ -101,7 +87,7 @@ function SealedCard({ section, onReveal, index }) {
         <div className="p-6 md:p-8 bg-surface-variant">
           <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline/50 mb-2 block">{section.number} — {section.verb}</span>
           <h2 className="font-headline text-2xl md:text-3xl font-black italic tracking-tight text-on-surface/40">???</h2>
-          <p className="font-body text-sm italic text-on-surface-variant/40 mt-2">Toca para descubrir</p>
+          <p className="font-body text-sm italic text-on-surface-variant/40 mt-2">{t.homePage.sealedCard.tapToDiscover}</p>
         </div>
         {/* Hover glow */}
         <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-300"></div>
@@ -136,7 +122,7 @@ function RevealedCard({ section }) {
           <h2 className="font-headline text-4xl md:text-5xl mb-6 italic font-bold leading-[0.95]">{section.title}</h2>
           <p className="font-body text-lg leading-relaxed text-on-surface/70">{section.description}</p>
           <span className="inline-flex items-center gap-2 text-primary font-bold text-sm mt-4 group-hover:gap-3 transition-all">
-            Leer carta completa <span className="text-lg">→</span>
+            {t.homePage.sections.letter.cta} <span className="text-lg">→</span>
           </span>
         </div>
       </div>
@@ -238,14 +224,14 @@ export default function HomePage() {
       <main>
       {/* Hero */}
       <section className="px-6 md:px-16 pt-14 md:pt-24 pb-6 md:pb-12 max-w-7xl mx-auto">
-        <p className="font-label text-[11px] uppercase tracking-[0.5em] text-outline mb-3 md:mb-4 animate-[fadeUp_0.6s_ease-out_0.2s_both]">Birthday Edition — 2026</p>
+        <p className="font-label text-[11px] uppercase tracking-[0.5em] text-outline mb-3 md:mb-4 animate-[fadeUp_0.6s_ease-out_0.2s_both]">{t.homePage.edition}</p>
         <h1 className="font-headline text-5xl sm:text-6xl md:text-[9rem] lg:text-[11rem] font-black uppercase tracking-tighter leading-[0.85] mb-6 md:mb-8 animate-[fadeUp_0.6s_ease-out_0.3s_both]">
-          El Mural <br /> <span className="italic text-primary">de Regalos</span>
+          {t.homePage.title} <br /> <span className="italic text-primary">{t.homePage.titleAccent}</span>
         </h1>
         <div className="flex items-center space-x-6 md:space-x-12 animate-[fadeUp_0.6s_ease-out_0.5s_both]">
           <div className="h-[1px] w-12 md:w-32 bg-primary flex-shrink-0"></div>
           <p className="font-body text-base md:text-2xl italic text-on-surface-variant max-w-xl leading-relaxed">
-            Toca cada sección para descubrir lo que hay dentro.
+            {t.homePage.subtitle}
           </p>
         </div>
         {/* Progress */}
@@ -260,9 +246,7 @@ export default function HomePage() {
               }`}
             ></div>
           ))}
-          <span className="font-label text-[11px] uppercase tracking-[0.2em] text-outline ml-2">
-            {discoveredCount}/5
-          </span>
+          <span className="font-label text-[11px] uppercase tracking-[0.2em] text-outline ml-2">{discoveredCount}/5</span>
         </div>
       </section>
 
@@ -284,16 +268,16 @@ export default function HomePage() {
       <footer className="px-8 md:px-16 py-12 md:py-16 text-center border-t border-outline-variant/20">
         {allDiscovered ? (
           <div className="animate-[fadeUp_0.6s_ease-out]">
-            <p className="font-script text-3xl md:text-4xl text-primary mb-4">Todo descubierto!</p>
-            <p className="font-body text-lg italic text-on-surface-variant">Ahora explora cada sección a tu ritmo.</p>
+            <p className="font-script text-3xl md:text-4xl text-primary mb-4">{t.homePage.allDiscovered}</p>
+            <p className="font-body text-lg italic text-on-surface-variant">{t.homePage.allDiscoveredSub}</p>
           </div>
         ) : (
           <p className="font-body text-base italic text-on-surface-variant/60">
-            {discoveredCount === 0 && 'Toca cualquier sección para empezar...'}
-            {discoveredCount === 1 && 'Sigue descubriendo...'}
-            {discoveredCount === 2 && 'Vas a la mitad...'}
-            {discoveredCount === 3 && 'Ya casi...'}
-            {discoveredCount === 4 && 'Falta una más!'}
+            {discoveredCount === 0 && t.homePage.progress['0']}
+            {discoveredCount === 1 && t.homePage.progress['1']}
+            {discoveredCount === 2 && t.homePage.progress['2']}
+            {discoveredCount === 3 && t.homePage.progress['3']}
+            {discoveredCount === 4 && t.homePage.progress['4']}
           </p>
         )}
       </footer>

@@ -3,76 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
 import MiniCalendar, { formatDate } from '../components/MiniCalendar'
 import { useRequireDiscovery } from '../context/DiscoveryContext'
+import t from '../locales/es.json'
 
-const CATEGORIES = [
-  {
-    id: 'pastel',
-    title: 'El Pastel',
-    subtitle: 'Elige el sabor perfecto',
-    icon: '🎂',
-    options: [
-      { id: 'chocolate', label: 'Chocolate', emoji: '🍫' },
-      { id: 'fresa', label: 'Fresa', emoji: '🍓' },
-      { id: 'vainilla', label: 'Vainilla', emoji: '🍦' },
-      { id: 'red-velvet', label: 'Red Velvet', emoji: '🧁' },
-    ],
-  },
-  {
-    id: 'bebidas',
-    title: 'Las Bebidas',
-    subtitle: 'Para brindar toda la noche',
-    icon: '🥤',
-    options: [
-      { id: 'refresco', label: 'Refrescos', emoji: '🥤' },
-      { id: 'jugo', label: 'Jugos', emoji: '🧃' },
-      { id: 'cafe', label: 'Café / Chocolate', emoji: '☕' },
-      { id: 'smoothie', label: 'Smoothies', emoji: '🫐' },
-    ],
-  },
-  {
-    id: 'snacks',
-    title: 'Los Snacks',
-    subtitle: 'Para picar entre películas',
-    icon: '🍿',
-    options: [
-      { id: 'palomitas', label: 'Palomitas', emoji: '🍿' },
-      { id: 'pizza', label: 'Pizza', emoji: '🍕' },
-      { id: 'nachos', label: 'Nachos', emoji: '🧀' },
-      { id: 'hot-dogs', label: 'Hot Dogs', emoji: '🌭' },
-    ],
-  },
-  {
-    id: 'dulces',
-    title: 'Los Dulces',
-    subtitle: 'Lo más importante',
-    icon: '🍬',
-    options: [
-      { id: 'gomitas', label: 'Gomitas', emoji: '🍬' },
-      { id: 'chocolate-dulce', label: 'Chocolates', emoji: '🍫' },
-      { id: 'galletas', label: 'Galletas', emoji: '🍪' },
-      { id: 'helado', label: 'Helado', emoji: '🍨' },
-    ],
-  },
-  {
-    id: 'actividades',
-    title: 'Las Actividades',
-    subtitle: 'Para no dormir nunca',
-    icon: '🎮',
-    options: [
-      { id: 'peliculas', label: 'Películas', emoji: '🎬' },
-      { id: 'juegos', label: 'Juegos de mesa', emoji: '🎲' },
-      { id: 'karaoke', label: 'Karaoke', emoji: '🎤' },
-      { id: 'videojuegos', label: 'Videojuegos', emoji: '🎮' },
-    ],
-  },
-  {
-    id: 'fecha',
-    title: 'La Fecha',
-    subtitle: 'Cuándo será la noche',
-    icon: '📅',
-    isCalendar: true,
-  },
-]
+const CATEGORIES = t.pijamadaPage.categories
 
 function DateCard({ selectedDate, onSelectDate, isActive }) {
   return (
@@ -191,8 +124,8 @@ function ReceiptSummary({ selections, selectedDate, onReset }) {
 
           {/* Header */}
           <div className="text-center mb-6 pb-4 border-b border-dashed border-outline-variant/40">
-            <h2 className="font-headline text-2xl font-black italic tracking-tight">LA PIJAMADA</h2>
-            <p className="font-label text-[10px] uppercase tracking-[0.4em] text-outline mt-1">Orden de la noche</p>
+            <h2 className="font-headline text-2xl font-black italic tracking-tight">{t.pijamadaPage.receipt.title}</h2>
+            <p className="font-label text-[10px] uppercase tracking-[0.4em] text-outline mt-1">{t.pijamadaPage.receipt.subtitle}</p>
             <div className="flex justify-between mt-3 font-label text-[10px] text-outline">
               <span>{dateStr}</span>
               <span>{timeStr}</span>
@@ -223,7 +156,7 @@ function ReceiptSummary({ selections, selectedDate, onReset }) {
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-sm">📅</span>
-                  <span className="font-label text-[10px] uppercase tracking-[0.3em] text-outline font-bold">La Fecha</span>
+                  <span className="font-label text-[10px] uppercase tracking-[0.3em] text-outline font-bold">{t.pijamadaPage.receipt.fechaLabel}</span>
                 </div>
                 <div className="py-1 pl-6">
                   <span className="font-body text-sm text-on-surface capitalize">{formatDate(selectedDate)}</span>
@@ -235,12 +168,12 @@ function ReceiptSummary({ selections, selectedDate, onReset }) {
           {/* Total line */}
           <div className="border-t border-dashed border-outline-variant/40 pt-3 mb-6">
             <div className="flex justify-between items-center">
-              <span className="font-label text-[11px] uppercase tracking-[0.2em] font-bold">Total</span>
-              <span className="font-headline text-lg font-black">{totalItems} cosas</span>
+              <span className="font-label text-[11px] uppercase tracking-[0.2em] font-bold">{t.pijamadaPage.receipt.total}</span>
+              <span className="font-headline text-lg font-black">{totalItems} {t.pijamadaPage.receipt.totalUnit}</span>
             </div>
             <div className="flex justify-between items-center mt-1">
-              <span className="font-label text-[10px] uppercase tracking-[0.2em] text-outline">Precio</span>
-              <span className="font-body text-sm italic text-primary">Una noche increíble</span>
+              <span className="font-label text-[10px] uppercase tracking-[0.2em] text-outline">{t.pijamadaPage.receipt.precioLabel}</span>
+              <span className="font-body text-sm italic text-primary">{t.pijamadaPage.receipt.precioValue}</span>
             </div>
           </div>
 
@@ -256,7 +189,7 @@ function ReceiptSummary({ selections, selectedDate, onReset }) {
           </div>
 
           <p className="text-center font-body text-xs italic text-outline">
-            Gracias por tu orden
+            {t.pijamadaPage.receipt.thanks}
           </p>
 
           {/* Zigzag bottom edge */}
@@ -275,13 +208,13 @@ function ReceiptSummary({ selections, selectedDate, onReset }) {
             onClick={onReset}
             className="flex-1 py-4 border-2 border-outline-variant/30 font-label text-[12px] uppercase tracking-widest font-bold text-outline hover:bg-surface-container transition-colors min-h-[44px]"
           >
-            Empezar de nuevo
+            {t.pijamadaPage.receipt.reset}
           </button>
           <button
             onClick={() => navigate('/')}
             className="flex-1 py-4 bg-on-background text-surface font-label text-[12px] uppercase tracking-widest font-bold hover:bg-on-background/80 transition-colors min-h-[44px]"
           >
-            Volver al mural
+            {t.pijamadaPage.receipt.backToMural}
           </button>
         </div>
       </div>
@@ -400,7 +333,7 @@ export default function PijamadaPage() {
             <button
               onClick={handleBack}
               className="py-4 px-6 border-2 border-outline-variant/30 bg-background font-label text-[12px] uppercase tracking-widest font-bold text-outline hover:bg-surface-container transition-colors min-h-[44px]"
-              aria-label="Regresar"
+              aria-label={t.pijamadaPage.backAria}
             >
               <span className="material-symbols-outlined text-lg">arrow_back</span>
             </button>
@@ -414,7 +347,7 @@ export default function PijamadaPage() {
                 : 'bg-outline-variant/20 text-outline/40 cursor-not-allowed'
             }`}
           >
-            {currentIndex < CATEGORIES.length - 1 ? 'Siguiente' : 'Ver mi orden'}
+            {currentIndex < CATEGORIES.length - 1 ? t.pijamadaPage.next : t.pijamadaPage.viewOrder}
           </button>
         </div>
       )}

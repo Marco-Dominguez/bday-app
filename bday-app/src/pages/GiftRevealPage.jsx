@@ -2,6 +2,7 @@ import { useState } from 'react'
 import SideNavBar from '../components/SideNavBar'
 import Footer from '../components/Footer'
 import { useRequireDiscovery } from '../context/DiscoveryContext'
+import t from '../locales/es.json'
 
 export default function GiftRevealPage() {
   useRequireDiscovery()
@@ -22,7 +23,7 @@ export default function GiftRevealPage() {
       <SideNavBar />
       <main className="flex-1 flex items-center justify-center p-8 md:p-12">
         <div className="text-center max-w-2xl w-full">
-          <h1 className="font-headline text-6xl md:text-7xl lg:text-9xl italic mb-8 md:mb-12">Abrir Regalo</h1>
+          <h1 className="font-headline text-6xl md:text-7xl lg:text-9xl italic mb-8 md:mb-12">{t.giftRevealPage.title}</h1>
 
           {!revealed ? (
             <div
@@ -30,41 +31,40 @@ export default function GiftRevealPage() {
               tabIndex={0}
               onClick={handleReveal}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleReveal() } }}
-              aria-label="Tap para revelar tu regalo"
+              aria-label={t.giftRevealPage.ariaLabel}
               className={`bg-surface-container-lowest w-72 md:w-80 h-80 md:h-96 shadow-2xl border-[6px] border-double border-surface-container-high flex flex-col items-center justify-center p-10 cursor-pointer hover:-translate-y-2 transition-transform mx-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                 shaking ? 'animate-[shake_0.6s_ease-in-out]' : ''
               }`}
             >
               <span className="material-symbols-outlined text-5xl mb-6 text-primary">redeem</span>
-              <p className="font-headline text-2xl md:text-3xl italic">Tap to Reveal</p>
-              <p className="font-body text-sm text-outline mt-3">Something special awaits...</p>
+              <p className="font-headline text-2xl md:text-3xl italic">{t.giftRevealPage.tapToReveal}</p>
+              <p className="font-body text-sm text-outline mt-3">{t.giftRevealPage.awaits}</p>
             </div>
           ) : (
             <div className="space-y-8 animate-[fadeUp_0.8s_ease-out]">
-              <p className="font-script text-4xl md:text-5xl text-primary mb-12">Felicidades!</p>
+              <p className="font-script text-4xl md:text-5xl text-primary mb-12">{t.giftRevealPage.congrats}</p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-xl mx-auto">
                 <div className="bg-surface-container-lowest p-8 shadow-xl animate-[fadeUp_0.6s_ease-out_0.2s_both]">
                   <span className="material-symbols-outlined text-3xl text-primary mb-4 block">movie</span>
-                  <h2 className="font-headline text-2xl font-black mb-2">CINEPHILE PASS</h2>
-                  <p className="font-body italic text-sm text-on-surface-variant">Válido para cualquier función en el Cine Orpheum.</p>
+                  <h2 className="font-headline text-2xl font-black mb-2">{t.giftRevealPage.gift1Title}</h2>
+                  <p className="font-body italic text-sm text-on-surface-variant">{t.giftRevealPage.gift1Desc}</p>
                 </div>
                 <div className="bg-primary-container p-8 shadow-xl animate-[fadeUp_0.6s_ease-out_0.4s_both]">
-                  <div className="font-headline text-5xl font-black text-primary leading-none">$50</div>
-                  <div className="font-body text-base font-bold text-on-primary-container italic mt-2">Digital Credit</div>
-                  <p className="font-body text-sm text-on-primary-container/70 mt-2">Para lo que quieras.</p>
+                  <div className="font-headline text-5xl font-black text-primary leading-none">{t.giftRevealPage.gift2Amount}</div>
+                  <div className="font-body text-base font-bold text-on-primary-container italic mt-2">{t.giftRevealPage.gift2Label}</div>
+                  <p className="font-body text-sm text-on-primary-container/70 mt-2">{t.giftRevealPage.gift2Desc}</p>
                 </div>
               </div>
 
               <p className="font-body text-lg text-on-surface-variant italic mt-8 animate-[fadeUp_0.6s_ease-out_0.6s_both]">
-                Con todo el cariño del mundo.
+                {t.giftRevealPage.withLove}
               </p>
             </div>
           )}
         </div>
       </main>
       <Footer />
-
     </div>
   )
 }

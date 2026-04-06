@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
 import Footer from '../components/Footer'
 import { useRequireDiscovery } from '../context/DiscoveryContext'
+import t from '../locales/es.json'
 
 export default function CakePage() {
   useRequireDiscovery()
@@ -25,19 +26,19 @@ export default function CakePage() {
       <SideNavBar />
       <main className="flex-1 w-full min-h-screen bg-surface px-4 py-8 md:p-12 lg:p-24">
         <div className="max-w-[900px] mx-auto text-center">
-          <h1 className="font-headline text-4xl sm:text-5xl md:text-7xl lg:text-9xl uppercase tracking-tighter text-on-surface mb-6 md:mb-12">El Pastel</h1>
+          <h1 className="font-headline text-4xl sm:text-5xl md:text-7xl lg:text-9xl uppercase tracking-tighter text-on-surface mb-6 md:mb-12">{t.cakePage.title}</h1>
 
           <div className="bg-surface-container p-4 sm:p-6 md:p-8 lg:p-16 shadow-lg w-full max-w-[90vw] md:max-w-[50vw] mx-auto relative">
             {!allBlown && (
               <p className="font-script text-xl sm:text-2xl md:text-4xl text-secondary opacity-80 mb-6 md:mb-8">
-                Tap each flame to make a wish...
+                {t.cakePage.wish}
               </p>
             )}
 
             {allBlown && (
               <div className="mb-6 md:mb-8 animate-[fadeUp_0.6s_ease-out]">
-                <p className="font-script text-2xl sm:text-3xl md:text-5xl text-primary mb-4">Happy Birthday!</p>
-                <p className="font-body text-sm md:text-lg text-on-surface-variant italic">All wishes sent to the universe.</p>
+                <p className="font-script text-2xl sm:text-3xl md:text-5xl text-primary mb-4">{t.cakePage.happy}</p>
+                <p className="font-body text-sm md:text-lg text-on-surface-variant italic">{t.cakePage.wishesSent}</p>
               </div>
             )}
 
@@ -50,7 +51,7 @@ export default function CakePage() {
                     key={i}
                     onClick={() => blowCandle(i)}
                     className={`flex flex-col items-center group ${lit ? 'cursor-pointer' : 'cursor-default'}`}
-                    aria-label={lit ? `Blow out candle ${i + 1}` : `Candle ${i + 1} is out`}
+                    aria-label={lit ? `${t.cakePage.candleAriaLit} ${i + 1}` : `${t.cakePage.candleAriaOut} ${i + 1}`}
                   >
                     {/* Flame */}
                     <div className={`w-3 h-5 sm:w-4 sm:h-7 rounded-[50%_50%_50%_50%/60%_60%_40%_40%] mb-1 transition-all duration-500 ${
@@ -84,14 +85,14 @@ export default function CakePage() {
                   onClick={relightAll}
                   className="font-label text-[12px] uppercase tracking-[0.2em] text-outline hover:text-on-background transition-colors underline underline-offset-4"
                 >
-                  Light them again
+                  {t.cakePage.relight}
                 </button>
                 <div className="block">
                   <Link
                     to="/gift-reveal"
                     className="inline-block gold-leaf-gradient text-on-primary font-label text-[11px] sm:text-[12px] uppercase tracking-[0.2em] py-3 px-6 sm:py-4 sm:px-8 mt-4 font-bold hover:scale-[0.98] transition-transform"
                   >
-                    Now open your gift
+                    {t.cakePage.openGift}
                   </Link>
                 </div>
               </div>
@@ -100,7 +101,6 @@ export default function CakePage() {
         </div>
       </main>
       <Footer />
-
     </div>
   )
 }
