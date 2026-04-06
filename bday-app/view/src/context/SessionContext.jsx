@@ -1,12 +1,29 @@
-import { createContext, useContext } from 'react'
-import { useParams } from 'react-router-dom'
+import { createContext, useContext, useRef } from 'react'
+import { useSearchParams, useLocation, Navigate } from 'react-router-dom'
 
 const SessionContext = createContext()
 
-export function SessionProvider({ children }) {
-  const { sessionId } = useParams()
+const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-  const buildPath = (path) => `/${sessionId}${path === '/' ? '' : path}`
+export function SessionGuard({ children }) {
+  const [searchParams] = useSearchParams()
+  const location = useLocation()
+  const generatedId = useRef(null)
+  const id = searchParams.get('id')
+
+  if (!id || !GUID_RE.test(id)) {
+    if (!generatedId.current) generatedId.current = crypto.randomUUID()
+    return <Navigate to={`${location.pathname}?id=${generatedId.current}`} replace />
+  }
+
+  return <SessionProvider sessionId={id}>{children}</SessionProvider>
+}
+
+export function SessionProvider({ sessionId, children }) {
+  const buildPath = (path) => {
+    const base = path === '/' ? '/' : path
+    return `${base}${base.includes('?') ? '&' : '?'}id=${sessionId}`
+  }
 
   return (
     <SessionContext.Provider value={{ sessionId, buildPath }}>

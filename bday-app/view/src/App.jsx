@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom'
-import { SessionProvider } from './context/SessionContext'
+import { SessionGuard } from './context/SessionContext'
 import { DiscoveryProvider, useDiscovery } from './context/DiscoveryContext'
 import GiftBoxIntro from './components/GiftBoxIntro'
 import HomePage from './pages/HomePage'
@@ -22,11 +22,11 @@ function ScrollToTop() {
 
 function SessionLayout() {
   return (
-    <SessionProvider>
+    <SessionGuard>
       <DiscoveryProvider>
         <AppShell />
       </DiscoveryProvider>
-    </SessionProvider>
+    </SessionGuard>
   )
 }
 
@@ -54,15 +54,15 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/:sessionId/*" element={<SessionLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="portfolio" element={<PortfolioPage />} />
-          <Route path="cake" element={<CakePage />} />
-          <Route path="vinyl" element={<VinylPage />} />
-          <Route path="letter" element={<LetterPage />} />
-          <Route path="gifts" element={<GiftsPage />} />
-          <Route path="gift-reveal" element={<GiftRevealPage />} />
-          <Route path="pijamada" element={<PijamadaPage />} />
+        <Route element={<SessionLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route path="/cake" element={<CakePage />} />
+          <Route path="/vinyl" element={<VinylPage />} />
+          <Route path="/letter" element={<LetterPage />} />
+          <Route path="/gifts" element={<GiftsPage />} />
+          <Route path="/gift-reveal" element={<GiftRevealPage />} />
+          <Route path="/pijamada" element={<PijamadaPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -18,7 +18,7 @@ export default function SideNavBar() {
   const location = useLocation()
   const { isDiscovered, discoveredCount } = useDiscovery()
   const { buildPath } = useSession()
-  const isActive = (path) => location.pathname === buildPath(path)
+  const isActive = (path) => location.pathname === (path === '/' ? '/' : path)
 
   const visibleItems = navItems.filter(
     item => item.alwaysVisible || isDiscovered(item.discoveryKey)

@@ -70,15 +70,15 @@ export function useDiscovery() {
 
 export function useRequireDiscovery() {
   const { isDiscovered, ROUTE_TO_KEY } = useDiscovery()
-  const { sessionId, buildPath } = useSession()
+  const { buildPath } = useSession()
   const navigate = useNavigate()
   const location = useLocation()
 
   useEffect(() => {
-    const pagePath = location.pathname.replace(`/${sessionId}`, '') || '/'
+    const pagePath = location.pathname || '/'
     const key = ROUTE_TO_KEY[pagePath]
     if (key && !isDiscovered(key)) {
       navigate(buildPath('/'), { replace: true })
     }
-  }, [location.pathname, isDiscovered, navigate, sessionId, buildPath, ROUTE_TO_KEY])
+  }, [location.pathname, isDiscovered, navigate, buildPath, ROUTE_TO_KEY])
 }
