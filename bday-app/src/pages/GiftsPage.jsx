@@ -69,6 +69,43 @@ const formatDate = (date) => {
   return date.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' })
 }
 
+// ─── Gift Wrap Overlay ────────────────────────────────────────────────────────
+function GiftWrap({ number, children, span }) {
+  const [wrapped, setWrapped] = useState(true)
+
+  if (!wrapped) return children
+
+  return (
+    <div
+      className={`${span} relative cursor-pointer group`}
+      onClick={() => setWrapped(false)}
+      role="button"
+      tabIndex={0}
+      aria-label={`Abrir regalo ${number}`}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setWrapped(false) } }}
+    >
+      <div className="relative overflow-hidden shadow-xl min-h-[320px] flex items-center justify-center bg-[#c9a420] group-hover:scale-[0.99] transition-transform duration-300">
+        {/* Wrapping paper pattern */}
+        <div className="absolute inset-0 opacity-[0.08]" style={{
+          backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 12px, #fff 12px, #fff 13px), repeating-linear-gradient(-45deg, transparent, transparent 12px, #fff 12px, #fff 13px)',
+        }}></div>
+        {/* Horizontal ribbon */}
+        <div className="absolute top-1/2 left-0 w-full h-6 -translate-y-1/2 gold-leaf-gradient opacity-60"></div>
+        {/* Vertical ribbon */}
+        <div className="absolute left-1/2 top-0 h-full w-6 -translate-x-1/2 gold-leaf-gradient opacity-60"></div>
+        {/* Center seal */}
+        <div className="relative z-10 w-20 h-20 rounded-full bg-on-background/80 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+          <span className="font-headline text-2xl font-black text-primary-container">{number}</span>
+        </div>
+        {/* Tap hint */}
+        <div className="absolute bottom-4 inset-x-0 text-center">
+          <span className="font-label text-[10px] uppercase tracking-widest text-white/60">Toca para abrir</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // ─── 1. Cine ──────────────────────────────────────────────────────────────────
 // face: 'front' | 'cartelera' | 'calendar'
 function CineCard() {
@@ -110,7 +147,7 @@ function CineCard() {
             <div className="absolute -top-4 left-1/4 w-40 h-8 tape-overlay z-10"></div>
             <img src={IMAGE} alt="Cine" loading="lazy" className="w-full aspect-[16/10] object-cover" />
             <div className="absolute top-4 right-4 bg-on-background/70 px-3 py-1">
-              <span className="font-label text-[10px] uppercase tracking-widest text-surface-container">Regalo 01</span>
+              <span className="font-label text-[10px] uppercase tracking-widest text-surface-container">Regalo 02</span>
             </div>
           </div>
           <div className="p-6 md:p-8 flex flex-col flex-1">
@@ -264,7 +301,7 @@ function CenaCard() {
           <div className="relative overflow-hidden">
             <img src={IMAGE} alt="Restaurante" loading="lazy" className="w-full aspect-[16/10] object-cover" />
             <div className="absolute top-4 right-4 bg-on-background/70 px-3 py-1">
-              <span className="font-label text-[10px] uppercase tracking-widest text-surface-container">Regalo 02</span>
+              <span className="font-label text-[10px] uppercase tracking-widest text-surface-container">Regalo 03</span>
             </div>
           </div>
           <div className="p-6 md:p-8 flex flex-col flex-1">
@@ -394,7 +431,7 @@ function PelucheCard() {
             <div className="absolute inset-0 bg-gradient-to-br from-[#f5ce53]/20 to-[#7b6100]/10"></div>
             <div className="relative z-10 text-center p-12">
               <div className="text-8xl mb-6">🧸</div>
-              <span className="font-label text-[10px] uppercase tracking-widest text-outline block">Regalo 03</span>
+              <span className="font-label text-[10px] uppercase tracking-widest text-outline block">Regalo 01</span>
             </div>
             <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-on-background/80 to-transparent p-6">
               <h2 className="font-headline text-2xl font-black uppercase text-surface-container mb-1">Tu Peluche</h2>
@@ -410,7 +447,7 @@ function PelucheCard() {
           className="absolute inset-0 bg-surface-container-high p-8 md:p-12 flex flex-col justify-center"
           style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
         >
-          <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-4">Regalo 03</span>
+          <span className="font-label text-[10px] uppercase tracking-widest text-outline block mb-4">Regalo 01</span>
           <h2 className="font-headline text-3xl md:text-4xl font-black uppercase tracking-tight mb-6">Tu Peluche</h2>
           <p className="font-body text-lg italic text-on-surface-variant leading-relaxed">
             [Aquí va la descripción del peluche — por qué lo elegiste, qué significa, algo especial sobre él.]
@@ -645,11 +682,11 @@ export default function GiftsPage() {
 
         {/* Gift Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 w-full">
-          <PelucheCard />
-          <CineCard />
-          <CenaCard />
-          <SuegraCard />
-          <DairyQueenCard />
+          <GiftWrap number="01" span="lg:col-span-5"><PelucheCard /></GiftWrap>
+          <GiftWrap number="02" span="lg:col-span-7"><CineCard /></GiftWrap>
+          <GiftWrap number="03" span="lg:col-span-7"><CenaCard /></GiftWrap>
+          <GiftWrap number="04" span="lg:col-span-5"><SuegraCard /></GiftWrap>
+          <GiftWrap number="05" span="lg:col-span-12"><DairyQueenCard /></GiftWrap>
         </div>
       </main>
       <Footer />
