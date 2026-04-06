@@ -300,11 +300,10 @@ function CenaCard() {
                 <button
                   onClick={goToCalendar}
                   disabled={!restaurant.trim()}
-                  className={`w-full font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold transition-colors ${
-                    restaurant.trim()
-                      ? 'bg-on-background text-background hover:bg-primary'
-                      : 'bg-outline/20 text-outline/40 cursor-not-allowed'
-                  }`}
+                  className={`w-full font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold transition-colors ${restaurant.trim()
+                    ? 'bg-on-background text-background hover:bg-primary'
+                    : 'bg-outline/20 text-outline/40 cursor-not-allowed'
+                    }`}
                 >
                   Continuar — elegir fecha →
                 </button>
@@ -554,11 +553,10 @@ function DairyQueenCard() {
                   <button
                     key={flavor.name}
                     onClick={() => setSelected(flavor.name)}
-                    className={`p-4 text-left transition-all border ${
-                      selected === flavor.name
-                        ? 'bg-primary border-primary text-on-primary'
-                        : 'border-outline/15 hover:border-primary/40 hover:bg-white/5'
-                    }`}
+                    className={`p-4 text-left transition-all border ${selected === flavor.name
+                      ? 'bg-primary border-primary text-on-primary'
+                      : 'border-outline/15 hover:border-primary/40 hover:bg-white/5'
+                      }`}
                   >
                     <span className="text-2xl block mb-2">{flavor.emoji}</span>
                     <span className={`font-label text-[11px] uppercase tracking-wider font-bold block ${selected === flavor.name ? 'text-on-primary' : 'text-surface-container'}`}>{flavor.name}</span>
@@ -602,15 +600,15 @@ export default function GiftsPage() {
         {/* Header */}
         <div className="w-full">
           <div className="flex justify-between items-start mb-2">
-            <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline font-bold">Colección especial</span>
+            <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline font-bold">Por tus 33 añitos</span>
             <div className="text-right hidden md:block">
               <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline block">Con amor</span>
               <span className="font-headline text-sm font-bold tracking-tight">Birthday Edition 2026</span>
             </div>
           </div>
-          <h1 className="font-headline text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter leading-[0.85] mb-6">Mis Regalos</h1>
+          <h1 className="font-headline text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter leading-[0.85] mb-6">Regalos</h1>
           <p className="font-body text-xl md:text-2xl italic text-on-surface-variant max-w-2xl leading-relaxed">
-            Cinco experiencias y sorpresas curadas especialmente para ti.
+            Sorpresas y detallitos especialmente para ti.
           </p>
           <div className="h-[1px] w-full bg-outline-variant/30 mt-10 mb-12"></div>
         </div>
