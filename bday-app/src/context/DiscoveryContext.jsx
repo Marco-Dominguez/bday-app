@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 
 const DiscoveryContext = createContext()
 
-const SECTIONS = ['gifts', 'letter', 'vinyl', 'cake']
+const SECTIONS = ['gifts', 'letter', 'vinyl', 'cake', 'pijamada']
 
 const ROUTE_TO_KEY = {
   '/gifts': 'gifts',
@@ -12,6 +12,7 @@ const ROUTE_TO_KEY = {
   '/cake': 'cake',
   '/portfolio': 'gifts',
   '/gift-reveal': 'gifts',
+  '/pijamada': 'pijamada',
 }
 
 export function DiscoveryProvider({ children }) {
@@ -20,7 +21,7 @@ export function DiscoveryProvider({ children }) {
       const saved = localStorage.getItem('curator-discovered')
       if (saved) return JSON.parse(saved)
     } catch {}
-    return { gifts: false, letter: false, vinyl: false, cake: false }
+    return { gifts: false, letter: false, vinyl: false, cake: false, pijamada: false }
   })
 
   useEffect(() => {

@@ -9,6 +9,7 @@ export default function Footer() {
     { label: 'The Letter', path: '/letter', discoveryKey: 'letter' },
     { label: 'Gift Ideas', path: '/gifts', discoveryKey: 'gifts' },
     { label: 'Open Gift', path: '/gift-reveal', discoveryKey: 'gifts' },
+    { label: 'La Pijamada', path: '/pijamada', discoveryKey: 'pijamada' },
   ]
 
   const visibleLinks = links.filter(

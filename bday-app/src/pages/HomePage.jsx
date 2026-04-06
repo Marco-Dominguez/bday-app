@@ -49,6 +49,17 @@ const sections = [
     rotation: 'rotate-2',
     style: 'photo',
   },
+  {
+    key: 'pijamada',
+    path: '/pijamada',
+    number: '05',
+    verb: 'Planea',
+    title: 'La Pijamada',
+    description: 'Diseña la noche perfecta, elige cada detalle.',
+    span: 'md:col-span-12',
+    rotation: 'rotate-0',
+    style: 'pijamada',
+  },
 ]
 
 function SealedCard({ section, onReveal, index }) {
@@ -158,6 +169,32 @@ function RevealedCard({ section }) {
     )
   }
 
+  if (section.style === 'pijamada') {
+    return (
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={handleClick}
+        onKeyDown={handleKeyDown}
+        aria-label={`Ir a ${section.title}`}
+        className={`${section.span} cursor-pointer group animate-[revealPop_0.6s_ease-out] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`}
+      >
+        <div className="bg-primary-container p-8 md:p-10 shadow-[0_30px_60px_rgba(56,56,48,0.1)] transition-transform duration-500 flex items-center gap-8 overflow-hidden relative">
+          <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: 'radial-gradient(circle, #7b6100 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
+          <div className="relative z-10 flex items-center gap-6 md:gap-10 w-full">
+            <div className="text-5xl md:text-6xl shrink-0">🌙</div>
+            <div className="flex-1">
+              <span className="font-label text-[11px] uppercase tracking-[0.3em] text-on-primary-container/60 mb-2 block">{section.number} — {section.verb}</span>
+              <h2 className="font-headline text-3xl md:text-4xl lg:text-5xl font-black italic tracking-tight text-on-primary-container">{section.title}</h2>
+              <p className="font-body text-base italic text-on-primary-container/70 mt-2">{section.description}</p>
+            </div>
+            <span className="material-symbols-outlined text-3xl text-on-primary-container/40 group-hover:translate-x-2 transition-transform hidden md:block">arrow_forward</span>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   // photo style (gifts + cake)
   return (
     <div
@@ -224,7 +261,7 @@ export default function HomePage() {
             ></div>
           ))}
           <span className="font-label text-[11px] uppercase tracking-[0.2em] text-outline ml-2">
-            {discoveredCount}/4
+            {discoveredCount}/5
           </span>
         </div>
       </section>
@@ -254,8 +291,9 @@ export default function HomePage() {
           <p className="font-body text-base italic text-on-surface-variant/60">
             {discoveredCount === 0 && 'Toca cualquier sección para empezar...'}
             {discoveredCount === 1 && 'Sigue descubriendo...'}
-            {discoveredCount === 2 && 'Ya casi...'}
-            {discoveredCount === 3 && 'Falta una más!'}
+            {discoveredCount === 2 && 'Vas a la mitad...'}
+            {discoveredCount === 3 && 'Ya casi...'}
+            {discoveredCount === 4 && 'Falta una más!'}
           </p>
         )}
       </footer>

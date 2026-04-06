@@ -8,6 +8,7 @@ const navItems = [
   { label: 'La Carta', path: '/letter', icon: 'mail', discoveryKey: 'letter' },
   { label: 'Las Canciones', path: '/vinyl', icon: 'album', discoveryKey: 'vinyl' },
   { label: 'El Pastel', path: '/cake', icon: 'cake', discoveryKey: 'cake' },
+  { label: 'La Pijamada', path: '/pijamada', icon: 'bedtime', discoveryKey: 'pijamada' },
 ]
 
 export default function SideNavBar() {
@@ -32,7 +33,7 @@ export default function SideNavBar() {
       >
         <span className="material-symbols-outlined text-xl text-on-background">menu</span>
         {/* Discovery badge */}
-        {discoveredCount > 0 && discoveredCount < 4 && (
+        {discoveredCount > 0 && discoveredCount < 5 && (
           <span className="absolute -top-1 -right-1 w-4 h-4 bg-primary text-on-primary font-label text-[9px] font-bold flex items-center justify-center">
             {discoveredCount}
           </span>
@@ -109,10 +110,10 @@ export default function SideNavBar() {
         <div className="pt-6 border-t border-outline-variant/20 mt-4">
           <div className="flex items-center justify-between mb-3">
             <span className="font-label text-[11px] uppercase tracking-[0.2em] text-outline">Descubierto</span>
-            <span className="font-headline text-sm font-bold">{discoveredCount}/4</span>
+            <span className="font-headline text-sm font-bold">{discoveredCount}/5</span>
           </div>
           <div className="flex gap-1">
-            {[0, 1, 2, 3].map(i => (
+            {[0, 1, 2, 3, 4].map(i => (
               <div
                 key={i}
                 className={`h-1.5 flex-1 transition-all duration-500 ${

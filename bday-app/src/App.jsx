@@ -9,6 +9,7 @@ import VinylPage from './pages/VinylPage'
 import LetterPage from './pages/LetterPage'
 import GiftsPage from './pages/GiftsPage'
 import GiftRevealPage from './pages/GiftRevealPage'
+import PijamadaPage from './pages/PijamadaPage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="/letter" element={<LetterPage />} />
           <Route path="/gifts" element={<GiftsPage />} />
           <Route path="/gift-reveal" element={<GiftRevealPage />} />
+          <Route path="/pijamada" element={<PijamadaPage />} />
         </Routes>
       </BrowserRouter>
     </DiscoveryProvider>
