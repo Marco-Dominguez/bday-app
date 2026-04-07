@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
 import Footer from '../components/Footer'
-import { useRequireDiscovery } from '../context/DiscoveryContext'
+import { useRequireDiscovery, useDiscovery } from '../context/DiscoveryContext'
 import { useSession } from '../context/SessionContext'
 import t from '../locales/es.json'
 
@@ -23,6 +23,8 @@ export default function CakePage() {
   const relightAll = () => setLitCandles([true, true, true])
   const navigate = useNavigate()
   const { buildPath } = useSession()
+  const { isDiscovered } = useDiscovery()
+  const pijamadaDiscovered = isDiscovered('pijamada')
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -92,10 +94,16 @@ export default function CakePage() {
                 </button>
                 <div className="block">
                   <button
-                    onClick={() => navigate(buildPath('/pijamada'), { state: { openStepper: true, startStep: 0 } })}
+                    onClick={() => {
+                      if (pijamadaDiscovered) {
+                        navigate(buildPath('/pijamada'), { state: { openStepper: true, startStep: 0 } })
+                      } else {
+                        navigate(buildPath('/'), { state: { discoverPijamada: true } })
+                      }
+                    }}
                     className="inline-block gold-leaf-gradient text-on-primary font-label text-[11px] sm:text-[12px] uppercase tracking-[0.2em] py-3 px-6 sm:py-4 sm:px-8 mt-4 font-bold hover:scale-[0.98] transition-transform"
                   >
-                    {t.cakePage.openGift}
+                    {pijamadaDiscovered ? t.cakePage.chooseFlavor : t.cakePage.chooseCake}
                   </button>
                 </div>
               </div>

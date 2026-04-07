@@ -1,4 +1,5 @@
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
 import { useDiscovery } from '../context/DiscoveryContext'
 import { useSession } from '../context/SessionContext'
@@ -49,7 +50,7 @@ const sections = [
   },
 ]
 
-function SealedCard({ section, onReveal, index }) {
+function SealedCard({ section, onReveal, index, id }) {
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
@@ -59,6 +60,7 @@ function SealedCard({ section, onReveal, index }) {
 
   return (
     <div
+      id={id}
       role="button"
       tabIndex={0}
       onClick={onReveal}
@@ -97,7 +99,7 @@ function SealedCard({ section, onReveal, index }) {
   )
 }
 
-function RevealedCard({ section }) {
+function RevealedCard({ section, id }) {
   const navigate = useNavigate()
   const { buildPath } = useSession()
 
@@ -112,6 +114,7 @@ function RevealedCard({ section }) {
   if (section.style === 'letter') {
     return (
       <div
+        id={id}
         role="button"
         tabIndex={0}
         onClick={handleClick}
@@ -134,6 +137,7 @@ function RevealedCard({ section }) {
   if (section.style === 'vinyl') {
     return (
       <div
+        id={id}
         role="button"
         tabIndex={0}
         onClick={handleClick}
@@ -142,11 +146,11 @@ function RevealedCard({ section }) {
         className={`${section.span} cursor-pointer group animate-[revealPop_0.6s_ease-out] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`}
       >
         <div className={`bg-on-background p-8 md:p-10 shadow-[0_40px_80px_rgba(0,0,0,0.2)] transform ${section.rotation} group-hover:rotate-0 transition-transform duration-500 flex flex-col lg:flex-row items-center gap-6 lg:gap-8 overflow-hidden`}>
-          <div className="w-24 h-24 md:w-28 md:h-28 lg:w-36 lg:h-36 rounded-full bg-inverse-surface shadow-xl flex items-center justify-center flex-shrink-0 group-hover:rotate-[60deg] transition-transform duration-1000">
-            <div className="w-full h-full rounded-full border-[6px] border-white/5 flex items-center justify-center">
-              <div className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 bg-primary-container rounded-full shadow-inner"></div>
-            </div>
-          </div>
+          <img
+            src="/img/HS_Vinyl.webp"
+            alt="Harry Styles vinyl"
+            className="w-24 h-24 md:w-28 md:h-28 lg:w-36 lg:h-36 rounded-full shadow-xl object-cover flex-shrink-0 animate-[spin_20s_linear_infinite]"
+          />
           <div className="text-center lg:text-left">
             <span className="font-label text-[11px] uppercase tracking-[0.3em] text-outline mb-2 block">{section.number} — {section.verb}</span>
             <h2 className="font-headline text-2xl md:text-3xl lg:text-4xl font-black italic text-surface-container tracking-tight leading-[0.95]">{section.title}</h2>
@@ -160,6 +164,7 @@ function RevealedCard({ section }) {
   if (section.style === 'pijamada') {
     return (
       <div
+        id={id}
         role="button"
         tabIndex={0}
         onClick={handleClick}
@@ -186,6 +191,7 @@ function RevealedCard({ section }) {
   // photo style (gifts + cake)
   return (
     <div
+      id={id}
       role="button"
       tabIndex={0}
       onClick={handleClick}
@@ -214,10 +220,22 @@ function RevealedCard({ section }) {
 
 export default function HomePage() {
   const { isDiscovered, discover, discoveredCount, allDiscovered } = useDiscovery()
+  const location = useLocation()
+  const handledRef = useRef(false)
 
   const handleReveal = (key) => {
     discover(key)
   }
+
+  useEffect(() => {
+    if (!location.state?.discoverPijamada || handledRef.current) return
+    handledRef.current = true
+    setTimeout(() => {
+      const el = document.getElementById('section-pijamada')
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      setTimeout(() => discover('pijamada'), 700)
+    }, 300)
+  }, [location.state, discover])
 
   return (
     <div className="min-h-screen mural-gradient relative overflow-hidden">
@@ -257,9 +275,9 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
           {sections.map((section, i) =>
             isDiscovered(section.key) ? (
-              <RevealedCard key={section.key} section={section} index={i} />
+              <RevealedCard key={section.key} section={section} index={i} id={`section-${section.key}`} />
             ) : (
-              <SealedCard key={section.key} section={section} onReveal={() => handleReveal(section.key)} index={i} />
+              <SealedCard key={section.key} section={section} onReveal={() => handleReveal(section.key)} index={i} id={`section-${section.key}`} />
             )
           )}
         </div>

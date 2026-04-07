@@ -9,6 +9,14 @@ import t from '../locales/es.json'
 
 const { cine, cena, peluche, suegra, dq, wrap, header } = t.giftsPage
 
+function formatTime(timeStr) {
+  if (!timeStr) return null
+  const [h, m] = timeStr.split(':').map(Number)
+  const period = h >= 12 ? 'PM' : 'AM'
+  const hour = h % 12 || 12
+  return `${hour}:${m.toString().padStart(2, '0')} ${period}`
+}
+
 // ─── Gift Wrap Overlay ────────────────────────────────────────────────────────
 function GiftWrap({ number, children, span, isWrapped, onUnwrap }) {
   if (!isWrapped) return children
@@ -51,7 +59,7 @@ function CineCard({ date, movie, showtime, onDateChange, onMovieChange, onShowti
   const goToCalendar = () => {
     if (movieDraft.trim()) onMovieChange(movieDraft.trim())
     if (showtimeDraft.trim()) onShowtimeChange(showtimeDraft.trim())
-    setFace('calendar')
+    if (date) { setFace('front'); setFlipped(false) } else { setFace('calendar') }
   }
   const handleDatePick = (d) => { onDateChange(d); setFace('front'); setFlipped(false) }
   const IMAGE = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDLO745YsSGgtnaQCZZAFa4Ad6jhQ-iodAfWUAoFtXFFejr0bUguLB0DAClztg8EGW_msSB911hR88DML3-VioWqIecPo7XKzPmGU77lGhai8H7DNhnbUBVnHz3OAju-3jUtsLiOM6nI-DDf-pl8cXQ9A7QRSwvic894VcEPbW5Hp1Kb2bBkxfUqABd48s9weAPGhwdbrV9G7CQzR8GzudNz5bnRENqM5VvNoO7yTJiXzMR899yGPPFKfXaEadBGvws_rqvhfEJwv46'
@@ -84,22 +92,32 @@ function CineCard({ date, movie, showtime, onDateChange, onMovieChange, onShowti
                   {cine.cta}
                 </button>
               ) : (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-4">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-4 pb-3 border-b border-outline-variant/20">
                     <div>
                       <p className="font-label text-[10px] uppercase tracking-widest text-outline mb-0.5">{cine.confirmedLabel}</p>
                       <p className="font-headline text-base font-black capitalize text-primary">{formatDate(date)}</p>
                     </div>
-                    <button onClick={() => { onDateChange(null); setFace('calendar'); setFlipped(true) }} className="font-label text-[9px] uppercase tracking-widest text-outline hover:text-on-background underline underline-offset-2 transition-colors shrink-0">
+                    <button onClick={() => { setFace('calendar'); setFlipped(true) }} className="font-label text-[9px] uppercase tracking-widest text-outline hover:text-on-background underline underline-offset-2 transition-colors shrink-0">
                       {cine.change}
                     </button>
                   </div>
-                  {(movie || showtime) && (
-                    <div className="flex items-center gap-3 pt-1">
-                      {movie && <span className="font-body text-sm italic text-on-surface-variant">{movie}</span>}
-                      {showtime && <span className="font-label text-[11px] text-outline">{showtime}</span>}
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="font-label text-[10px] uppercase tracking-widest text-outline mb-0.5">{cine.movieLabel}</p>
+                      {(movie || showtime) ? (
+                        <div className="flex items-center gap-2 flex-wrap">
+                          {movie && <p className="font-body text-sm italic text-on-surface-variant truncate">{movie}</p>}
+                          {showtime && <span className="font-label text-[11px] text-outline shrink-0">{formatTime(showtime)}</span>}
+                        </div>
+                      ) : (
+                        <p className="font-body text-sm italic text-outline/50">—</p>
+                      )}
                     </div>
-                  )}
+                    <button onClick={() => { setFace('movieInfo'); setFlipped(true) }} className="font-label text-[9px] uppercase tracking-widest text-outline hover:text-on-background underline underline-offset-2 transition-colors shrink-0">
+                      {cine.change}
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -185,12 +203,16 @@ function CineCard({ date, movie, showtime, onDateChange, onMovieChange, onShowti
                 <div>
                   <label className="font-label text-[10px] uppercase tracking-widest text-outline block mb-2">{cine.showtimeLabel}</label>
                   <input
-                    type="text"
+                    type="time"
                     value={showtimeDraft}
-                    onChange={e => setShowtimeDraft(e.target.value)}
-                    placeholder={cine.showtimePlaceholder}
-                    className="w-full bg-surface-container border border-outline-variant/30 px-4 py-3 font-body text-sm text-on-background placeholder:text-outline/40 focus:outline-none focus:border-primary transition-colors"
+                    onChange={e => setShowtimeDraft(e.target.value || '')}
+                    className="w-full bg-surface-container border-2 border-outline-variant/30 px-4 py-3 font-headline text-2xl font-black tracking-tight text-on-background text-center focus:outline-none focus:border-primary transition-colors min-h-[56px] appearance-none cursor-pointer"
                   />
+                  {showtimeDraft && (
+                    <p className="mt-2 font-body text-sm italic text-primary text-center animate-[fadeUp_0.3s_ease-out]">
+                      {formatTime(showtimeDraft)}
+                    </p>
+                  )}
                 </div>
               </div>
               <button onClick={goToCalendar} className="w-full bg-on-background text-background font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:bg-primary transition-colors mt-auto">

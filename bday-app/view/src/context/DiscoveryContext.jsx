@@ -7,6 +7,18 @@ const DiscoveryContext = createContext()
 
 const SECTIONS = ['gifts', 'letter', 'vinyl', 'cake', 'pijamada']
 
+function loadVisited(sessionId) {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(`visited_${sessionId}`) || '[]'))
+  } catch {
+    return new Set()
+  }
+}
+
+function saveVisited(sessionId, set) {
+  localStorage.setItem(`visited_${sessionId}`, JSON.stringify([...set]))
+}
+
 const ROUTE_TO_KEY = {
   '/gifts': 'gifts',
   '/letter': 'letter',
@@ -21,6 +33,7 @@ export function DiscoveryProvider({ children }) {
   const [discovered, setDiscovered] = useState({ gifts: false, letter: false, vinyl: false, cake: false, pijamada: false })
   const [unwrapped, setUnwrapped] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [visited, setVisited] = useState(() => loadVisited(sessionId))
 
   useEffect(() => {
     let cancelled = false
@@ -52,12 +65,23 @@ export function DiscoveryProvider({ children }) {
     updateSession(sessionId, { unwrapped: true }).catch(console.error)
   }, [sessionId])
 
+  const visit = useCallback((key) => {
+    setVisited(prev => {
+      if (prev.has(key)) return prev
+      const next = new Set(prev)
+      next.add(key)
+      saveVisited(sessionId, next)
+      return next
+    })
+  }, [sessionId])
+
   const isDiscovered = (key) => discovered[key]
+  const isVisited = (key) => visited.has(key)
   const discoveredCount = Object.values(discovered).filter(Boolean).length
   const allDiscovered = discoveredCount === SECTIONS.length
 
   return (
-    <DiscoveryContext.Provider value={{ discovered, discover, isDiscovered, discoveredCount, allDiscovered, ROUTE_TO_KEY, unwrapped, handleUnwrap, loading }}>
+    <DiscoveryContext.Provider value={{ discovered, discover, isDiscovered, discoveredCount, allDiscovered, ROUTE_TO_KEY, unwrapped, handleUnwrap, loading, visit, isVisited }}>
       {children}
     </DiscoveryContext.Provider>
   )
@@ -68,7 +92,7 @@ export function useDiscovery() {
 }
 
 export function useRequireDiscovery() {
-  const { isDiscovered, ROUTE_TO_KEY } = useDiscovery()
+  const { isDiscovered, ROUTE_TO_KEY, visit } = useDiscovery()
   const { buildPath } = useSession()
   const navigate = useNavigate()
   const location = useLocation()
@@ -78,6 +102,8 @@ export function useRequireDiscovery() {
     const key = ROUTE_TO_KEY[pagePath]
     if (key && !isDiscovered(key)) {
       navigate(buildPath('/'), { replace: true })
+    } else if (key) {
+      visit(key)
     }
-  }, [location.pathname, isDiscovered, navigate, buildPath, ROUTE_TO_KEY])
+  }, [location.pathname, isDiscovered, navigate, buildPath, ROUTE_TO_KEY, visit])
 }

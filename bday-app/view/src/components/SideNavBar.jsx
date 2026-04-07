@@ -16,7 +16,7 @@ const navItems = [
 export default function SideNavBar() {
   const [open, setOpen] = useState(false)
   const location = useLocation()
-  const { isDiscovered, discoveredCount } = useDiscovery()
+  const { isDiscovered, discoveredCount, isVisited } = useDiscovery()
   const { buildPath } = useSession()
   const isActive = (path) => location.pathname === (path === '/' ? '/' : path)
 
@@ -89,7 +89,7 @@ export default function SideNavBar() {
             >
               <span className={`material-symbols-outlined text-lg transition-transform ${!isActive(item.path) ? 'group-hover:scale-110' : ''}`}>{item.icon}</span>
               <span>{item.label}</span>
-              {!item.alwaysVisible && (
+              {!item.alwaysVisible && !isVisited(item.discoveryKey) && (
                 <span className="ml-auto font-label text-[9px] text-primary opacity-60">NEW</span>
               )}
             </Link>
