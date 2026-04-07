@@ -14,13 +14,15 @@ router.get('/:sessionId', async (req, res) => {
       [sessionId]
     )
     const [rows] = await pool.execute(
-      'SELECT unwrapped_gifts, cine_date, cena_date, cena_restaurant, dq_flavor, dq_confirmed, suegra_step FROM gifts_state WHERE session_id = ?',
+      'SELECT unwrapped_gifts, cine_date, cine_movie, cine_showtime, cena_date, cena_restaurant, dq_flavor, dq_confirmed, suegra_step FROM gifts_state WHERE session_id = ?',
       [sessionId]
     )
     const row = rows[0]
     res.json({
       unwrapped_gifts: typeof row.unwrapped_gifts === 'string' ? JSON.parse(row.unwrapped_gifts) : row.unwrapped_gifts,
       cine_date: row.cine_date,
+      cine_movie: row.cine_movie,
+      cine_showtime: row.cine_showtime,
       cena_date: row.cena_date,
       cena_restaurant: row.cena_restaurant,
       dq_flavor: row.dq_flavor,
@@ -36,7 +38,7 @@ router.get('/:sessionId', async (req, res) => {
 // PUT /api/gifts/:sessionId — update any fields
 router.put('/:sessionId', async (req, res) => {
   const { sessionId } = req.params
-  const { unwrapped_gifts, cine_date, cena_date, cena_restaurant, dq_flavor, dq_confirmed, suegra_step } = req.body
+  const { unwrapped_gifts, cine_date, cine_movie, cine_showtime, cena_date, cena_restaurant, dq_flavor, dq_confirmed, suegra_step } = req.body
 
   try {
     const fields = []
@@ -49,6 +51,14 @@ router.put('/:sessionId', async (req, res) => {
     if (cine_date !== undefined) {
       fields.push('cine_date = ?')
       values.push(cine_date)
+    }
+    if (cine_movie !== undefined) {
+      fields.push('cine_movie = ?')
+      values.push(cine_movie)
+    }
+    if (cine_showtime !== undefined) {
+      fields.push('cine_showtime = ?')
+      values.push(cine_showtime)
     }
     if (cena_date !== undefined) {
       fields.push('cena_date = ?')
@@ -76,13 +86,15 @@ router.put('/:sessionId', async (req, res) => {
     }
 
     await pool.execute(
-      `INSERT INTO gifts_state (session_id, unwrapped_gifts, cine_date, cena_date, cena_restaurant, dq_flavor, dq_confirmed, suegra_step)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO gifts_state (session_id, unwrapped_gifts, cine_date, cine_movie, cine_showtime, cena_date, cena_restaurant, dq_flavor, dq_confirmed, suegra_step)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON DUPLICATE KEY UPDATE ${fields.join(', ')}`,
       [
         sessionId,
         unwrapped_gifts ? JSON.stringify(unwrapped_gifts) : '[]',
         cine_date || null,
+        cine_movie || null,
+        cine_showtime || null,
         cena_date || null,
         cena_restaurant || null,
         dq_flavor || null,

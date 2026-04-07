@@ -9,7 +9,6 @@ import CakePage from './pages/CakePage'
 import VinylPage from './pages/VinylPage'
 import LetterPage from './pages/LetterPage'
 import GiftsPage from './pages/GiftsPage'
-import GiftRevealPage from './pages/GiftRevealPage'
 import PijamadaPage from './pages/PijamadaPage'
 
 function ScrollToTop() {
@@ -61,7 +60,6 @@ export default function App() {
           <Route path="/vinyl" element={<VinylPage />} />
           <Route path="/letter" element={<LetterPage />} />
           <Route path="/gifts" element={<GiftsPage />} />
-          <Route path="/gift-reveal" element={<GiftRevealPage />} />
           <Route path="/pijamada" element={<PijamadaPage />} />
         </Route>
       </Routes>

@@ -13,7 +13,6 @@ const ROUTE_TO_KEY = {
   '/vinyl': 'vinyl',
   '/cake': 'cake',
   '/portfolio': 'gifts',
-  '/gift-reveal': 'gifts',
   '/pijamada': 'pijamada',
 }
 

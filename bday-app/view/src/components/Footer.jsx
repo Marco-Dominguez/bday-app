@@ -11,7 +11,6 @@ export default function Footer() {
     { label: t.footer.links.scrapbook, path: '/', alwaysVisible: true },
     { label: t.footer.links.letter, path: '/letter', discoveryKey: 'letter' },
     { label: t.footer.links.gifts, path: '/gifts', discoveryKey: 'gifts' },
-    { label: t.footer.links.openGift, path: '/gift-reveal', discoveryKey: 'gifts' },
     { label: t.footer.links.pijamada, path: '/pijamada', discoveryKey: 'pijamada' },
   ]
 
