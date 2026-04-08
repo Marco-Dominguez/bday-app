@@ -454,7 +454,10 @@ export default function PijamadaPage() {
     ? selectedDate !== null && selectedTime !== null
     : (selections[currentCategory?.id] || []).length > 0
 
+  const scrollTop = () => window.scrollTo({ top: 0, behavior: 'instant' })
+
   const handleNext = () => {
+    scrollTop()
     if (isSingleStep) {
       setView('overview')
     } else if (currentIndex < CATEGORIES.length - 1) {
@@ -465,6 +468,7 @@ export default function PijamadaPage() {
   }
 
   const handleBack = () => {
+    scrollTop()
     if (isSingleStep) {
       setView('overview')
     } else if (currentIndex > 0) {
@@ -475,12 +479,14 @@ export default function PijamadaPage() {
   }
 
   const handleBuild = () => {
+    scrollTop()
     setCurrentIndex(0)
     setIsSingleStep(false)
     setView('stepper')
   }
 
   const handleRebuild = () => {
+    scrollTop()
     setSelections(initSelections())
     setSelectedDate(null)
     setSelectedTime(null)
@@ -490,6 +496,7 @@ export default function PijamadaPage() {
   }
 
   const handleEditCategory = (index) => {
+    scrollTop()
     setCurrentIndex(index)
     setIsSingleStep(true)
     setView('stepper')
@@ -542,7 +549,7 @@ export default function PijamadaPage() {
             onBuild={handleBuild}
             onRebuild={handleRebuild}
             onEditCategory={handleEditCategory}
-            onShowReceipt={() => setView('receipt')}
+            onShowReceipt={() => { scrollTop(); setView('receipt') }}
           />
         )}
 
@@ -572,7 +579,7 @@ export default function PijamadaPage() {
             selections={selections}
             selectedDate={selectedDate}
             selectedTime={selectedTime}
-            onBack={() => setView('overview')}
+            onBack={() => { scrollTop(); setView('overview') }}
           />
         )}
       </div>

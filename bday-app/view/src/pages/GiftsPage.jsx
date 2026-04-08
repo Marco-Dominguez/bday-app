@@ -551,7 +551,7 @@ function DairyQueenCard({ selected, confirmed, onSelectFlavor, onConfirm, onRese
                       className={`p-4 text-left transition-all border ${isSelected
                         ? 'bg-primary border-primary text-on-primary'
                         : 'border-outline/15 hover:border-primary/40 hover:bg-white/5'
-                      }`}
+                        }`}
                     >
                       <span className="text-2xl block mb-2">{flavor.emoji}</span>
                       <span className={`font-label text-[11px] uppercase tracking-wider font-bold block ${isSelected ? 'text-on-primary' : 'text-surface-container'}`}>{flavor.name}</span>
