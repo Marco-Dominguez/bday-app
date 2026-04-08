@@ -1,26 +1,24 @@
 {
   "app": {
     "name": "Para Mi Amor",
-    "subtitle": "Cumpleaños Edition",
-    "edition": "Cumpleaños 2026"
+    "subtitle": "Cumpleañosss",
+    "edition": "2026"
   },
-
   "giftBoxIntro": {
     "title": "Un Regalo para Ti",
     "centerText": "para ti",
     "instructions": {
-      "3": "Toca cada listón para abrir...",
-      "2": "Sigue...",
+      "3": "Toca cada listón para abrirlo...",
+      "2": "Ya casiiii...",
       "1": "Uno más..."
     }
   },
-
   "sideNav": {
-    "title": "Para Mi Amor",
-    "subtitle": "Cumpleaños Edition",
+    "title": "Para Mi Esposita",
+    "subtitle": "Por tu Cumpleee",
     "discoveredLabel": "Descubierto",
     "items": {
-      "scrapbook": "Scrapbook",
+      "scrapbook": "El Álbum",
       "gifts": "Los Regalos",
       "letter": "La Carta",
       "vinyl": "Las Canciones",
@@ -28,77 +26,74 @@
       "pijamada": "La Pijamada"
     }
   },
-
   "footer": {
     "title": "Feliz Cumpleaños",
     "tagline": "Hecho con amor — Cumpleaños 2026",
     "links": {
-      "scrapbook": "Scrapbook",
+      "scrapbook": "El Álbum",
       "letter": "La Carta",
       "gifts": "Los Regalos",
-      "openGift": "Abrir Regalo",
+      "vinyl": "Las Canciones",
       "pijamada": "La Pijamada"
     }
   },
-
   "homePage": {
-    "edition": "Cumpleaños — 2026",
-    "title": "El Mural",
-    "titleAccent": "de Regalos",
+    "edition": "Tu Cumpleeee #33",
+    "title": "El Álbum",
+    "titleAccent": "de Sorpresas",
     "subtitle": "Toca cada sección para descubrir lo que hay dentro.",
     "progress": {
       "0": "Toca cualquier sección para empezar...",
       "1": "Sigue descubriendo...",
       "2": "Vas a la mitad...",
-      "3": "Ya casi...",
+      "3": "Ya casiii...",
       "4": "¡Falta una más!"
     },
-    "allDiscovered": "¡Todo descubierto!",
-    "allDiscoveredSub": "Ahora explora cada sección a tu ritmo.",
+    "allDiscovered": "¡Todo abiertoooo!",
+    "allDiscoveredSub": "Ahora explora cada sección como quieraaaas.",
     "sealedCard": {
-      "tapToDiscover": "Toca para descubrir"
+      "tapToDiscover": "Toca para descubrir :3"
     },
     "sections": {
       "gifts": {
         "number": "01",
-        "verb": "Explora",
+        "verb": "Abreee",
         "title": "Los Regalos",
-        "description": "Una colección curada de experiencias y sorpresas.",
-        "ctaLabel": "Explorar regalos"
+        "description": "Varias sorpresitas que prepare para ti.",
+        "ctaLabel": "Abrir regalosssss"
       },
       "letter": {
         "number": "02",
         "verb": "Lee",
         "title": "La Carta",
-        "description": "Mi amor, hay palabras que solo se dicen una vez al año...",
+        "description": "Mi vida, hay veces en que las palabras se quedan cortas...",
         "cta": "Leer carta completa"
       },
       "vinyl": {
         "number": "03",
-        "verb": "Escucha",
+        "verb": "Escuchaaaa",
         "title": "Las Canciones",
-        "description": "Un playlist curado para este día tan especial."
+        "description": "Una playlist de canciones bonitas que me recuerdan a ti."
       },
       "cake": {
         "number": "04",
-        "verb": "Celebra",
+        "verb": "Elijeeee",
         "title": "El Pastel",
-        "description": "Sopla las velas y pide un deseo."
+        "description": "Apaga las velas y pide un deseo (tu pasteeel)."
       },
       "pijamada": {
         "number": "05",
         "verb": "Planea",
         "title": "La Pijamada",
-        "description": "Diseña la noche perfecta, elige cada detalle."
+        "description": "Elijeee tus cosas favoritas para pasar una noche juntitos y consentirte muchoteee."
       }
     }
   },
-
   "giftsPage": {
     "header": {
       "eyebrow": "Por tus 33 añitos",
-      "meta": "Con amor",
-      "metaSub": "Cumpleaños 2026",
+      "meta": "Con amor por tu",
+      "metaSub": "Cumpleañoooooos",
       "title": "Regalos",
       "subtitle": "Sorpresas y detallitos especialmente para ti."
     },
@@ -106,92 +101,91 @@
       "tapToOpen": "Toca para abrir",
       "ariaLabel": "Abrir regalo"
     },
+    "peluche": {
+      "giftLabel": "Regalo 01",
+      "title": "Tu Peluche",
+      "tapMore": "Toca para ver más",
+      "tapFlip": "Toca para voltear",
+      "description": "Quiero que tengas algo que te recuerde a mi cuando no estoy a tu lado y que puedas abrazar cuando me extrañes. Tambien se que te gusta mucho Turning Red, asi que espero que te guste muchoooo. Te amoooo.",
+      "ariaFront": "Ver foto del peluche",
+      "ariaBack": "Ver descripción del peluche"
+    },
     "cine": {
       "giftLabel": "Regalo 02",
       "tag": "Experiencia",
-      "title": "Una Ida al Cine",
-      "description": "La película que quieras, el día que elijas. Tú decides cuándo y qué ver.",
+      "title": "Ida al Cineeeee",
+      "description": "La película que quieras, el día que elijas. Lo que tu quieraaas.",
       "cta": "Elegir fecha →",
-      "confirmedLabel": "Fecha confirmada",
+      "confirmedLabel": "Fecha elegida",
       "change": "Cambiar",
       "step1label": "Paso 1 de 3",
       "step1title": "Ver Cartelera",
-      "step1desc": "Revisa qué hay en cartelera antes de elegir tu fecha. Cuando estés lista, continúa.",
-      "misiones": "Cinépolis Misiones",
-      "cine2": "Cinépolis Cine 2",
+      "step1desc": "Revisa las carteleras para que veas que dia y hora quieres ir corazon. Cuando estés lista, continúa.",
+      "misiones": "Cinépolis Las Misiones VIP",
+      "cine2": "Otros Cinépolis en Cd. Juárez",
       "verCartelera": "Ver cartelera →",
       "continuarPelicula": "Continuar →",
       "step2label": "Paso 2 de 3",
       "step2title": "¿Qué Película?",
-      "step2desc": "Escribe la película que quieres ver y el horario que prefieres.",
+      "step2desc": "Escribe la película que quieres ver y el horario que más te guste.",
       "movieLabel": "Película",
-      "moviePlaceholder": "Ej: Lilo & Stitch",
+      "moviePlaceholder": "Ej: Hoppers: Operación Castor",
       "showtimeLabel": "Horario",
-      "showtimePlaceholder": "Ej: 4:30 PM",
+      "showtimePlaceholder": "Ej: 9:30 PM",
       "continuarFecha": "Continuar — elegir fecha →",
       "step3label": "Paso 3 de 3",
-      "step3title": "Elige tu Fecha",
+      "step3title": "Elige el día",
       "back": "Volver",
       "autoConfirm": "Al elegir una fecha se confirma automáticamente"
     },
     "cena": {
       "giftLabel": "Regalo 03",
       "tag": "Experiencia",
-      "title": "Una Cena Especial",
-      "description": "Elige el restaurante y la fecha. La noche es completamente tuya.",
+      "title": "Una Cenita Rica",
+      "description": "Elige el restaurante y la fecha. Lo que mi princesa quiera.",
       "cta": "Reservar cena →",
       "reservaConfirmada": "¡Reserva confirmada!",
       "change": "Cambiar",
       "step1label": "Paso 1 de 2",
       "step1title": "¿A dónde quieres ir?",
-      "step1desc": "Escribe el nombre del restaurante que prefieras. El lugar que elijas, la noche es tuya.",
+      "step1desc": "Escribe el nombre del restaurante que prefieras.",
       "placeholder": "Nombre del restaurante...",
-      "continuar": "Continuar — elegir fecha →",
+      "continuar": "Continuar - elegir fecha →",
       "step2label": "Paso 2 de 2",
-      "step2title": "Elige tu Fecha",
+      "step2title": "Elige el día",
       "restauranteLabel": "Restaurante:",
       "back": "Volver",
-      "autoConfirm": "Al elegir una fecha se confirma automáticamente",
-      "showMe": "Muéstrame esto y te lo consigo 😊"
-    },
-    "peluche": {
-      "giftLabel": "Regalo 01",
-      "title": "Tu Peluche",
-      "tapMore": "Toca para ver más",
-      "tapFlip": "Toca para voltear",
-      "description": "[Aquí va la descripción del peluche — por qué lo elegiste, qué significa, algo especial sobre él.]",
-      "ariaFront": "Ver foto del peluche",
-      "ariaBack": "Ver descripción del peluche"
+      "autoConfirm": "Al elegir una fecha se confirma automáticamente"
     },
     "suegra": {
       "giftLabel": "Regalo 04 — Secreto",
       "from": "De: Tu Suegra",
-      "sealedDesc": "Hay un regalo esperándote. ¿Quieres verlo ahora... o guardarlo para el momento?",
-      "discover": "Descubrir regalo",
-      "wiseName": "Sabia decisión 🎁",
-      "wiseSub": "La sorpresa llegará en el momento perfecto. Valdrá la pena esperar.",
+      "sealedDesc": "Como sabes, tu suegrita te tiene un detallito. ¿Quieres verlo ahora... o esperar a que te lo de en persona?",
+      "discover": "Ver regalo",
+      "wiseName": "Esperaremos entonces corazon :3",
+      "wiseSub": "En cuanto lo tenga, lo veras.",
       "changed": "Cambié de opinión...",
-      "revealedTitle": "Un regalo especial",
-      "revealedFrom": "De: Tu Suegra 💛",
-      "revealedDesc": "[Aquí va la descripción del regalo de tu suegra]",
+      "revealedTitle": "Un detallito de tu suegra",
+      "revealedFrom": "De: Tu Suegra :3",
+      "revealedDesc": "Una tacita bonita para que te tomes tu cafecito mi vidaaa!",
       "steps": [
         {
           "q": "¿Segura que quieres ver el regalo ahora?",
-          "sub": "Podrías recibirlo en persona... la sorpresa es parte del momento.",
+          "sub": "Tambien podrias esperarte...",
           "yes": "Sí, quiero verlo",
-          "no": "🎁 Mejor lo espero"
+          "no": "Mejor lo espero :3"
         },
         {
-          "q": "¿De verdad, de verdad segura?",
-          "sub": "Recibirlo en mano tiene algo que una pantalla no puede dar. 🤔",
-          "yes": "¡Sí! Muero de curiosidad",
+          "q": "¿Segurototota?",
+          "sub": "Capaz y es mejor en personaaaa!",
+          "yes": "¡Si! Muero de curiosidad",
           "no": "Mmm, mejor espero..."
         },
         {
-          "q": "¡Última oportunidad! ¿Muuuy segura?",
-          "sub": "No hay vuelta atrás. Una vez que lo veas, ya no habrá sorpresa. 👀",
-          "yes": "¡SÍ, revélalo ya!",
-          "no": "No... prefiero la sorpresa"
+          "q": "¿Super Mega Recontra Requete Segura?",
+          "sub": "No hay vuelta atrás. Si lo ves, ya no será sorpresa.",
+          "yes": "¡SÍ, quiero verlo ya!",
+          "no": "No... prefiero que sea sorpresa"
         }
       ]
     },
@@ -207,41 +201,124 @@
       "showScreen": "Muéstrame esto y te lo consigo 😊",
       "changeFlav": "Cambiar sabor",
       "flavors": [
-        { "name": "Oreo Blizzard", "emoji": "🖤", "desc": "El clásico irresistible" },
-        { "name": "Reese's Peanut Butter", "emoji": "🥜", "desc": "Chocolate y mantequilla de maní" },
-        { "name": "Strawberry Cheesecake", "emoji": "🍓", "desc": "Fresco y cremoso" },
-        { "name": "Chocolate Xtreme", "emoji": "🍫", "desc": "Para los amantes del chocolate" }
+        {
+          "name": "M&M's® Blizzard",
+          "emoji": "🍬",
+          "desc": "Dulces de colores crujientes"
+        },
+        {
+          "name": "Nestlé Crunch® Blizzard",
+          "emoji": "🍫",
+          "desc": "Crunch irresistible"
+        },
+        {
+          "name": "Oreo® Blizzard",
+          "emoji": "🖤",
+          "desc": "El clásico de siempre"
+        },
+        {
+          "name": "Reese's® Blizzard",
+          "emoji": "🥜",
+          "desc": "Chocolate y mantequilla de maní"
+        },
+        {
+          "name": "Snickers® Blizzard",
+          "emoji": "🍫",
+          "desc": "Dulce, salado y crujiente"
+        },
+        {
+          "name": "Otroooo",
+          "emoji": "🍦",
+          "desc": "Lo que tu quieras mi amor"
+        }
       ]
     }
   },
-
   "vinylPage": {
-    "title": "El",
-    "titleLine2": "Disco",
-    "tracklist": "Tracklist",
+    "title": "Las",
+    "titleLine2": "Canciones",
+    "tracklist": "Playlist",
     "listenLabel": "Escuchar",
     "listenHint": "Toca \"Escuchar\" para abrir en YouTube Music",
     "tracks": [
-      { "number": "01", "title": "A Night in Barcelona", "featured": false },
-      { "number": "02", "title": "Whispers in Silk", "featured": false },
-      { "number": "03", "title": "Petrichor Melodies", "featured": true },
-      { "number": "04", "title": "Gold Leaf Afternoon", "featured": false }
+      {
+        "number": "01",
+        "title": "Adore You",
+        "artist": "Harry Styles"
+      },
+      {
+        "number": "02",
+        "title": "Sweet Creature",
+        "artist": "Harry Styles"
+      },
+      {
+        "number": "03",
+        "title": "Golden",
+        "artist": "Harry Styles"
+      },
+      {
+        "number": "04",
+        "title": "Like You Do",
+        "artist": "Joji"
+      },
+      {
+        "number": "05",
+        "title": "Sanctuary",
+        "artist": "Joji"
+      },
+      {
+        "number": "06",
+        "title": "M.A.I",
+        "artist": "Milo J"
+      },
+      {
+        "number": "07",
+        "title": "Te Lo Prometo",
+        "artist": "HUMBE"
+      },
+      {
+        "number": "08",
+        "title": "AMOR DE CINE",
+        "artist": "HUMBE"
+      },
+      {
+        "number": "09",
+        "title": "1960",
+        "artist": "HUMBE"
+      },
+      {
+        "number": "10",
+        "title": "Closer To You",
+        "artist": "Jung Kook"
+      },
+      {
+        "number": "11",
+        "title": "Butterflies",
+        "artist": "Abe Parker"
+      },
+      {
+        "number": "12",
+        "title": "I've Got You Under My Skin",
+        "artist": "Frank Sinatra"
+      },
+      {
+        "number": "13",
+        "title": "I Don't Want to Set the World on Fire",
+        "artist": "The Ink Spots"
+      }
     ]
   },
-
   "cakePage": {
     "title": "El Pastel",
-    "wish": "Toca cada llama para pedir un deseo...",
+    "wish": "Toca las llamas para apagarlas...",
     "happy": "¡Feliz Cumpleaños, mi amor!",
-    "wishesSent": "Todos los deseos enviados al universo.",
+    "wishesSent": "Un cumpleaños no esta completo sin un pastelito.",
     "relight": "Encender de nuevo",
-    "openGift": "¡Vamos a planear la pijamada! →",
     "chooseFlavor": "Elegir sabor →",
-    "chooseCake": "Elegir pastel? →",
+    "chooseCake": "Elegir sabor? →",
     "candleAriaLit": "Soplar vela",
     "candleAriaOut": "Vela apagada"
   },
-
   "letterPage": {
     "title": "La Carta.",
     "body": [
@@ -249,23 +326,8 @@
       "Desde que empezamos este camino juntos, la intención siempre fue simple: capturar lo efímero."
     ],
     "withLove": "Con todo mi amor,",
-    "from": "Tu novio"
+    "from": "Tu Esposito"
   },
-
-  "giftRevealPage": {
-    "title": "Abrir Regalo",
-    "tapToReveal": "Toca para revelar",
-    "awaits": "Algo especial te espera...",
-    "ariaLabel": "Toca para revelar tu regalo",
-    "congrats": "¡Felicidades, mi amor!",
-    "withLove": "Con todo el cariño del mundo.",
-    "gift1Title": "PASE DE CINE",
-    "gift1Desc": "Válido para cualquier función en el Cine Orpheum.",
-    "gift2Amount": "$50",
-    "gift2Label": "Crédito Digital",
-    "gift2Desc": "Para lo que quieras."
-  },
-
   "pijamadaPage": {
     "next": "Siguiente",
     "viewOrder": "Ver mi orden",
@@ -273,12 +335,18 @@
     "backAria": "Regresar",
     "overview": {
       "title": "La Pijamada",
-      "subtitle": "Diseña la noche perfecta",
+      "subtitle": "Con todo lo que mi princesa quiera.",
       "buildButton": "Armar Pijamada",
       "rebuildButton": "Volver a armar la pijamada",
       "showReceipt": "Mostrar recibo",
       "notSelected": "Toca para elegir",
-      "editLabel": "Editar"
+      "editLabel": "Editar",
+      "rebuildConfirm": {
+        "question": "¿Segura que quieres empezar de nuevo?",
+        "sub": "Esto borrará todas tus elecciones anteriores.",
+        "yes": "Sí, empezar de nuevo",
+        "no": "No, mejor no"
+      }
     },
     "timeQuestion": "¿A qué hora empieza?",
     "timePlaceholder": "Selecciona una hora",
@@ -286,38 +354,106 @@
       {
         "id": "pastel",
         "title": "El Pastel",
-        "subtitle": "Elige el sabor perfecto",
+        "subtitle": "Elige el sabor que quieraaaas",
         "icon": "🎂",
         "singleSelect": true,
         "options": [
-          { "id": "chocolate", "label": "Chocolate", "emoji": "🍫" },
-          { "id": "fresa", "label": "Fresa", "emoji": "🍓" },
-          { "id": "vainilla", "label": "Vainilla", "emoji": "🍦" },
-          { "id": "red-velvet", "label": "Red Velvet", "emoji": "🧁" }
+          {
+            "id": "chocolate",
+            "label": "Chocolate",
+            "emoji": "🍫"
+          },
+          {
+            "id": "fresa",
+            "label": "Fresa",
+            "emoji": "🍓"
+          },
+          {
+            "id": "vainilla",
+            "label": "Vainilla",
+            "emoji": "🍦"
+          },
+          {
+            "id": "red-velvet",
+            "label": "Red Velvet",
+            "emoji": "🧁"
+          }
         ]
       },
       {
         "id": "bebidas",
         "title": "Las Bebidas",
-        "subtitle": "Para brindar toda la noche",
+        "subtitle": "Para no deshidratarnooos",
         "icon": "🥤",
         "options": [
-          { "id": "refresco", "label": "Refrescos", "emoji": "🥤" },
-          { "id": "jugo", "label": "Jugos", "emoji": "🧃" },
-          { "id": "cafe", "label": "Café / Chocolate", "emoji": "☕" },
-          { "id": "smoothie", "label": "Smoothies", "emoji": "🫐" }
+          {
+            "id": "refresco",
+            "label": "Refrescos",
+            "emoji": "🥤"
+          },
+          {
+            "id": "jugo",
+            "label": "Jugos",
+            "emoji": "🧃"
+          },
+          {
+            "id": "cafe",
+            "label": "Café / Chocolate",
+            "emoji": "☕"
+          },
+          {
+            "id": "cerveza",
+            "label": "Cerveza",
+            "emoji": "🍺"
+          },
+          {
+            "id": "vino",
+            "label": "Vino",
+            "emoji": "🍷"
+          },
+          {
+            "id": "agua",
+            "label": "Agua",
+            "emoji": "💧"
+          }
         ]
       },
       {
         "id": "snacks",
         "title": "Los Snacks",
-        "subtitle": "Para picar entre películas",
+        "subtitle": "Para picar entre pelissss",
         "icon": "🍿",
         "options": [
-          { "id": "palomitas", "label": "Palomitas", "emoji": "🍿" },
-          { "id": "pizza", "label": "Pizza", "emoji": "🍕" },
-          { "id": "nachos", "label": "Nachos", "emoji": "🧀" },
-          { "id": "hot-dogs", "label": "Hot Dogs", "emoji": "🌭" }
+          {
+            "id": "palomitas",
+            "label": "Palomitas",
+            "emoji": "🍿"
+          },
+          {
+            "id": "pizza",
+            "label": "Pizza",
+            "emoji": "🍕"
+          },
+          {
+            "id": "nachos",
+            "label": "Nachos",
+            "emoji": "🧀"
+          },
+          {
+            "id": "hot-dogs",
+            "label": "Hot Dogs",
+            "emoji": "🌭"
+          },
+          {
+            "id": "papas",
+            "label": "Papitas",
+            "emoji": "🥔"
+          },
+          {
+            "id": "cacahuates",
+            "label": "Cacahuates",
+            "emoji": "🥜"
+          }
         ]
       },
       {
@@ -326,28 +462,60 @@
         "subtitle": "Lo más importante",
         "icon": "🍬",
         "options": [
-          { "id": "gomitas", "label": "Gomitas", "emoji": "🍬" },
-          { "id": "chocolate-dulce", "label": "Chocolates", "emoji": "🍫" },
-          { "id": "galletas", "label": "Galletas", "emoji": "🍪" },
-          { "id": "helado", "label": "Helado", "emoji": "🍨" }
+          {
+            "id": "gomitas",
+            "label": "Gomitas",
+            "emoji": "🍬"
+          },
+          {
+            "id": "chocolate-dulce",
+            "label": "Chocolates",
+            "emoji": "🍫"
+          },
+          {
+            "id": "galletas",
+            "label": "Galletas",
+            "emoji": "🍪"
+          },
+          {
+            "id": "helado",
+            "label": "Helado",
+            "emoji": "🍨"
+          }
         ]
       },
       {
         "id": "actividades",
         "title": "Las Actividades",
         "subtitle": "Para no dormir nunca",
-        "icon": "🎮",
+        "icon": "🛏️",
         "options": [
-          { "id": "peliculas", "label": "Películas", "emoji": "🎬" },
-          { "id": "juegos", "label": "Juegos de mesa", "emoji": "🎲" },
-          { "id": "karaoke", "label": "Karaoke", "emoji": "🎤" },
-          { "id": "videojuegos", "label": "Videojuegos", "emoji": "🎮" }
+          {
+            "id": "peliculas",
+            "label": "Películas",
+            "emoji": "🎬"
+          },
+          {
+            "id": "juegos",
+            "label": "Juegos de mesa",
+            "emoji": "🎲"
+          },
+          {
+            "id": "musica",
+            "label": "Música",
+            "emoji": "🎧"
+          },
+          {
+            "id": "otro",
+            "label": "Otro...",
+            "emoji": "😏"
+          }
         ]
       },
       {
         "id": "fecha",
         "title": "La Fecha",
-        "subtitle": "Cuándo será la noche",
+        "subtitle": "Cuándo será la pijamadaaa",
         "icon": "📅",
         "isCalendar": true
       }
@@ -359,10 +527,10 @@
       "total": "Total",
       "totalUnit": "cosas",
       "precioLabel": "Precio",
-      "precioValue": "Una noche increíble",
+      "precioValue": "Muchos besitos y abracitos.",
       "thanks": "Gracias por tu orden",
-      "reset": "Empezar de nuevo",
-      "backToMural": "Volver al mural"
+      "backToHome": "Volver al inicio",
+      "downloadReceipt": "Descargar Recibo"
     }
   }
 }

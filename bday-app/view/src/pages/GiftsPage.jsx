@@ -62,7 +62,7 @@ function CineCard({ date, movie, showtime, onDateChange, onMovieChange, onShowti
     if (date) { setFace('front'); setFlipped(false) } else { setFace('calendar') }
   }
   const handleDatePick = (d) => { onDateChange(d); setFace('front'); setFlipped(false) }
-  const IMAGE = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDLO745YsSGgtnaQCZZAFa4Ad6jhQ-iodAfWUAoFtXFFejr0bUguLB0DAClztg8EGW_msSB911hR88DML3-VioWqIecPo7XKzPmGU77lGhai8H7DNhnbUBVnHz3OAju-3jUtsLiOM6nI-DDf-pl8cXQ9A7QRSwvic894VcEPbW5Hp1Kb2bBkxfUqABd48s9weAPGhwdbrV9G7CQzR8GzudNz5bnRENqM5VvNoO7yTJiXzMR899yGPPFKfXaEadBGvws_rqvhfEJwv46'
+  const IMAGE = '/img/Cine.webp'
 
   return (
     <div className="lg:col-span-7 shadow-xl" style={{ perspective: '1200px' }}>
@@ -143,7 +143,7 @@ function CineCard({ date, movie, showtime, onDateChange, onMovieChange, onShowti
                     e.preventDefault()
                     const app = window.open('cinepolis://', '_blank')
                     setTimeout(() => {
-                      if (!app || app.closed) window.open('https://cinepolis.com/cines/misiones', '_blank', 'noopener')
+                      if (app) app.location.href = 'https://cinepolis.com/mx?cinema=cinepolis-vip-las-misiones-cd-juarez'
                     }, 500)
                   }}
                   className="flex items-center justify-between bg-surface-container px-5 py-4 min-h-[44px] border border-outline-variant/20 hover:border-primary/40 hover:bg-primary/5 transition-all group"
@@ -160,7 +160,7 @@ function CineCard({ date, movie, showtime, onDateChange, onMovieChange, onShowti
                     e.preventDefault()
                     const app = window.open('cinepolis://', '_blank')
                     setTimeout(() => {
-                      if (!app || app.closed) window.open('https://cinepolis.com/cines/cine-2', '_blank', 'noopener')
+                      if (app) app.location.href = 'https://cinepolis.com/mx?cinema=cinepolis-gran-patio-zaragoza-cd-juarez%2Ccinepolis-juarez-centro-mall-cd-juarez%2Ccinepolis-la-monumental-cd-juarez%2Ccinepolis-las-americas-juarez-cd-juarez%2Ccinepolis-las-misiones-cd-juarez%2Ccinepolis-pinocelli-cd-juarez%2Ccinepolis-plaza-areno-cd-juarez%2Ccinepolis-plaza-sendero-las-torres-cd-juarez%2Ccinepolis-sendero-ciudad-juarez-cd-juarez'
                     }, 500)
                   }}
                   className="flex items-center justify-between bg-surface-container px-5 py-4 min-h-[44px] border border-outline-variant/20 hover:border-primary/40 hover:bg-primary/5 transition-all group"
@@ -252,7 +252,7 @@ function CenaCard({ date, restaurant, onDateChange, onRestaurantChange }) {
   const goToCalendar = () => { if (restaurant.trim()) setFace('calendar') }
   const handleDatePick = (d) => { onDateChange(d); setFace('front'); setFlipped(false) }
   const reset = () => { onDateChange(null); onRestaurantChange(''); setFace('restaurant'); setFlipped(true) }
-  const IMAGE = 'https://lh3.googleusercontent.com/aida-public/AB6AXuBcLwO6AdXgw94Homy5uNIzToae1WSkO6iCxLmqmqVcHZVMrMzyrMHnpknDhAnnSCkQXSPrRGi5nUGUUOYVmk-cuXVvGr1t-Jyh3fRSohnrf5c6L1XW-53SlCJ8PyrtpcjNK6OoPQI9toCGeBDB7CnCsq1k0DsEDx0zDv1t0QgoG21PLCB2NC3oXfeu4jVAms3KMwKJ0RtYGdqEAddBxgpDIvWqGKUpHyu-jMQMddANZ_S1k8qV43-aE-qtmHKfT-bUQhZXvpp_DBWu'
+  const IMAGE = '/img/Pastel.webp'
 
   return (
     <div className="lg:col-span-7 shadow-xl" style={{ perspective: '1200px' }}>
@@ -370,18 +370,16 @@ function PelucheCard() {
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlipped(f => !f) } }}
       >
         <div className="absolute inset-0" style={{ backfaceVisibility: 'hidden' }}>
-          <div className="w-full h-full bg-surface-container-high flex items-center justify-center relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#f5ce53]/20 to-[#7b6100]/10"></div>
-            <div className="relative z-10 text-center p-12">
-              <div className="text-8xl mb-6">🧸</div>
-              <span className="font-label text-[10px] uppercase tracking-widest text-outline block">{peluche.giftLabel}</span>
-            </div>
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-on-background/80 to-transparent p-6">
-              <h2 className="font-headline text-2xl font-black uppercase text-surface-container mb-1">{peluche.title}</h2>
-              <span className="font-label text-[10px] uppercase tracking-widest text-surface-container/60 flex items-center gap-1">
-                <span className="material-symbols-outlined text-sm">touch_app</span> {peluche.tapMore}
-              </span>
-            </div>
+          <img src="/img/Peluche_Red.webp" alt="Peluche" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-surface-container-high/60 via-transparent to-on-background/90"></div>
+          <div className="absolute top-0 left-0 right-0 p-6 z-10">
+            <span className="font-label text-[10px] uppercase tracking-widest text-outline block">{peluche.giftLabel}</span>
+          </div>
+          <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
+            <h2 className="font-headline text-2xl font-black uppercase text-surface-container mb-1">{peluche.title}</h2>
+            <span className="font-label text-[10px] uppercase tracking-widest text-surface-container/80 flex items-center gap-1">
+              <span className="material-symbols-outlined text-sm">touch_app</span> {peluche.tapMore}
+            </span>
           </div>
         </div>
         <div className="absolute inset-0 bg-surface-container-high p-8 md:p-12 flex flex-col justify-center" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>

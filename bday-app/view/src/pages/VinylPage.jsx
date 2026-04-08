@@ -11,15 +11,26 @@ export default function VinylPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <SideNavBar />
-      <main className="flex-1 grid grid-cols-1 md:grid-cols-2 p-6 md:p-16 bg-surface">
-        <div className="flex flex-col items-center justify-center py-12 md:py-0 md:border-r border-outline-variant/20">
-          <h1 className="font-headline text-5xl sm:text-6xl md:text-7xl lg:text-[8rem] font-black italic uppercase leading-none mb-8 md:mb-12 text-center">
+      <main className="flex-1 grid grid-cols-1 md:grid-cols-2 bg-surface">
+        <div className="hidden md:flex sticky top-0 h-screen flex-col items-center justify-center p-16 border-r border-outline-variant/20">
+          <h1 className="font-headline text-4xl lg:text-6xl xl:text-7xl font-black italic uppercase leading-none mb-8 md:mb-12 text-center">
             {t.vinylPage.title}<br />{t.vinylPage.titleLine2}
           </h1>
           <img
             src="/img/HS_Vinyl.webp"
             alt="Harry Styles vinyl"
             className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full shadow-2xl object-cover animate-[spin_20s_linear_infinite]"
+          />
+        </div>
+        {/* Mobile: title + vinyl visible */}
+        <div className="flex md:hidden flex-col items-center justify-center py-12 px-6 border-b border-outline-variant/20">
+          <h1 className="font-headline text-5xl font-black italic uppercase leading-none mb-8 text-center">
+            {t.vinylPage.title}<br />{t.vinylPage.titleLine2}
+          </h1>
+          <img
+            src="/img/HS_Vinyl.webp"
+            alt="Harry Styles vinyl"
+            className="w-48 h-48 rounded-full shadow-2xl object-cover animate-[spin_20s_linear_infinite]"
           />
         </div>
         <div className="p-6 md:p-16 bg-surface-container-low/30">
@@ -31,7 +42,12 @@ export default function VinylPage() {
                 className="group flex items-center gap-4 p-3 md:p-4 transition-colors border-b border-outline/10 hover:bg-on-background hover:text-background cursor-pointer"
               >
                 <span className="font-body text-sm text-outline/60 w-8 shrink-0 group-hover:text-background/60">{track.number}</span>
-                <span className="font-body text-base md:text-2xl flex-1">{track.title}</span>
+                <div className="flex-1 flex flex-col">
+                  <span className="font-body text-base md:text-2xl">{track.title}</span>
+                  {track.artist && (
+                    <span className="font-body text-xs md:text-sm text-outline/50 italic group-hover:text-background/50">{track.artist}</span>
+                  )}
+                </div>
                 <a
                   href={`${YT_BASE}${encodeURIComponent(track.title)}`}
                   target="_blank"

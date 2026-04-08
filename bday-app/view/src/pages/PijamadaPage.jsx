@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
+import html2canvas from 'html2canvas'
 import { useNavigate, useLocation } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
 import MiniCalendar, { formatDate } from '../components/MiniCalendar'
@@ -107,8 +108,28 @@ function CategoryCard({ category, selections, onToggle, isActive }) {
 }
 
 // ─── Receipt ──────────────────────────────────────────────────────────────────
-function ReceiptView({ selections, selectedDate, selectedTime, onReset, onBack }) {
+function ReceiptView({ selections, selectedDate, selectedTime, onBack }) {
   const r = t.pijamadaPage.receipt
+  const receiptRef = useRef(null)
+  const [downloading, setDownloading] = useState(false)
+
+  const handleDownload = useCallback(async () => {
+    if (!receiptRef.current || downloading) return
+    setDownloading(true)
+    try {
+      const canvas = await html2canvas(receiptRef.current, {
+        backgroundColor: '#ffffff',
+        scale: 3,
+        useCORS: true,
+      })
+      const link = document.createElement('a')
+      link.download = 'pijamada.png'
+      link.href = canvas.toDataURL('image/png')
+      link.click()
+    } finally {
+      setDownloading(false)
+    }
+  }, [downloading])
 
   const getItems = (categoryId) => {
     const cat = CATEGORIES.find(c => c.id === categoryId)
@@ -124,7 +145,7 @@ function ReceiptView({ selections, selectedDate, selectedTime, onReset, onBack }
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center px-6 py-16">
       <div className="w-full max-w-sm mx-auto animate-[fadeUp_0.5s_ease-out]">
-        <div className="bg-white p-8 shadow-2xl relative">
+        <div ref={receiptRef} className="bg-white p-8 shadow-2xl relative">
           {/* Zigzag top */}
           <div className="absolute -top-3 left-0 right-0 h-3 overflow-hidden">
             <div className="w-full h-6" style={{ backgroundImage: 'linear-gradient(135deg, #fff 25%, transparent 25%), linear-gradient(225deg, #fff 25%, transparent 25%)', backgroundSize: '12px 12px', transform: 'scaleY(-1)' }}></div>
@@ -200,11 +221,11 @@ function ReceiptView({ selections, selectedDate, selectedTime, onReset, onBack }
         </div>
 
         <div className="flex gap-4 mt-10">
-          <button onClick={onReset} className="flex-1 py-4 border-2 border-outline-variant/30 font-label text-[12px] uppercase tracking-widest font-bold text-outline hover:bg-surface-container transition-colors min-h-[44px]">
-            {r.reset}
+          <button onClick={onBack} className="flex-1 py-4 border-2 border-outline-variant/30 font-label text-[12px] uppercase tracking-widest font-bold text-outline hover:bg-surface-container transition-colors min-h-[44px]">
+            {r.backToHome}
           </button>
-          <button onClick={onBack} className="flex-1 py-4 bg-on-background text-surface font-label text-[12px] uppercase tracking-widest font-bold hover:bg-on-background/80 transition-colors min-h-[44px]">
-            {r.backToMural}
+          <button onClick={handleDownload} disabled={downloading} className="flex-1 py-4 bg-on-background text-surface font-label text-[12px] uppercase tracking-widest font-bold hover:bg-on-background/80 transition-colors min-h-[44px] disabled:opacity-50">
+            {downloading ? '...' : r.downloadReceipt}
           </button>
         </div>
       </div>
@@ -215,8 +236,17 @@ function ReceiptView({ selections, selectedDate, selectedTime, onReset, onBack }
 // ─── Overview ─────────────────────────────────────────────────────────────────
 function PijamadaOverview({ selections, selectedDate, selectedTime, onBuild, onRebuild, onEditCategory, onShowReceipt }) {
   const ov = t.pijamadaPage.overview
+  const [showConfirm, setShowConfirm] = useState(false)
 
   const hasAnySelection = Object.values(selections).some(arr => arr.length > 0) || selectedDate !== null
+
+  const handleRebuildClick = () => {
+    if (hasAnySelection) {
+      setShowConfirm(true)
+    } else {
+      onBuild()
+    }
+  }
 
   return (
     <div className="min-h-screen w-full px-6 pb-32 pt-24 md:pt-28">
@@ -230,11 +260,39 @@ function PijamadaOverview({ selections, selectedDate, selectedTime, onBuild, onR
 
         {/* Build CTA */}
         <button
-          onClick={hasAnySelection ? onRebuild : onBuild}
+          onClick={handleRebuildClick}
           className="w-full bg-on-background text-surface font-label text-[12px] uppercase tracking-widest font-bold py-5 min-h-[56px] mb-10 hover:bg-primary transition-colors animate-[fadeUp_0.5s_ease-out_0.1s_both]"
         >
           {hasAnySelection ? ov.rebuildButton : ov.buildButton} →
         </button>
+
+        {/* Confirm rebuild dialog */}
+        {showConfirm && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm px-6">
+            <div className="w-full max-w-sm bg-surface border border-outline-variant/30 p-8 shadow-2xl animate-[fadeUp_0.3s_ease-out]">
+              <p className="font-headline text-xl font-black italic tracking-tight text-on-background mb-2">
+                {ov.rebuildConfirm.question}
+              </p>
+              <p className="font-body text-sm text-on-surface-variant italic mb-8">
+                {ov.rebuildConfirm.sub}
+              </p>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setShowConfirm(false)}
+                  className="flex-1 py-3 border-2 border-outline-variant/30 font-label text-[11px] uppercase tracking-widest font-bold text-outline hover:bg-surface-container transition-colors min-h-[44px]"
+                >
+                  {ov.rebuildConfirm.no}
+                </button>
+                <button
+                  onClick={() => { setShowConfirm(false); onRebuild() }}
+                  className="flex-1 py-3 bg-on-background text-surface font-label text-[11px] uppercase tracking-widest font-bold hover:bg-on-background/80 transition-colors min-h-[44px]"
+                >
+                  {ov.rebuildConfirm.yes}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Category mini-cards grid */}
         <div className="grid grid-cols-2 gap-3 mb-10">
@@ -519,7 +577,6 @@ export default function PijamadaPage() {
             selections={selections}
             selectedDate={selectedDate}
             selectedTime={selectedTime}
-            onReset={handleReset}
             onBack={() => setView('overview')}
           />
         )}
