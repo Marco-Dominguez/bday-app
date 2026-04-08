@@ -3,7 +3,7 @@ import Footer from '../components/Footer'
 import { useRequireDiscovery } from '../context/DiscoveryContext'
 import t from '../locales/es.json'
 
-const YT_BASE = 'https://music.youtube.com/search?q='
+const YT_BASE = 'https://music.youtube.com/watch?v='
 
 export default function VinylPage() {
   useRequireDiscovery()
@@ -49,14 +49,14 @@ export default function VinylPage() {
                   )}
                 </div>
                 <a
-                  href={`${YT_BASE}${encodeURIComponent(track.title)}`}
+                  href={`${YT_BASE}${track.youtubeId}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="shrink-0 flex items-center gap-1.5 font-label text-[10px] uppercase tracking-widest px-4 py-2.5 min-h-[44px] transition-all text-outline/50 hover:text-primary border border-outline/20 hover:border-primary/40 group-hover:text-background/70 group-hover:border-background/30"
                   title={`${t.vinylPage.listenLabel} "${track.title}" en YouTube Music`}
                 >
                   <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
                   </svg>
                   <span className="hidden sm:inline">{t.vinylPage.listenLabel}</span>
                 </a>

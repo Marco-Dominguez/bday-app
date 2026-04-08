@@ -428,13 +428,15 @@ function SuegraCard({ step, onStepChange }) {
   )
 
   const revealed = (
-    <div className="flex flex-col items-center justify-center p-10 text-center min-h-[420px] h-full bg-on-background animate-[fadeUp_0.6s_ease-out]">
-      <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
-        <span className="material-symbols-outlined text-3xl text-on-primary">card_giftcard</span>
+    <div className="relative overflow-hidden flex flex-col justify-end min-h-[420px] h-full animate-[fadeUp_0.6s_ease-out]"
+      style={{ backgroundImage: 'url(/img/Regalo_Suegra.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+      <div className="relative z-10 p-8 text-center">
+        <span className="font-label text-[10px] uppercase tracking-widest text-white/60 mb-2 block">{suegra.revealedFrom}</span>
+        <p className="font-headline text-2xl font-black italic text-white mb-3 leading-tight">{suegra.revealedTitle}</p>
+        <p className="font-body text-sm italic text-white/70 leading-relaxed max-w-xs mx-auto">{suegra.revealedDesc}</p>
       </div>
-      <span className="font-label text-[10px] uppercase tracking-widest text-outline mb-2 block">{suegra.revealedFrom}</span>
-      <p className="font-headline text-2xl font-black italic text-surface-container mb-4">{suegra.revealedTitle}</p>
-      <p className="font-body text-sm italic text-outline-variant leading-relaxed max-w-xs">{suegra.revealedDesc}</p>
     </div>
   )
 
@@ -477,7 +479,29 @@ function SuegraCard({ step, onStepChange }) {
 // ─── 5. Dairy Queen ───────────────────────────────────────────────────────────
 const DQ_FLAVORS = t.giftsPage.dq.flavors
 
+const OTRO_NAME = 'Otroooo'
+
 function DairyQueenCard({ selected, confirmed, onSelectFlavor, onConfirm, onReset }) {
+  const isKnownFlavor = DQ_FLAVORS.some(f => f.name === selected)
+  const [customText, setCustomText] = useState(!isKnownFlavor && selected ? selected : '')
+  const [customSaved, setCustomSaved] = useState(!isKnownFlavor && !!selected)
+
+  const isOtroActive = selected === OTRO_NAME || customSaved
+
+  const handleCustomConfirm = () => {
+    if (!customText.trim()) return
+    setCustomSaved(true)
+    onSelectFlavor(customText.trim())
+  }
+
+  const handleCustomReset = () => {
+    setCustomSaved(false)
+    setCustomText('')
+    onSelectFlavor(OTRO_NAME)
+  }
+
+  const displayedEmoji = DQ_FLAVORS.find(f => f.name === selected)?.emoji ?? '🍦'
+
   return (
     <div className="lg:col-span-12 bg-on-background relative overflow-hidden shadow-xl">
       <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-primary/8 pointer-events-none"></div>
@@ -495,7 +519,7 @@ function DairyQueenCard({ selected, confirmed, onSelectFlavor, onConfirm, onRese
             <div className="animate-[fadeUp_0.5s_ease-out]">
               <p className="font-body text-sm italic text-outline-variant mb-2">{dq.orderReady}</p>
               <p className="font-headline text-2xl font-black text-primary">
-                {DQ_FLAVORS.find(f => f.name === selected)?.emoji} {selected}
+                {displayedEmoji} {selected}
               </p>
               <p className="font-body text-sm italic text-outline-variant/70 mt-2">{dq.showScreen}</p>
             </div>
@@ -507,22 +531,73 @@ function DairyQueenCard({ selected, confirmed, onSelectFlavor, onConfirm, onRese
             <>
               <p className="font-label text-[11px] uppercase tracking-widest text-outline mb-4">{dq.chooseLabel}</p>
               <div className="grid grid-cols-2 gap-3">
-                {DQ_FLAVORS.map(flavor => (
-                  <button
-                    key={flavor.name}
-                    onClick={() => onSelectFlavor(flavor.name)}
-                    className={`p-4 text-left transition-all border ${selected === flavor.name
-                      ? 'bg-primary border-primary text-on-primary'
-                      : 'border-outline/15 hover:border-primary/40 hover:bg-white/5'
+                {DQ_FLAVORS.map(flavor => {
+                  const isOtro = flavor.name === OTRO_NAME
+                  const isSelected = isOtro ? isOtroActive : selected === flavor.name
+                  return (
+                    <button
+                      key={flavor.name}
+                      onClick={() => {
+                        if (isOtro) {
+                          onSelectFlavor(OTRO_NAME)
+                          setCustomSaved(false)
+                          setCustomText('')
+                        } else {
+                          onSelectFlavor(flavor.name)
+                          setCustomSaved(false)
+                          setCustomText('')
+                        }
+                      }}
+                      className={`p-4 text-left transition-all border ${isSelected
+                        ? 'bg-primary border-primary text-on-primary'
+                        : 'border-outline/15 hover:border-primary/40 hover:bg-white/5'
                       }`}
-                  >
-                    <span className="text-2xl block mb-2">{flavor.emoji}</span>
-                    <span className={`font-label text-[11px] uppercase tracking-wider font-bold block ${selected === flavor.name ? 'text-on-primary' : 'text-surface-container'}`}>{flavor.name}</span>
-                    <span className={`font-body text-[11px] italic mt-0.5 block ${selected === flavor.name ? 'text-on-primary/70' : 'text-outline-variant'}`}>{flavor.desc}</span>
-                  </button>
-                ))}
+                    >
+                      <span className="text-2xl block mb-2">{flavor.emoji}</span>
+                      <span className={`font-label text-[11px] uppercase tracking-wider font-bold block ${isSelected ? 'text-on-primary' : 'text-surface-container'}`}>{flavor.name}</span>
+                      {isOtro && isOtroActive ? (
+                        customSaved ? (
+                          <span className={`font-body text-[11px] italic mt-0.5 block text-on-primary/90`}>"{customText}"</span>
+                        ) : (
+                          <span className={`font-body text-[11px] italic mt-0.5 block text-on-primary/70`}>{flavor.desc}</span>
+                        )
+                      ) : (
+                        <span className={`font-body text-[11px] italic mt-0.5 block ${isSelected ? 'text-on-primary/70' : 'text-outline-variant'}`}>{flavor.desc}</span>
+                      )}
+                    </button>
+                  )
+                })}
               </div>
-              {selected && (
+
+              {/* Input para sabor personalizado */}
+              {selected === OTRO_NAME && !customSaved && (
+                <div className="mt-3 flex gap-2 animate-[fadeUp_0.3s_ease-out]">
+                  <input
+                    type="text"
+                    value={customText}
+                    onChange={e => setCustomText(e.target.value)}
+                    onKeyDown={e => e.key === 'Enter' && handleCustomConfirm()}
+                    placeholder="Escribe tu sabor..."
+                    autoFocus
+                    className="flex-1 bg-white/10 border border-outline/20 px-3 py-2 font-body text-sm text-surface-container placeholder:text-outline/40 focus:outline-none focus:border-primary min-h-[44px]"
+                  />
+                  <button
+                    onClick={handleCustomConfirm}
+                    disabled={!customText.trim()}
+                    className="px-4 min-h-[44px] bg-primary text-on-primary font-label text-lg disabled:opacity-30 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors flex items-center justify-center"
+                  >
+                    <span className="material-symbols-outlined text-xl">check</span>
+                  </button>
+                </div>
+              )}
+              {isOtroActive && customSaved && (
+                <div className="mt-3 animate-[fadeUp_0.3s_ease-out]">
+                  <button onClick={handleCustomReset} className="font-label text-[10px] uppercase tracking-widest text-outline hover:text-surface-container underline underline-offset-2 transition-colors">
+                    {dq.changeFlav}
+                  </button>
+                </div>
+              )}
+              {selected && (selected !== OTRO_NAME || customSaved) && (
                 <button onClick={onConfirm} className="mt-4 w-full gold-leaf-gradient text-on-primary font-label text-[11px] uppercase tracking-widest py-3 min-h-[44px] font-bold hover:scale-[0.99] transition-transform animate-[fadeUp_0.4s_ease-out]">
                   {dq.confirm}
                 </button>

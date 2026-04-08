@@ -145,7 +145,8 @@ function ReceiptView({ selections, selectedDate, selectedTime, onBack }) {
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center px-6 py-16">
       <div className="w-full max-w-sm mx-auto animate-[fadeUp_0.5s_ease-out]">
-        <div ref={receiptRef} className="bg-white p-8 shadow-2xl relative">
+        <div ref={receiptRef} className="pt-3 pb-3 bg-surface">
+        <div className="bg-white p-8 shadow-2xl relative">
           {/* Zigzag top */}
           <div className="absolute -top-3 left-0 right-0 h-3 overflow-hidden">
             <div className="w-full h-6" style={{ backgroundImage: 'linear-gradient(135deg, #fff 25%, transparent 25%), linear-gradient(225deg, #fff 25%, transparent 25%)', backgroundSize: '12px 12px', transform: 'scaleY(-1)' }}></div>
@@ -218,6 +219,7 @@ function ReceiptView({ selections, selectedDate, selectedTime, onBack }) {
           <div className="absolute -bottom-3 left-0 right-0 h-3 overflow-hidden">
             <div className="w-full h-6" style={{ backgroundImage: 'linear-gradient(315deg, #fff 25%, transparent 25%), linear-gradient(45deg, #fff 25%, transparent 25%)', backgroundSize: '12px 12px', transform: 'scaleY(-1)' }}></div>
           </div>
+        </div>
         </div>
 
         <div className="flex gap-4 mt-10">

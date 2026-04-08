@@ -244,67 +244,80 @@
       {
         "number": "01",
         "title": "Adore You",
-        "artist": "Harry Styles"
+        "artist": "Harry Styles",
+        "youtubeId": "vum2bUJwfkI&si=IH6WZqj_FncyvTTQ"
       },
       {
         "number": "02",
         "title": "Sweet Creature",
-        "artist": "Harry Styles"
+        "artist": "Harry Styles",
+        "youtubeId": "9DlMGDuFlQQ&si=fbtNLXOwIfMFfWZZ"
       },
       {
         "number": "03",
         "title": "Golden",
-        "artist": "Harry Styles"
+        "artist": "Harry Styles",
+        "youtubeId": "m_zZK5ahLo4&si=xJZhwTEdTwWSYy0E"
       },
       {
         "number": "04",
         "title": "Like You Do",
-        "artist": "Joji"
+        "artist": "Joji",
+        "youtubeId": "Os4HO32m4iM&si=fowkvFsVnHPZAAcF"
       },
       {
         "number": "05",
         "title": "Sanctuary",
-        "artist": "Joji"
+        "artist": "Joji",
+        "youtubeId": "nd1xIiJZwEY&si=HrGhuPoCYQtfOL77"
       },
       {
         "number": "06",
         "title": "M.A.I",
-        "artist": "Milo J"
+        "artist": "Milo J",
+        "youtubeId": "STQAFfn3AfI&si=Be7zKHyedLYqYEPr"
       },
       {
         "number": "07",
         "title": "Te Lo Prometo",
-        "artist": "HUMBE"
+        "artist": "HUMBE",
+        "youtubeId": "dHS2o0BRjRw&si=mcydeibMPwP9egCF"
       },
       {
         "number": "08",
         "title": "AMOR DE CINE",
-        "artist": "HUMBE"
+        "artist": "HUMBE",
+        "youtubeId": "uDE7ooGROt4&si=Hz9Q3bdBSQKbszz6"
       },
       {
         "number": "09",
         "title": "1960",
-        "artist": "HUMBE"
+        "artist": "HUMBE",
+        "youtubeId": "SZzbWTXSGB8&si=3tPbXRr1jBmi1Fat"
       },
       {
         "number": "10",
         "title": "Closer To You",
-        "artist": "Jung Kook"
+        "artist": "Jung Kook",
+        "youtubeId": "SZzbWTXSGB8&si=7e9Fzw43yBUmPP41"
       },
       {
         "number": "11",
         "title": "Butterflies",
-        "artist": "Abe Parker"
+        "artist": "Abe Parker",
+        "youtubeId": "RVdla2s2d0Y&si=UD_ffRh57uL5ojt4"
       },
       {
         "number": "12",
         "title": "I've Got You Under My Skin",
-        "artist": "Frank Sinatra"
+        "artist": "Frank Sinatra",
+        "youtubeId": "xz5W5bKLj_4&si=eRllHuFFemeC58FZ"
       },
       {
         "number": "13",
         "title": "I Don't Want to Set the World on Fire",
-        "artist": "The Ink Spots"
+        "artist": "The Ink Spots",
+        "youtubeId": "TmIwm5RElRs&si=TWI2iVeczM18B_IC"
       }
     ]
   },
