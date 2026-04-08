@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import html2canvas from 'html2canvas'
 import { useNavigate, useLocation } from 'react-router-dom'
 import SideNavBar from '../components/SideNavBar'
+import Footer from '../components/Footer'
 import MiniCalendar, { formatDate } from '../components/MiniCalendar'
 import { useRequireDiscovery } from '../context/DiscoveryContext'
 import { useSession } from '../context/SessionContext'
@@ -143,8 +144,10 @@ function ReceiptView({ selections, selectedDate, selectedTime, onBack }) {
   const timeStr = selectedTime ? formatTime(selectedTime) : now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center px-6 py-16">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center px-6 pt-24 pb-16">
       <div className="w-full max-w-sm mx-auto animate-[fadeUp_0.5s_ease-out]">
+        <h1 className="font-headline text-4xl font-black italic uppercase mb-2">El Recibo</h1>
+        <p className="font-body text-sm italic text-outline/60 mb-6">todo lo que mi amorcito quiere, al mejor precio</p>
         <div ref={receiptRef} className="pt-3 pb-3 bg-surface">
           <div className="bg-white p-8 shadow-2xl relative">
             {/* Zigzag top */}
@@ -492,13 +495,6 @@ export default function PijamadaPage() {
     setView('stepper')
   }
 
-  const handleReset = () => {
-    setSelections(initSelections())
-    setSelectedDate(null)
-    setSelectedTime(null)
-    setCurrentIndex(0)
-    setView('overview')
-  }
 
   if (loading) {
     return (
@@ -580,6 +576,8 @@ export default function PijamadaPage() {
           />
         )}
       </div>
+
+      {!isInStepper && <Footer />}
 
       {/* Nav buttons — stepper only */}
       {isInStepper && (
