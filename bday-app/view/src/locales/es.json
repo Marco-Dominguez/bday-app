@@ -240,6 +240,7 @@
     "tracklist": "Playlist",
     "listenLabel": "Escuchar",
     "listenHint": "Toca \"Escuchar\" para abrir en YouTube Music",
+    "playlistHint": "Toca el vinilo para abrir la playlist completa",
     "tracks": [
       {
         "number": "01",
@@ -318,6 +319,12 @@
         "title": "I Don't Want to Set the World on Fire",
         "artist": "The Ink Spots",
         "youtubeId": "TmIwm5RElRs&si=TWI2iVeczM18B_IC"
+      },
+      {
+        "number": "14",
+        "title": "Eres",
+        "artist": "Café Tacvba",
+        "youtubeId": "6cjUGT6vcfU&si=ozYri3WMbC-okkBE"
       }
     ]
   },
