@@ -8,7 +8,7 @@ export default function LetterPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <SideNavBar />
-      <main className="flex-1 p-8 md:p-12 lg:p-24 max-w-[1400px] mx-auto w-full">
+      <main className="flex-1 px-8 pt-20 pb-8 md:p-12 lg:p-24 max-w-[1400px] mx-auto w-full">
         <article className="bg-white p-8 md:p-12 lg:p-24 shadow-2xl border-l-8 border-primary relative">
           <h1 className="font-headline text-5xl md:text-6xl lg:text-8xl font-black italic mb-8 md:mb-12">{t.letterPage.title}</h1>
           <div className="space-y-8 font-body text-xl md:text-2xl leading-relaxed max-w-3xl">

@@ -29,7 +29,7 @@ export default function CakePage() {
   return (
     <div className="flex flex-col min-h-screen">
       <SideNavBar />
-      <main className="flex-1 w-full min-h-screen bg-surface px-4 py-8 md:p-12 lg:p-24">
+      <main className="flex-1 w-full min-h-screen bg-surface px-4 pt-20 pb-8 md:p-12 lg:p-24">
         <div className="max-w-[900px] mx-auto text-center">
           <h1 className="font-headline text-4xl sm:text-5xl md:text-7xl lg:text-9xl uppercase tracking-tighter text-on-surface mb-6 md:mb-12">{t.cakePage.title}</h1>
 

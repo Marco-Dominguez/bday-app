@@ -243,7 +243,7 @@ export default function HomePage() {
 
       <main>
       {/* Hero */}
-      <section className="px-6 md:px-16 pt-14 md:pt-24 pb-6 md:pb-12 max-w-7xl mx-auto">
+      <section className="px-6 md:px-16 pt-24 md:pt-24 pb-6 md:pb-12 max-w-7xl mx-auto">
         <p className="font-label text-[11px] uppercase tracking-[0.5em] text-outline mb-3 md:mb-4 animate-[fadeUp_0.6s_ease-out_0.2s_both]">{t.homePage.edition}</p>
         <h1 className="font-headline text-5xl sm:text-6xl md:text-[9rem] lg:text-[11rem] font-black uppercase tracking-tighter leading-[0.85] mb-6 md:mb-8 animate-[fadeUp_0.6s_ease-out_0.3s_both]">
           {t.homePage.title} <br /> <span className="italic text-primary">{t.homePage.titleAccent}</span>

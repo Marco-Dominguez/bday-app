@@ -732,7 +732,7 @@ export default function GiftsPage() {
   return (
     <div className="flex flex-col min-h-screen bg-surface">
       <SideNavBar />
-      <main className="flex-1 px-6 md:px-12 lg:px-16 py-10 md:py-16">
+      <main className="flex-1 px-6 md:px-12 lg:px-16 pt-20 pb-10 md:py-16">
         {/* Header */}
         <div className="w-full">
           <div className="flex justify-between items-start mb-2">

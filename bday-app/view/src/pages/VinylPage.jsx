@@ -28,7 +28,7 @@ export default function VinylPage() {
           <p className="font-body text-[11px] italic text-outline/40 mt-5 text-center">{t.vinylPage.playlistHint}</p>
         </div>
         {/* Mobile: title + vinyl visible */}
-        <div className="flex md:hidden flex-col items-center justify-center py-12 px-6 border-b border-outline-variant/20">
+        <div className="flex md:hidden flex-col items-center justify-center pt-24 pb-12 px-6 border-b border-outline-variant/20">
           <h1 className="font-headline text-5xl font-black italic uppercase leading-none mb-8 text-center">
             {t.vinylPage.title}<br />{t.vinylPage.titleLine2}
           </h1>

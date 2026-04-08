@@ -146,80 +146,80 @@ function ReceiptView({ selections, selectedDate, selectedTime, onBack }) {
     <div className="min-h-screen w-full flex flex-col items-center justify-center px-6 py-16">
       <div className="w-full max-w-sm mx-auto animate-[fadeUp_0.5s_ease-out]">
         <div ref={receiptRef} className="pt-3 pb-3 bg-surface">
-        <div className="bg-white p-8 shadow-2xl relative">
-          {/* Zigzag top */}
-          <div className="absolute -top-3 left-0 right-0 h-3 overflow-hidden">
-            <div className="w-full h-6" style={{ backgroundImage: 'linear-gradient(135deg, #fff 25%, transparent 25%), linear-gradient(225deg, #fff 25%, transparent 25%)', backgroundSize: '12px 12px', transform: 'scaleY(-1)' }}></div>
-          </div>
-
-          <div className="text-center mb-6 pb-4 border-b border-dashed border-outline-variant/40">
-            <h2 className="font-headline text-2xl font-black italic tracking-tight">{r.title}</h2>
-            <p className="font-label text-[10px] uppercase tracking-[0.4em] text-outline mt-1">{r.subtitle}</p>
-            <div className="flex justify-between mt-3 font-label text-[10px] text-outline">
-              <span>{dateStr}</span>
-              <span>{timeStr}</span>
+          <div className="bg-white p-8 shadow-2xl relative">
+            {/* Zigzag top */}
+            <div className="absolute -top-3 left-0 right-0 h-3 overflow-hidden">
+              <div className="w-full h-6" style={{ backgroundImage: 'linear-gradient(135deg, #fff 25%, transparent 25%), linear-gradient(225deg, #fff 25%, transparent 25%)', backgroundSize: '12px 12px', transform: 'scaleY(-1)' }}></div>
             </div>
-          </div>
 
-          <div className="space-y-4 mb-6">
-            {CATEGORIES.filter(c => !c.isCalendar).map(category => {
-              const items = getItems(category.id)
-              if (items.length === 0) return null
-              return (
-                <div key={category.id}>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-sm">{category.icon}</span>
-                    <span className="font-label text-[10px] uppercase tracking-[0.3em] text-outline font-bold">{category.title}</span>
-                  </div>
-                  {items.map(item => (
-                    <div key={item.id} className="flex justify-between items-center py-1 pl-6">
-                      <span className="font-body text-sm text-on-surface">{item.emoji} {item.label}</span>
-                      <span className="font-label text-[10px] text-outline">x1</span>
-                    </div>
-                  ))}
-                </div>
-              )
-            })}
-            {selectedDate && (
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-sm">📅</span>
-                  <span className="font-label text-[10px] uppercase tracking-[0.3em] text-outline font-bold">{r.fechaLabel}</span>
-                </div>
-                <div className="py-1 pl-6 space-y-0.5">
-                  <span className="font-body text-sm text-on-surface capitalize block">{formatDate(selectedDate)}</span>
-                  {selectedTime && (
-                    <span className="font-body text-sm text-primary italic">{formatTime(selectedTime)}</span>
-                  )}
-                </div>
+            <div className="text-center mb-6 pb-4 border-b border-dashed border-outline-variant/40">
+              <h2 className="font-headline text-2xl font-black italic tracking-tight">{r.title}</h2>
+              <p className="font-label text-[10px] uppercase tracking-[0.4em] text-outline mt-1">{r.subtitle}</p>
+              <div className="flex justify-between mt-3 font-label text-[10px] text-outline">
+                <span>{dateStr}</span>
+                <span>{timeStr}</span>
               </div>
-            )}
-          </div>
-
-          <div className="border-t border-dashed border-outline-variant/40 pt-3 mb-6">
-            <div className="flex justify-between items-center">
-              <span className="font-label text-[11px] uppercase tracking-[0.2em] font-bold">{r.total}</span>
-              <span className="font-headline text-lg font-black">{totalItems} {r.totalUnit}</span>
             </div>
-            <div className="flex justify-between items-center mt-1">
-              <span className="font-label text-[10px] uppercase tracking-[0.2em] text-outline">{r.precioLabel}</span>
-              <span className="font-body text-sm italic text-primary">{r.precioValue}</span>
+
+            <div className="space-y-4 mb-6">
+              {CATEGORIES.filter(c => !c.isCalendar).map(category => {
+                const items = getItems(category.id)
+                if (items.length === 0) return null
+                return (
+                  <div key={category.id}>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-sm">{category.icon}</span>
+                      <span className="font-label text-[10px] uppercase tracking-[0.3em] text-outline font-bold">{category.title}</span>
+                    </div>
+                    {items.map(item => (
+                      <div key={item.id} className="flex justify-between items-center py-1 pl-6">
+                        <span className="font-body text-sm text-on-surface">{item.emoji} {item.label}</span>
+                        <span className="font-label text-[10px] text-outline">x1</span>
+                      </div>
+                    ))}
+                  </div>
+                )
+              })}
+              {selectedDate && (
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-sm">📅</span>
+                    <span className="font-label text-[10px] uppercase tracking-[0.3em] text-outline font-bold">{r.fechaLabel}</span>
+                  </div>
+                  <div className="py-1 pl-6 space-y-0.5">
+                    <span className="font-body text-sm text-on-surface capitalize block">{formatDate(selectedDate)}</span>
+                    {selectedTime && (
+                      <span className="font-body text-sm text-primary italic">{formatTime(selectedTime)}</span>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="border-t border-dashed border-outline-variant/40 pt-3 mb-6">
+              <div className="flex justify-between items-center">
+                <span className="font-label text-[11px] uppercase tracking-[0.2em] font-bold">{r.total}</span>
+                <span className="font-headline text-lg font-black">{totalItems} {r.totalUnit}</span>
+              </div>
+              <div className="flex justify-between items-center mt-1">
+                <span className="font-label text-[10px] uppercase tracking-[0.2em] text-outline">{r.precioLabel}</span>
+                <span className="font-body text-sm italic text-primary">{r.precioValue}</span>
+              </div>
+            </div>
+
+            <div className="flex justify-center gap-[2px] mb-4">
+              {Array.from({ length: 30 }, (_, i) => (
+                <div key={i} className="bg-on-background" style={{ width: i % 3 === 0 ? '2px' : '1px', height: '32px' }}></div>
+              ))}
+            </div>
+
+            <p className="text-center font-body text-xs italic text-outline">{r.thanks}</p>
+
+            {/* Zigzag bottom */}
+            <div className="absolute -bottom-3 left-0 right-0 h-3 overflow-hidden">
+              <div className="w-full h-6" style={{ backgroundImage: 'linear-gradient(315deg, #fff 25%, transparent 25%), linear-gradient(45deg, #fff 25%, transparent 25%)', backgroundSize: '12px 12px', transform: 'scaleY(-1)' }}></div>
             </div>
           </div>
-
-          <div className="flex justify-center gap-[2px] mb-4">
-            {Array.from({ length: 30 }, (_, i) => (
-              <div key={i} className="bg-on-background" style={{ width: i % 3 === 0 ? '2px' : '1px', height: '32px' }}></div>
-            ))}
-          </div>
-
-          <p className="text-center font-body text-xs italic text-outline">{r.thanks}</p>
-
-          {/* Zigzag bottom */}
-          <div className="absolute -bottom-3 left-0 right-0 h-3 overflow-hidden">
-            <div className="w-full h-6" style={{ backgroundImage: 'linear-gradient(315deg, #fff 25%, transparent 25%), linear-gradient(45deg, #fff 25%, transparent 25%)', backgroundSize: '12px 12px', transform: 'scaleY(-1)' }}></div>
-          </div>
-        </div>
         </div>
 
         <div className="flex gap-4 mt-10">
@@ -255,7 +255,6 @@ function PijamadaOverview({ selections, selectedDate, selectedTime, onBuild, onR
       <div className="max-w-lg mx-auto">
         {/* Header */}
         <div className="mb-10 animate-[fadeUp_0.5s_ease-out]">
-          <span className="text-4xl block mb-4">🌙</span>
           <h1 className="font-headline text-5xl md:text-6xl font-black italic tracking-tight text-on-background">{ov.title}</h1>
           <p className="font-body text-base italic text-on-surface-variant mt-2">{ov.subtitle}</p>
         </div>
@@ -312,11 +311,10 @@ function PijamadaOverview({ selections, selectedDate, selectedTime, onBuild, onR
               <button
                 key={category.id}
                 onClick={() => onEditCategory(i)}
-                className={`text-left p-4 border-2 transition-all duration-300 min-h-[100px] flex flex-col gap-2 animate-[fadeUp_0.4s_ease-out_both] ${
-                  hasSelection
+                className={`text-left p-4 border-2 transition-all duration-300 min-h-[100px] flex flex-col gap-2 animate-[fadeUp_0.4s_ease-out_both] ${hasSelection
                     ? 'border-primary/60 bg-primary-container'
                     : 'border-outline-variant/30 bg-surface-container hover:border-outline-variant'
-                }`}
+                  }`}
                 style={{ animationDelay: `${0.15 + i * 0.06}s` }}
               >
                 <div className="flex items-center justify-between">
@@ -355,11 +353,10 @@ function PijamadaOverview({ selections, selectedDate, selectedTime, onBuild, onR
         <button
           onClick={onShowReceipt}
           disabled={!hasAnySelection}
-          className={`w-full py-4 border-2 font-label text-[12px] uppercase tracking-widest font-bold min-h-[44px] transition-all ${
-            hasAnySelection
+          className={`w-full py-4 border-2 font-label text-[12px] uppercase tracking-widest font-bold min-h-[44px] transition-all ${hasAnySelection
               ? 'border-primary text-primary hover:bg-primary hover:text-on-primary'
               : 'border-outline-variant/20 text-outline/30 cursor-not-allowed'
-          }`}
+            }`}
         >
           {ov.showReceipt}
         </button>
@@ -597,11 +594,10 @@ export default function PijamadaPage() {
           <button
             onClick={handleNext}
             disabled={!canProceed}
-            className={`flex-1 py-4 font-label text-[12px] uppercase tracking-widest font-bold transition-all min-h-[44px] ${
-              canProceed
+            className={`flex-1 py-4 font-label text-[12px] uppercase tracking-widest font-bold transition-all min-h-[44px] ${canProceed
                 ? 'bg-on-background text-surface hover:bg-on-background/80'
                 : 'bg-outline-variant/20 text-outline/40 cursor-not-allowed'
-            }`}
+              }`}
           >
             {isSingleStep
               ? t.pijamadaPage.save
