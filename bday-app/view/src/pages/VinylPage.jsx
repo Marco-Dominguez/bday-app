@@ -20,7 +20,7 @@ export default function VinylPage() {
           </h1>
           <a href="https://music.youtube.com/playlist?list=PLPEVl-cUZr_gjQCg-bu7LeRyVq9jVWIN4&si=e8yxxcs6Gk2BP5Q1" target="_blank" rel="noopener noreferrer" className="group">
             <img
-              src="/img/HS_Vinyl.webp"
+              src={`${import.meta.env.BASE_URL}img/HS_Vinyl.webp`}
               alt="Harry Styles vinyl"
               className="w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full shadow-2xl object-cover animate-[spin_20s_linear_infinite] group-hover:shadow-[0_0_40px_rgba(0,0,0,0.3)] transition-shadow"
             />
@@ -34,7 +34,7 @@ export default function VinylPage() {
           </h1>
           <a href="https://music.youtube.com/playlist?list=PLPEVl-cUZr_gjQCg-bu7LeRyVq9jVWIN4&si=e8yxxcs6Gk2BP5Q1" target="_blank" rel="noopener noreferrer">
             <img
-              src="/img/HS_Vinyl.webp"
+              src={`${import.meta.env.BASE_URL}img/HS_Vinyl.webp`}
               alt="Harry Styles vinyl"
               className="w-48 h-48 rounded-full shadow-2xl object-cover animate-[spin_20s_linear_infinite]"
             />

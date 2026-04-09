@@ -62,7 +62,7 @@ function CineCard({ date, movie, showtime, onDateChange, onMovieChange, onShowti
     if (date) { setFace('front'); setFlipped(false) } else { setFace('calendar') }
   }
   const handleDatePick = (d) => { onDateChange(d); setFace('front'); setFlipped(false) }
-  const IMAGE = '/img/Cine.webp'
+  const IMAGE = `${import.meta.env.BASE_URL}img/Cine.webp`
 
   return (
     <div className="lg:col-span-7 shadow-xl" style={{ perspective: '1200px' }}>
@@ -252,7 +252,7 @@ function CenaCard({ date, restaurant, onDateChange, onRestaurantChange }) {
   const goToCalendar = () => { if (restaurant.trim()) setFace('calendar') }
   const handleDatePick = (d) => { onDateChange(d); setFace('front'); setFlipped(false) }
   const reset = () => { onDateChange(null); onRestaurantChange(''); setFace('restaurant'); setFlipped(true) }
-  const IMAGE = '/img/Pastel.webp'
+  const IMAGE = `${import.meta.env.BASE_URL}img/Pastel.webp`
 
   return (
     <div className="lg:col-span-7 shadow-xl" style={{ perspective: '1200px' }}>
@@ -370,7 +370,7 @@ function PelucheCard() {
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlipped(f => !f) } }}
       >
         <div className="absolute inset-0" style={{ backfaceVisibility: 'hidden' }}>
-          <img src="/img/Peluche_Red.webp" alt="Peluche" className="w-full h-full object-cover" />
+          <img src={`${import.meta.env.BASE_URL}img/Peluche_Red.webp`} alt="Peluche" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-surface-container-high/60 via-transparent to-on-background/90"></div>
           <div className="absolute top-0 left-0 right-0 p-6 z-10">
             <span className="font-label text-[10px] uppercase tracking-widest text-outline block">{peluche.giftLabel}</span>
@@ -429,7 +429,7 @@ function SuegraCard({ step, onStepChange }) {
 
   const revealed = (
     <div className="relative overflow-hidden flex flex-col justify-end min-h-[420px] h-full animate-[fadeUp_0.6s_ease-out]"
-      style={{ backgroundImage: 'url(/img/Regalo_Suegra.webp)', backgroundSize: 'cover', backgroundPosition: 'center' }}
+      style={{ backgroundImage: `url(${import.meta.env.BASE_URL}img/Regalo_Suegra.webp)`, backgroundSize: 'cover', backgroundPosition: 'center' }}
     >
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
       <div className="relative z-10 p-8 text-center">

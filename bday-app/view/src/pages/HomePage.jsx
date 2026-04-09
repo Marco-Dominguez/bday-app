@@ -10,7 +10,7 @@ const sections = [
     key: 'gifts',
     path: '/gifts',
     ...t.homePage.sections.gifts,
-    image: '/img/Ballons.webp',
+    image: `${import.meta.env.BASE_URL}img/Ballons.webp`,
     span: 'md:col-span-7',
     rotation: 'rotate-1',
     style: 'photo',
@@ -35,7 +35,7 @@ const sections = [
     key: 'cake',
     path: '/cake',
     ...t.homePage.sections.cake,
-    image: '/img/Pastel.webp',
+    image: `${import.meta.env.BASE_URL}img/Pastel.webp`,
     span: 'md:col-span-7',
     rotation: 'rotate-2',
     style: 'photo',
@@ -147,7 +147,7 @@ function RevealedCard({ section, id }) {
       >
         <div className={`bg-on-background p-8 md:p-10 shadow-[0_40px_80px_rgba(0,0,0,0.2)] transform ${section.rotation} group-hover:rotate-0 transition-transform duration-500 flex flex-col lg:flex-row items-center gap-6 lg:gap-8 overflow-hidden`}>
           <img
-            src="/img/HS_Vinyl.webp"
+            src={`${import.meta.env.BASE_URL}img/HS_Vinyl.webp`}
             alt="Harry Styles vinyl"
             className="w-24 h-24 md:w-28 md:h-28 lg:w-36 lg:h-36 rounded-full shadow-xl object-cover flex-shrink-0 animate-[spin_20s_linear_infinite]"
           />
