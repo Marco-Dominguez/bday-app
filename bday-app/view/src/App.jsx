@@ -51,7 +51,7 @@ function AppShell() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/sorpresa">
       <Routes>
         <Route element={<SessionLayout />}>
           <Route path="/" element={<HomePage />} />
