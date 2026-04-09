@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.PROD ? '/sorpresa' : ''
+const API_BASE = import.meta.env.PROD ? 'https://bday-api.onrender.com' : ''
 
 export async function apiFetch(path, { body, ...options } = {}) {
   const res = await fetch(`${API_BASE}${path}`, {

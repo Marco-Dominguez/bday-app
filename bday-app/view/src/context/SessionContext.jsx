@@ -3,7 +3,7 @@ import { useSearchParams, useLocation, Navigate } from 'react-router-dom'
 
 const SessionContext = createContext()
 
-const GUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const GUID_RE = /^[0-9a-zA-Z]{8}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{4}-[0-9a-zA-Z]{12}$/
 
 export function SessionGuard({ children }) {
   const [searchParams] = useSearchParams()
