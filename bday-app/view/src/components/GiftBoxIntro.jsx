@@ -29,9 +29,8 @@ export default function GiftBoxIntro({ onComplete }) {
 
   return (
     <div
-      className={`fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#1a1a14] transition-opacity duration-700 ${
-        opening ? 'opacity-0 pointer-events-none' : 'opacity-100'
-      }`}
+      className={`fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#1a1a14] transition-opacity duration-700 ${opening ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
     >
       {/* Subtle pattern overlay */}
       <div className="absolute inset-0 opacity-[0.03]" style={{
@@ -40,16 +39,14 @@ export default function GiftBoxIntro({ onComplete }) {
       }}></div>
 
       {/* Title above box */}
-      <p className={`font-label text-[11px] uppercase tracking-[0.5em] text-outline mb-8 transition-all duration-700 ${
-        opening ? 'opacity-0 -translate-y-4' : 'opacity-100'
-      }`}>
+      <p className={`font-label text-[11px] uppercase tracking-[0.5em] text-outline mb-8 transition-all duration-700 ${opening ? 'opacity-0 -translate-y-4' : 'opacity-100'
+        }`}>
         {t.giftBoxIntro.title}
       </p>
 
       {/* Box lid — top-down view */}
-      <div className={`relative w-72 h-72 md:w-[22rem] md:h-[22rem] transition-all duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)] ${
-        opening ? 'scale-[1.8] opacity-0 rotate-6' : 'scale-100 opacity-100 rotate-0'
-      }`}>
+      <div className={`relative w-72 h-72 md:w-[22rem] md:h-[22rem] transition-all duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)] ${opening ? 'scale-[1.8] opacity-0 rotate-6' : 'scale-100 opacity-100 rotate-0'
+        }`}>
         {/* Lid surface */}
         <div className="absolute inset-0 bg-surface-container shadow-[0_0_80px_rgba(245,206,83,0.15)]">
           {/* Inner border detail */}
@@ -103,33 +100,37 @@ export default function GiftBoxIntro({ onComplete }) {
             onClick={() => remove('bow')}
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 cursor-pointer group animate-[bowAppear_0.5s_ease-out_0.7s_both]"
           >
-            <div className="relative w-20 h-20 md:w-24 md:h-24 transition-transform duration-200 group-hover:scale-110 group-active:scale-90">
-              {/* Left loop */}
-              <div className="absolute top-1 left-0 w-10 md:w-12 h-8 md:h-10 rounded-[50%] border-[3px] border-[#d4a917] bg-gradient-to-br from-[#f5ce53] to-[#c9a420] rotate-[-30deg] origin-right"></div>
-              {/* Right loop */}
-              <div className="absolute top-1 right-0 w-10 md:w-12 h-8 md:h-10 rounded-[50%] border-[3px] border-[#d4a917] bg-gradient-to-bl from-[#f5ce53] to-[#c9a420] rotate-[30deg] origin-left"></div>
-              {/* Center knot */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 md:w-7 md:h-7 rounded-full bg-gradient-to-br from-[#f5ce53] to-[#b89518] shadow-lg z-10 border-2 border-[#d4a917]"></div>
-              {/* Tail left */}
-              <div className="absolute bottom-0 left-2 md:left-3 w-3 h-6 md:h-7 bg-gradient-to-b from-[#e6bc3f] to-[#c9a420] rotate-[-15deg] origin-top" style={{ clipPath: 'polygon(30% 0, 70% 0, 100% 100%, 0 80%)' }}></div>
-              {/* Tail right */}
-              <div className="absolute bottom-0 right-2 md:right-3 w-3 h-6 md:h-7 bg-gradient-to-b from-[#e6bc3f] to-[#c9a420] rotate-[15deg] origin-top" style={{ clipPath: 'polygon(30% 0, 70% 0, 100% 80%, 0 100%)' }}></div>
+            <div className="relative w-36 h-36 md:w-44 md:h-44 transition-transform duration-200 group-hover:scale-110 group-active:scale-90">
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                {/* Colas - Capa trasera, integradas y puntiagudas */}
+                <path d="M 60,55 L 40,55 L 20,105 L 35,90 L 50,110 L 60,55 Z" fill="#E6B800" />
+                <path d="M 60,55 L 80,55 L 100,105 L 85,90 L 70,110 L 60,55 Z" fill="#E6B800" />
+
+                {/* Lazos - Unificados en el centro */}
+                <path d="M 60 45 C 60 15, 10 15, 10 45 C 10 75, 60 75, 60 45 Z" fill="#FFE066" />
+                <path d="M 60 45 C 60 15, 110 15, 110 45 C 110 75, 60 75, 60 45 Z" fill="#FFE066" />
+
+                {/* Nudo Central - Capa frontal */}
+                <rect x="46" y="28" width="28" height="34" rx="8" ry="8" fill="#FFCC00" />
+              </svg>
+
             </div>
           </div>
         )}
         {!ribbons.bow && (
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
-            <div className="w-20 h-20 md:w-24 md:h-24 animate-[popAway_0.4s_ease-in_forwards]">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 md:w-7 md:h-7 rounded-full bg-gradient-to-br from-[#f5ce53] to-[#b89518]"></div>
+            <div className="w-36 h-36 md:w-44 md:h-44 animate-[popAway_0.4s_ease-in_forwards]">
+              <svg viewBox="0 0 120 120" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect x="46" y="28" width="28" height="34" rx="8" ry="8" fill="#FFCC00" />
+              </svg>
             </div>
           </div>
         )}
       </div>
 
       {/* Instruction */}
-      <p className={`font-body text-base italic text-on-surface-variant mt-10 transition-all duration-700 ${
-        opening ? 'opacity-0 translate-y-4' : 'opacity-100'
-      }`}>
+      <p className={`font-body text-base italic text-on-surface-variant mt-10 transition-all duration-700 ${opening ? 'opacity-0 translate-y-4' : 'opacity-100'
+        }`}>
         {remaining === 3 && t.giftBoxIntro.instructions['3']}
         {remaining === 2 && t.giftBoxIntro.instructions['2']}
         {remaining === 1 && t.giftBoxIntro.instructions['1']}
@@ -137,15 +138,13 @@ export default function GiftBoxIntro({ onComplete }) {
       </p>
 
       {/* Remaining counter */}
-      <div className={`flex gap-2 mt-6 transition-all duration-500 ${
-        opening ? 'opacity-0' : 'opacity-100'
-      }`}>
+      <div className={`flex gap-2 mt-6 transition-all duration-500 ${opening ? 'opacity-0' : 'opacity-100'
+        }`}>
         {[0, 1, 2].map(i => (
           <div
             key={i}
-            className={`w-2 h-2 rounded-full transition-all duration-500 ${
-              i < remaining ? 'bg-primary-container' : 'bg-on-background'
-            }`}
+            className={`w-2 h-2 rounded-full transition-all duration-500 ${i < remaining ? 'bg-primary-container' : 'bg-on-background'
+              }`}
           ></div>
         ))}
       </div>
